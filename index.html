@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leo｜AI 行銷作品集</title>
+<meta name="description" content="行銷 10 年、設計 20 年。用 AI 把行銷想法做成上線的產品與團隊系統，這裡是從問題、做法到結果的案例。">
+<meta property="og:title" content="Leo｜AI 行銷作品集">
+<meta property="og:description" content="用 AI 把行銷想法，做成上線的產品。從問題、做法到結果的真實案例。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/renoshow.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3f3f1;
+  --surface: #ffffff;
+  --text: #141414;
+  --muted: #5f5f5a;
+  --line: #dcdcd7;
+  --accent: #2d5be3;
+  --accent-ink: #ffffff;
+  --shadow: 0 24px 48px -28px rgba(40, 44, 60, 0.35);
+  --radius: 14px;
+  --max: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --sans: "Outfit", "Noto Sans TC", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1012;
+    --surface: #17181b;
+    --text: #ececE8;
+    --muted: #9b9b95;
+    --line: #2a2b30;
+    --accent: #7f9cff;
+    --accent-ink: #0f1012;
+    --shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+.top.scrolled { border-bottom-color: var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
+.nav a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s; }
+.nav a:hover { color: var(--text); }
+@media (max-width: 640px) { .nav a:not(.keep) { display: none; } }
+
+/* Hero */
+.hero { padding: clamp(48px, 9vw, 112px) 0 clamp(56px, 8vw, 96px); }
+.hero .wrap { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; }
+@media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.05fr 1fr; gap: 64px; } }
+.hero h1 {
+  font-family: "Noto Sans TC", var(--sans);
+  font-weight: 900;
+  font-size: min(58px, 8.4vw);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero h1 .ln { display: block; white-space: nowrap; }
+@media (min-width: 960px) { .hero h1 { font-size: clamp(40px, 4vw, 58px); } }
+.hero p.lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 32ch; margin: 0 0 36px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 24px; border-radius: 999px;
+  font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: transform .15s, background-color .2s, border-color .2s;
+}
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+.btn-ghost { border: 1px solid var(--line); color: var(--text); }
+.btn-ghost:hover { border-color: var(--text); }
+.facts { display: flex; flex-wrap: wrap; gap: 28px 44px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.facts div { min-width: 120px; }
+.facts b { display: block; font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.facts span { font-size: 14px; color: var(--muted); }
+
+.stack { position: relative; aspect-ratio: 1.12; }
+.stack figure { margin: 0; position: absolute; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
+.stack .back { top: 0; right: 0; width: 88%; }
+.stack .front { bottom: 0; left: 0; width: 80%; }
+.stack figcaption { position: absolute; left: 12px; bottom: 12px; font: 500 12px/1 var(--mono); padding: 7px 10px; border-radius: 999px; background: rgba(15,16,18,.78); color: #fff; }
+
+/* Section heads */
+section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(--line); }
+.head { display: grid; grid-template-columns: 1fr; gap: 16px 48px; margin-bottom: clamp(40px, 6vw, 72px); }
+@media (min-width: 960px) { .head { grid-template-columns: 5fr 7fr; align-items: end; } }
+.num { font: 500 13px/1 var(--mono); color: var(--accent); letter-spacing: .04em; margin-bottom: 14px; display: block; }
+.head h2 { font-family: "Noto Sans TC", var(--sans); font-weight: 900; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
+.head p { margin: 0; color: var(--muted); max-width: 56ch; }
+
+/* Case rows */
+.case { display: grid; grid-template-columns: 1fr; gap: 32px; padding: clamp(40px, 5vw, 64px) 0; }
+.case + .case { border-top: 1px solid var(--line); }
+@media (min-width: 960px) {
+  .case { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+  .case.flip .text { order: 2; }
+  .case.flip .shot { order: 1; }
+}
+.case .tag { font: 500 13px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; }
+.case h3 { font-family: "Noto Sans TC", var(--sans); font-size: clamp(24px, 2.6vw, 30px); font-weight: 700; line-height: 1.3; margin: 0 0 24px; letter-spacing: -0.01em; }
+.case dl { margin: 0; display: grid; gap: 18px; }
+.case dt { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.case dd { margin: 0; color: var(--text); }
+.case dd ul { margin: 0; padding-left: 1.1em; }
+.case dd li + li { margin-top: 4px; }
+.case .result { font-weight: 500; }
+.case .link { display: inline-flex; margin-top: 24px; font-size: 15px; font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.shot a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.shot a:hover { transform: translateY(-4px); }
+.shot p { font-size: 13px; color: var(--muted); margin: 12px 2px 0; }
+
+.note { display: flex; gap: 12px; align-items: flex-start; padding: 16px 20px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+.note b { color: var(--text); font-weight: 500; }
+
+/* Compact list */
+.more { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); margin-top: 24px; }
+@media (min-width: 760px) { .more { grid-template-columns: repeat(2, 1fr); column-gap: 56px; } }
+.more div { padding: 26px 0; border-bottom: 1px solid var(--line); }
+.more h4 { margin: 0 0 6px; font-size: 18px; font-weight: 700; font-family: "Noto Sans TC", var(--sans); }
+.more p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.more strong { color: var(--text); font-weight: 600; }
+
+/* Data findings */
+.findings { display: grid; grid-template-columns: 1fr; }
+.finding { display: grid; grid-template-columns: 1fr; gap: 8px 48px; padding: 36px 0; border-top: 1px solid var(--line); }
+.finding:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 860px) { .finding { grid-template-columns: 4fr 8fr; align-items: baseline; } }
+.finding .big { font-size: clamp(48px, 7vw, 88px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+.finding .big small { font-size: .38em; letter-spacing: 0; margin-left: 4px; color: var(--text); font-weight: 500; }
+.finding h3 { margin: 0 0 8px; font-size: 20px; font-family: "Noto Sans TC", var(--sans); font-weight: 700; }
+.finding p { margin: 0; color: var(--muted); }
+
+/* Method */
+.method { display: grid; grid-template-columns: 1fr; gap: 48px; }
+@media (min-width: 960px) { .method { grid-template-columns: 7fr 5fr; gap: 64px; align-items: start; } }
+.method ol { list-style: none; margin: 0; padding: 0; counter-reset: m; }
+.method li { counter-increment: m; padding: 22px 0 22px 52px; border-top: 1px solid var(--line); position: relative; }
+.method li:last-child { border-bottom: 1px solid var(--line); }
+.method li::before { content: counter(m, decimal-leading-zero); position: absolute; left: 0; top: 25px; font: 500 13px/1 var(--mono); color: var(--accent); }
+.method li h4 { margin: 0 0 4px; font-size: 18px; font-family: "Noto Sans TC", var(--sans); font-weight: 700; }
+.method li p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+/* Contact */
+.contact { padding: clamp(80px, 12vw, 152px) 0; border-top: 1px solid var(--line); }
+.contact h2 { font-family: "Noto Sans TC", var(--sans); font-weight: 900; font-size: clamp(32px, 5vw, 60px); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 16ch; }
+.contact p { color: var(--muted); max-width: 46ch; margin: 0 0 32px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .shot a, .btn { transition: none; }
+}
+.no-js .reveal { opacity: 1; transform: none; }
+</style>
+</head>
+<body class="no-js">
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#">Leo<span>.</span></a>
+    <nav class="nav" aria-label="主選單">
+      <a href="#products">產品</a>
+      <a href="#systems">團隊系統</a>
+      <a href="#data">數據判讀</a>
+      <a href="#method">工作方法</a>
+      <a class="keep" href="#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <h1><span class="ln">用 AI 把行銷想法，</span><span class="ln">做成<em>上線的產品</em>。</span></h1>
+        <p class="lead">行銷 10 年、設計 20 年。這裡是我從發現問題到交出結果的真實案例。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#products">看案例 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#contact">聯絡方式</a>
+        </div>
+        <div class="facts">
+          <div><b>2 套</b><span>AI 商業產品已上線</span></div>
+          <div><b>6 套</b><span>團隊每天在用的系統</span></div>
+          <div><b>1 人</b><span>從規劃、設計到上線</span></div>
+        </div>
+      </div>
+      <div class="stack reveal" aria-hidden="true">
+        <figure class="back"><img src="assets/renoshow.webp" alt="" width="1400" height="875" loading="eager"><figcaption>RenoShow</figcaption></figure>
+        <figure class="front"><img src="assets/itsu.webp" alt="" width="1400" height="608" loading="eager"><figcaption>It'sU</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="products">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="num">01 / 自有產品</span><h2>從市場需求出發，<br>一個人把產品做上線</h2></div>
+        <p>我先找出一群人真正卡住的地方，再用 AI 寫程式把解法做出來。規劃、介面設計、開發、金流與上線，全部自己完成。</p>
+      </div>
+
+      <article class="case">
+        <div class="text reveal">
+          <p class="tag">AI 虛擬試穿 SaaS（訂閱制軟體服務）</p>
+          <h3>It'sU：讓服飾電商的顧客，下單前先看到自己穿上的樣子</h3>
+          <dl>
+            <div><dt>問題</dt><dd>網購衣服看不到穿在自己身上的樣子，顧客猶豫久、退貨多。品牌想要試穿功能，但自己開發的成本太高。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>做成貼一段程式碼就能放進電商網站的試穿工具，品牌不必改網站。</li>
+              <li>顧客上傳一張自拍，AI 約 20 秒產生試穿圖。</li>
+              <li>上線前做滲透測試（模擬駭客攻擊找漏洞），修好 5 個安全漏洞，並完成金流測試。</li>
+            </ul></dd></div>
+            <div><dt>結果</dt><dd class="result">官網已上線，開放品牌申請試用。累計約 230 次程式版本更新，全程一人完成。</dd></div>
+          </dl>
+          <a class="link" href="https://its-u.app" target="_blank" rel="noopener">its-u.app ↗</a>
+        </div>
+        <div class="shot reveal">
+          <a href="assets/itsu.webp" target="_blank" rel="noopener"><img src="assets/itsu.webp" alt="It'sU 官網首頁：AI 虛擬試穿服務介紹與試穿範例" width="1400" height="608" loading="lazy"></a>
+          <p>It'sU 官網首頁</p>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <div class="text reveal">
+          <p class="tag">室內設計 AI 行銷工具</p>
+          <h3>RenoShow：幾分鐘做出設計公司接案用的空間效果圖</h3>
+          <dl>
+            <div><dt>問題</dt><dd>室內設計公司接案前要給客戶看效果圖。外包 3D 渲染又貴又慢，完工照也很難變成吸睛的行銷素材。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>上傳平面圖或施工前照片，AI 產出空間效果圖與展示影片。</li>
+              <li>中英雙語介面，串接線上金流，採訂閱制收費。</li>
+              <li>更換系統平台時，把既有 24 位用戶與 223 筆生成紀錄完整搬移。</li>
+            </ul></dd></div>
+            <div><dt>結果</dt><dd class="result">2026 年 4 月起正式收費營運，註冊、付款到生成都在線上自助完成。</dd></div>
+          </dl>
+          <a class="link" href="https://renoshow.app" target="_blank" rel="noopener">renoshow.app ↗</a>
+        </div>
+        <div class="shot reveal">
+          <a href="assets/renoshow.webp" target="_blank" rel="noopener"><img src="assets/renoshow.webp" alt="RenoShow 官網首頁：室內設計專用 AI 行銷工具" width="1400" height="875" loading="lazy"></a>
+          <p>RenoShow 官網首頁</p>
+        </div>
+      </article>
+
+      <div class="more reveal">
+        <div>
+          <h4>活動與會員工具組（為前一份工作的組織打造）</h4>
+          <p>電子名片、活動報到、抽獎、場地預約與內部工具庫。約 <strong>358 次</strong>版本更新，<strong>4 個網站</strong>正式上線供組織使用。</p>
+        </div>
+        <div>
+          <h4>同樣的做法，可以用在你的團隊</h4>
+          <p>需求拆解、畫面設計、AI 開發、測試到上線，我用同一套流程交付。產品不必等工程師排期才開始。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="systems">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="num">02 / 團隊系統</span><h2>把重複的工作，<br>變成每天在用的系統</h2></div>
+        <p>行銷部門的進度、設計交辦、網紅合作和數據報表，原本散在聊天群組和試算表。我用 Google 試算表加 Apps Script（Google 內建的自動化程式）做成網頁系統，團隊不用多花軟體費。</p>
+      </div>
+      <div class="note reveal"><span aria-hidden="true">ⓘ</span><span><b>以下為在職公司的內部系統。</b>公司名稱、人員姓名與營收數字都已移除，畫面使用測試資料。</span></div>
+
+      <article class="case">
+        <div class="text reveal">
+          <p class="tag">專案管理</p>
+          <h3>行銷部專案管理系統</h3>
+          <dl>
+            <div><dt>問題</dt><dd>任務散在各個聊天群組，主管看不出誰卡住、哪件事逾期，常常到期限當天才發現。</dd></div>
+            <div><dt>做法</dt><dd>儀表板自動標出逾期、本週到期和有風險的任務，每個人有自己的工作台，私密專案依權限顯示。</dd></div>
+            <div><dt>結果</dt><dd class="result">迭代超過 140 個版本，部門日常的任務進度都在這裡追蹤。</dd></div>
+          </dl>
+        </div>
+        <div class="shot reveal">
+          <a href="assets/project-hub.webp" target="_blank" rel="noopener"><img src="assets/project-hub.webp" alt="專案管理系統儀表板：任務統計、需盯的檢查點與人員儀表板（測試資料）" width="1400" height="875" loading="lazy"></a>
+          <p>儀表板總覽（測試資料）</p>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <div class="text reveal">
+          <p class="tag">設計派工</p>
+          <h3>設計任務派工系統</h3>
+          <dl>
+            <div><dt>問題</dt><dd>設計需求靠口頭交辦，版本一多就分不清哪張是最終稿，確認也拖得很慢。</dd></div>
+            <div><dt>做法</dt><dd>交辦、進度和待我確認放在同一頁，依送出時間排序。另外寫了 77 項自動測試，改版時先跑過，避免改壞舊功能。</dd></div>
+            <div><dt>結果</dt><dd class="result">累計處理約 80 件設計案，交辦與確認都留下紀錄。</dd></div>
+          </dl>
+        </div>
+        <div class="shot reveal">
+          <a href="assets/design-hub.webp" target="_blank" rel="noopener"><img src="assets/design-hub.webp" alt="設計派工系統管理台：交辦、交辦狀況與待確認清單（測試資料）" width="1400" height="875" loading="lazy"></a>
+          <p>派工管理台（測試資料）</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="text reveal">
+          <p class="tag">網紅合作</p>
+          <h3>網紅合作資料庫</h3>
+          <dl>
+            <div><dt>問題</dt><dd>網紅名單、合約和勞報單分散在不同檔案，每次合作的成本與成效都算不清楚。</dd></div>
+            <div><dt>做法</dt><dd>名單、合作流程、費用與預算放進同一個系統。從邀約、簽約、寄送到發文，每一步都看得到卡在哪裡。</dd></div>
+            <div><dt>結果</dt><dd class="result">迭代 84 個版本，合作狀況和預算使用率一頁看完。</dd></div>
+          </dl>
+        </div>
+        <div class="shot reveal">
+          <a href="assets/kol-db.webp" target="_blank" rel="noopener"><img src="assets/kol-db.webp" alt="網紅資料庫合作分析頁：專案數、合作費用與流程漏斗（測試資料）" width="1400" height="875" loading="lazy"></a>
+          <p>合作分析頁（測試資料）</p>
+        </div>
+      </article>
+
+      <div class="more reveal">
+        <div>
+          <h4>UTM 追蹤連結管理</h4>
+          <p>UTM 是加在網址後面、用來辨識流量來源的標記。系統統一產生連結與短網址，團隊採用率 <strong>100%</strong>，每筆成效都對得回來源。</p>
+        </div>
+        <div>
+          <h4>行銷數據儀表板</h4>
+          <p>每天自動整合 <strong>6 個</strong>資料來源，和各平台原始報表核對 <strong>0 差異</strong>，不再手動貼報表。</p>
+        </div>
+        <div>
+          <h4>品牌輿情監控</h4>
+          <p>每天掃描社群與論壇上的品牌討論，由 AI 判讀重點後送出日報。迭代 <strong>50 個</strong>版本。</p>
+        </div>
+        <div>
+          <h4>共同原則</h4>
+          <p>每套系統都有版本紀錄、可以退回，正式上線前先在測試畫面驗過。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="data">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="num">03 / 數據判讀</span><h2>好看的數字，<br>不一定是真的</h2></div>
+        <p>廣告平台回報的成效常常偏高。我會把平台數字和網站分析、訂單系統交叉比對，找出真正有效的投入。以下只列比例，不揭露實際金額。</p>
+      </div>
+      <div class="findings">
+        <div class="finding reveal">
+          <div class="big">3.2–3.5<small>倍</small></div>
+          <div><h3>廣告平台自報的投報率被高估</h3><p>投報率（ROAS）是每花 1 元廣告費帶回多少營收。平台自己算的數字，比訂單系統實際對到的高出 3.2 到 3.5 倍。之後檢討預算時，改用訂單系統的數字當標準。</p></div>
+        </div>
+        <div class="finding reveal">
+          <div class="big">約 105<small>倍</small></div>
+          <div><h3>一個轉換欄位被重複計算</h3><p>某個轉換欄位因為設定問題重複計數，數字被放大約 105 倍。找到原因後，報表改用正確的欄位判讀，避免據此加碼預算。</p></div>
+        </div>
+        <div class="finding reveal">
+          <div class="big">3.4<small>倍</small></div>
+          <div><h3>LINE 推播當天的轉換明顯拉升</h3><p>比對每日數據後發現，LINE 推播當天的轉換是平日平均的 3.4 倍，成為安排檔期推播的依據。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="num">04 / 工作方法</span><h2>讓 AI 像團隊<br>一樣分工</h2></div>
+        <p>AI 做得快，但也會出錯。我的重點是訂好規則和檢查機制，讓速度提升的同時，品質穩定。</p>
+      </div>
+      <div class="method">
+        <div class="shot reveal">
+          <a href="assets/meeting-room.webp" target="_blank" rel="noopener"><img src="assets/meeting-room.webp" alt="AI 專案會議室：Claude 與 Codex 在同一個看板討論與分工" width="1280" height="720" loading="lazy"></a>
+          <p>AI 專案會議室：兩個 AI 在同一個看板討論、分工、互相檢查</p>
+        </div>
+        <ol class="reveal">
+          <li><h4>多個 AI 在同一間會議室協作</h4><p>自建本機看板，讓 Claude 與 Codex 兩個 AI 討論、分工、互相找漏洞。決策、待辦和交付驗收集中一處，我只負責拍板。</p></li>
+          <li><h4>犯過的錯，做成自動檢查</h4><p>被糾正過的錯不靠記憶，改寫成自動規則，在推送前擋下，例如機密外洩或動到不該動的資料。</p></li>
+          <li><h4>大功能拆給多個 AI，再交叉審查</h4><p>大型功能拆成小塊讓多個 AI 代理平行開發，再由另一個 AI 審查程式碼，最後我驗收成品。</p></li>
+          <li><h4>整理 AI 技能庫，訂出使用時機</h4><p>管理近百個 AI 技能（skill，可重複使用的工作指令），寫清楚什麼任務用哪個，並跨裝置同步。</p></li>
+          <li><h4>每天備份，並實際演練還原</h4><p>程式、設定和工作紀錄每天自動備份。不只備份，也實際演練過完整還原。</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <span class="num">05 / 聯絡</span>
+      <h2>想知道 AI 能幫你的團隊做什麼？</h2>
+      <p>我能把行銷需求變成可以上線的工具，也能帶團隊把 AI 變成日常的工作方式。歡迎透過 104 人力銀行與我聯繫，約 20 分鐘聊聊。</p>
+      <a class="btn btn-primary" href="#top">回到頂端 <span aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Leo</span>
+    <span>內部系統畫面皆為測試資料，已移除公司與個人資訊。</span>
+  </div>
+</footer>
+
+<script>
+document.body.classList.remove('no-js');
+(function () {
+  var top = document.getElementById('top');
+  var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
