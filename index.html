@@ -148,6 +148,25 @@ section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(-
 .case .link + .link { margin-left: 20px; }
 .shot p { font-size: 13px; color: var(--muted); margin: 12px 2px 0; }
 
+.deep { margin-top: 8px; padding: clamp(36px, 5vw, 56px) clamp(20px, 3vw, 40px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.deep-head h3 { font-family: "Noto Sans TC", var(--sans); font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; line-height: 1.35; margin: 0 0 28px; max-width: 30ch; }
+.deep .tag { font: 500 13px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; }
+.deep-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+@media (min-width: 960px) { .deep-grid { grid-template-columns: 7fr 5fr; gap: 56px; } }
+.deep dl { margin: 0; display: grid; gap: 22px; }
+.deep dt { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.deep dd { margin: 0; }
+.deep dd ul { margin: 0; padding-left: 1.1em; }
+.deep dd li + li { margin-top: 6px; }
+.deep dd b { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 28px; }
+.kpi { border-top: 1px solid var(--line); padding: 16px 0 18px; }
+.kpi b { display: block; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--accent); }
+.kpi span { font-size: 14px; color: var(--muted); }
+.src { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+.others-title { font-family: "Noto Sans TC", var(--sans); font-size: 18px; font-weight: 700; margin: 48px 0 0; }
+.others { margin-top: 12px; }
+.more .stat { margin-top: 10px; font-size: 14.5px; color: var(--text); }
 .note { display: flex; gap: 12px; align-items: flex-start; padding: 16px 20px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); font-size: 15px; margin-bottom: 8px; }
 .note b { color: var(--text); font-weight: 500; }
 
@@ -293,7 +312,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <div><dt>做法</dt><dd><ul>
               <li>5 個系統放進同一個程式庫統一維護：電子名片、智慧報到、活動抽獎、資源庫前台與內容管理後台。</li>
               <li>電子名片：經銷商用會員帳號登入，一頁整合聯絡方式、作品與專屬電商入口，連結自動帶入會員編號。</li>
-              <li>智慧報到：線上報名、掃 QR Code 報到、即時同步。資料權限規則寫成 13 項自動測試，部署前必須全部通過。</li>
+              <li>活動報名與報到：線上報名、電子票券、掃 QR Code 報到，召集人名單與收款即時彙整（下方詳述）。</li>
               <li>活動抽獎：匯入名單就能抽，8 種動畫風格，AI 依文字描述自動設計配色。</li>
               <li>安全與成本：金鑰限定網域使用、後端限制請求次數、每月預算超標自動警示。</li>
             </ul></dd></div>
@@ -312,6 +331,64 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <p>電子名片首頁；下排依序為資源庫、名片電商頁（測試站）、抽獎系統</p>
         </div>
       </article>
+
+      <div class="deep">
+        <div class="deep-head reveal">
+          <p class="tag">重點系統</p>
+          <h3>活動報名與報到系統：把散在各召集人手上的名單，收進同一個地方</h3>
+        </div>
+        <div class="deep-grid">
+          <dl class="reveal">
+            <div><dt>問題</dt><dd><ul>
+              <li><b>名單分散：</b>邀約制活動由各召集人自己收名單、收款，總部要一筆筆彙整，人數和金額常對不起來。</li>
+              <li><b>現場壅塞：</b>大型活動要逐一核對名單，報到口容易大排長龍。</li>
+              <li><b>爭議查不到：</b>「我明明報名了」「我報到了系統說沒有」，沒有紀錄能還原是誰改過資料。</li>
+            </ul></dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>公開報名連結加上召集人專屬連結，名單即時回到同一個資料庫；召集人只看得到自己的名單。</li>
+              <li>報名後自動產生電子票券，現場掃 QR Code 報到。忘了帶票，也能用姓名或身分證辨識（OCR，自動讀取證件上的文字）報到。</li>
+              <li>總儀表板即時顯示報到人數，以及每位召集人的應收、已收金額。</li>
+              <li>每一次新增、修改、報到都留下操作紀錄，現場有爭議當場可查。</li>
+              <li>上線前做壓力測試（模擬大量人同時報到），資料權限規則寫成 13 項自動測試，全過才能部署。</li>
+            </ul></dd></div>
+          </dl>
+          <div class="reveal">
+            <div class="kpis">
+              <div class="kpi"><b>47</b><span>場活動</span></div>
+              <div class="kpi"><b>3,629</b><span>筆報名</span></div>
+              <div class="kpi"><b>8,856</b><span>筆現場報到與變更紀錄</span></div>
+              <div class="kpi"><b>4,256</b><span>筆紀錄來自單場周年盛典</span></div>
+              <div class="kpi"><b>41</b><span>位工作人員與召集人帳號</span></div>
+              <div class="kpi"><b>31</b><span>組召集人收款指派</span></div>
+            </div>
+            <p class="src">資料來源：系統資料庫統計，正式站 2026/3/30 至 2026/9/20。</p>
+          </div>
+        </div>
+
+        <h4 class="others-title reveal">其他系統的使用數據</h4>
+        <div class="more others reveal">
+          <div>
+            <h4>場地預約</h4>
+            <p>召集人在日曆上搶訂場地，系統自動擋下同一團隊連續預訂，讓場地公平輪流使用。</p>
+            <p class="stat"><strong>5</strong> 個場地 · <strong>12</strong> 個團隊 · <strong>104</strong> 筆預約（2026/7/7 至 9/19）</p>
+          </div>
+          <div>
+            <h4>電子名片</h4>
+            <p>經銷商一頁整合聯絡方式、作品與專屬電商入口。另提出對外銷售提案：月訂閱加點數儲值。</p>
+            <p class="stat">服務對象約 <strong>1,500</strong> 名會員 · 提案估算開發成本為傳統團隊的 <strong>1/10 至 1/30</strong></p>
+          </div>
+          <div>
+            <h4>資源庫（百寶箱）</h4>
+            <p>輔銷資料、證照資料、產品資訊集中一處，會員免登入就能下載；內容由後台統一管理。</p>
+            <p class="stat"><strong>5</strong> 大資料分類 · <strong>10</strong> 本活動相簿</p>
+          </div>
+          <div>
+            <h4>活動抽獎</h4>
+            <p>匯入 Excel 或 CSV 名單就能抽，可設定抽出人數與是否重複得獎；AI 依文字描述自動設計配色。</p>
+            <p class="stat"><strong>8</strong> 種抽獎動畫 · 純前端運作，名單不存進資料庫</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
