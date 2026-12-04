@@ -138,16 +138,65 @@ section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(-
 .case dd { margin: 0; color: var(--text); }
 .case dd ul { margin: 0; padding-left: 1.1em; }
 .case dd li + li { margin-top: 4px; }
+.case dd b { font-weight: 700; }
 .case .result { font-weight: 500; }
 .case .link { display: inline-flex; margin-top: 24px; font-size: 15px; font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-.shot a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
-.shot a:hover { transform: translateY(-4px); }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-.gallery a { border-radius: 10px; box-shadow: none; }
-.gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .case .link + .link { margin-left: 20px; }
-.shot p { font-size: 13px; color: var(--muted); margin: 12px 2px 0; }
 
+/* Screens + gallery */
+.shot a, .vshots a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.shot a.main { box-shadow: var(--shadow); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.shot a.main:hover { transform: translateY(-4px); }
+a.lb { cursor: zoom-in; position: relative; }
+a.lb img { transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .2s; }
+.thumbs { display: grid; gap: 10px; margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
+.thumbs.c2, .thumbs.c4 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 640px) {
+  .thumbs.c4 { grid-template-columns: repeat(4, 1fr); }
+  .thumbs.c5 { grid-template-columns: repeat(5, 1fr); }
+}
+.thumbs a { border-radius: 9px; }
+.thumbs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.thumbs a:hover img { transform: scale(1.04); opacity: .92; }
+.shot p { font-size: 13px; color: var(--muted); margin: 12px 2px 0; }
+.shot p .count { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-left: 6px; white-space: nowrap; }
+
+/* It'sU value blocks */
+.value { margin: 8px 0 clamp(48px, 6vw, 72px); padding: clamp(36px, 5vw, 56px) clamp(20px, 3vw, 40px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.value-head { display: grid; grid-template-columns: 1fr; gap: 12px 48px; margin-bottom: 36px; }
+@media (min-width: 960px) { .value-head { grid-template-columns: 5fr 7fr; align-items: end; } }
+.value-head .tag { font: 500 13px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; }
+.value-head h3 { font-family: "Noto Sans TC", var(--sans); font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; line-height: 1.35; margin: 0; }
+.value-head p { margin: 0; color: var(--muted); }
+.vgrid { display: grid; grid-template-columns: 1fr; gap: 0 56px; }
+@media (min-width: 960px) { .vgrid { grid-template-columns: 1fr 1fr; } }
+.v { padding: 28px 0 32px; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.v .vnum { font: 500 13px/1 var(--mono); color: var(--accent); display: block; margin-bottom: 10px; }
+.v h4 { font-family: "Noto Sans TC", var(--sans); font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0 0 10px; }
+.v p { margin: 0 0 10px; color: var(--muted); font-size: 15.5px; }
+.v ul { margin: 0 0 18px; padding-left: 1.1em; font-size: 15.5px; }
+.v li + li { margin-top: 6px; }
+.v li b { font-weight: 700; }
+.vshots { display: grid; gap: 10px; margin-top: auto; grid-template-columns: repeat(2, 1fr); }
+.vshots a { border-radius: 10px; }
+.vshots img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.vshots a:hover img { transform: scale(1.03); }
+.vshots.flow { grid-template-columns: repeat(3, 1fr); }
+.vshots.flow img { aspect-ratio: 3 / 4; object-position: center top; }
+.vshots .lbl { position: absolute; left: 8px; bottom: 8px; font: 500 11.5px/1 var(--mono); padding: 6px 9px; border-radius: 999px; background: rgba(15,16,18,.78); color: #fff; white-space: nowrap; }
+.steps { list-style: none; counter-reset: s; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; font-size: 15.5px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; align-items: baseline; }
+.steps li::before { content: counter(s); font: 500 12px/1 var(--mono); color: var(--accent-ink); background: var(--accent); width: 20px; height: 20px; border-radius: 999px; display: inline-grid; place-items: center; transform: translateY(3px); }
+.plans { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+@media (min-width: 760px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+.plan { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.plan.pro { border-color: var(--accent); }
+.plan h5 { margin: 0; font: 600 13px/1.4 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.plan.pro h5 { color: var(--accent); }
+.plan b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 4px 0 2px; }
+.plan span { font-size: 14px; color: var(--muted); }
+
+/* Deep block */
 .deep { margin-top: 8px; padding: clamp(36px, 5vw, 56px) clamp(20px, 3vw, 40px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .deep-head h3 { font-family: "Noto Sans TC", var(--sans); font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; line-height: 1.35; margin: 0 0 28px; max-width: 30ch; }
 .deep .tag { font: 500 13px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; }
@@ -159,9 +208,11 @@ section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(-
 .deep dd ul { margin: 0; padding-left: 1.1em; }
 .deep dd li + li { margin-top: 6px; }
 .deep dd b { font-weight: 700; }
+.kgroup { font: 500 12.5px/1.4 var(--mono); color: var(--muted); margin: 0 0 4px; }
+.kgroup + .kpis { margin-bottom: 22px; }
 .kpis { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 28px; }
-.kpi { border-top: 1px solid var(--line); padding: 16px 0 18px; }
-.kpi b { display: block; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--accent); }
+.kpi { border-top: 1px solid var(--line); padding: 14px 0 16px; }
+.kpi b { display: block; font-size: clamp(28px, 3.2vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--accent); }
 .kpi span { font-size: 14px; color: var(--muted); }
 .src { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
 .others-title { font-family: "Noto Sans TC", var(--sans); font-size: 18px; font-weight: 700; margin: 48px 0 0; }
@@ -205,13 +256,36 @@ section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(-
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13px; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
+/* Lightbox */
+.lbox { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; background: rgba(10, 11, 13, .94); opacity: 0; transition: opacity .25s ease; }
+.lbox[hidden] { display: none; }
+.lbox.on { opacity: 1; }
+.lbox figure { margin: 0; grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0; padding: 56px 0 24px; }
+.lbox img { max-width: 100%; max-height: calc(100dvh - 150px); width: auto; height: auto; object-fit: contain; border-radius: 8px; background: #fff; }
+.lbox figcaption { display: flex; gap: 14px; align-items: baseline; justify-content: center; flex-wrap: wrap; color: #e8e8e4; font-size: 14.5px; text-align: center; max-width: 72ch; }
+.lb-count { font: 500 12px/1 var(--mono); color: #9aa6c8; white-space: nowrap; }
+.lbox button { appearance: none; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff; width: 48px; height: 48px; border-radius: 999px; font: 400 22px/1 var(--sans); cursor: pointer; display: grid; place-items: center; transition: background-color .2s, transform .15s; justify-self: center; }
+.lbox button:hover { background: rgba(255,255,255,.16); }
+.lbox button:active { transform: scale(.94); }
+.lbox button:focus-visible { outline: 2px solid #7f9cff; outline-offset: 2px; }
+.lb-close { position: absolute; top: 14px; right: 14px; }
+.lb-prev { grid-column: 1; grid-row: 1; }
+.lb-next { grid-column: 3; grid-row: 1; }
+@media (max-width: 640px) {
+  .lbox { grid-template-columns: 1fr; padding: 0 12px; }
+  .lbox figure { grid-column: 1; padding: 64px 0 88px; }
+  .lb-prev, .lb-next { position: absolute; bottom: 20px; }
+  .lb-prev { left: calc(50% - 60px); }
+  .lb-next { left: calc(50% + 12px); }
+}
+
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .shot a, .btn { transition: none; }
+  .shot a.main, .btn, a.lb img, .lbox { transition: none; }
 }
 .no-js .reveal { opacity: 1; transform: none; }
 </style>
@@ -266,51 +340,139 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <p class="tag">AI 虛擬試穿 SaaS（訂閱制軟體服務）</p>
           <h3>It'sU：讓服飾電商的顧客，下單前先看到自己穿上的樣子</h3>
           <dl>
-            <div><dt>問題</dt><dd>網購衣服看不到穿在自己身上的樣子，顧客猶豫久、退貨多。品牌想要試穿功能，但自己開發的成本太高。</dd></div>
+            <div><dt>問題</dt><dd>網購衣服看不到穿在自己身上的樣子，顧客猶豫久、退貨多。品牌想要試穿功能，但自己開發的成本太高，多數中小品牌也沒有工程師。</dd></div>
             <div><dt>做法</dt><dd><ul>
-              <li>做成貼一段程式碼就能放進電商網站的試穿工具，品牌不必改網站。</li>
-              <li>顧客上傳一張自拍，AI 約 20 秒產生試穿圖。</li>
+              <li>做成貼一組識別碼就能放進電商網站的試穿工具，品牌不必改網站（下方詳述）。</li>
+              <li>顧客上傳一張自拍，AI 約 20 秒產生試穿圖，衣服、鞋包、飾品、行李箱都能試。</li>
+              <li>Pro 方案加上 AI 攝影工作室，品牌不用租棚就能產出模特兒形象照。</li>
               <li>上線前做滲透測試（模擬駭客攻擊找漏洞），修好 5 個安全漏洞，並完成金流測試。</li>
             </ul></dd></div>
-            <div><dt>結果</dt><dd class="result">官網已上線，開放品牌申請試用。累計約 230 次程式版本更新，全程一人完成。</dd></div>
+            <div><dt>結果</dt><dd class="result">官網已上線，開放品牌申請免費試用。累計約 230 次程式版本更新，全程一人完成。</dd></div>
           </dl>
           <a class="link" href="https://its-u.app" target="_blank" rel="noopener">its-u.app ↗</a>
         </div>
         <div class="shot reveal">
-          <a href="assets/itsu.webp" target="_blank" rel="noopener"><img src="assets/itsu.webp" alt="It'sU 官網首頁：AI 虛擬試穿服務介紹與試穿範例" width="1400" height="608" loading="lazy"></a>
-          <p>It'sU 官網首頁</p>
+          <a class="lb main" data-g="itsu" href="assets/itsu.webp"><img src="assets/itsu.webp" alt="It'sU 官網首頁：顧客上傳自拍，AI 約 20 秒生成試穿圖" width="1400" height="608" loading="lazy"></a>
+          <div class="thumbs c4">
+            <a class="lb" data-g="itsu" href="assets/itsu-widget.webp"><img src="assets/itsu-widget.webp" alt="示範商品頁：AI 自動在商品圖旁浮出「試穿」按鈕" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="itsu" href="assets/itsu-how.webp"><img src="assets/itsu-how.webp" alt="導入三步驟：貼上識別碼、自動偵測商品頁、AI 生成試穿" width="1400" height="801" loading="lazy"></a>
+            <a class="lb" data-g="itsu" href="assets/itsu-journey.webp"><img src="assets/itsu-journey.webp" alt="顧客試穿旅程：瀏覽商品、上傳自拍、放心購買" width="1200" height="675" loading="lazy"></a>
+            <a class="lb" data-g="itsu" href="assets/itsu-why.webp"><img src="assets/itsu-why.webp" alt="為電商品牌設計：快速上線、全品類支援、數據儀表板、品牌融合" width="1400" height="646" loading="lazy"></a>
+          </div>
+          <p>It'sU 官網首頁<span class="count">點圖放大 · 共 9 張</span></p>
         </div>
       </article>
+
+      <div class="value">
+        <div class="value-head reveal">
+          <div><p class="tag">It'sU 的價值，拆開來看</p><h3>品牌要的不是好玩的試穿功能，而是能幫忙賣東西的工具</h3></div>
+          <p>我把產品設計拆成四件事：品牌裝得起來、顧客願意用、用了會想買，最後品牌看得到數據、顧客放心交出自拍。</p>
+        </div>
+        <div class="vgrid">
+          <section class="v reveal">
+            <span class="vnum">01 · 簡易安裝</span>
+            <h4>不用工程師，貼一組識別碼當天上線</h4>
+            <p>中小品牌多半沒有工程師，改網站要外包、要排期，好功能也裝不上去。</p>
+            <ul>
+              <li><b>30 秒安裝：</b>把一組識別碼貼進 GTM（Google 代碼管理工具，多數電商已經用它裝 GA 或 FB 像素），不碰網站原始碼。</li>
+              <li><b>自動偵測商品頁：</b>AI 掃描商品圖的位置，在每個商品頁自動浮出「試穿」按鈕，不用一頁一頁設定。</li>
+              <li><b>平台不挑：</b>支援 Shopify、WooCommerce 與一般 HTML 商城，能裝 GA 或 FB 像素的網站就能用。</li>
+            </ul>
+            <div class="vshots">
+              <a class="lb" data-g="itsu" href="assets/itsu-how.webp"><img src="assets/itsu-how.webp" alt="導入流程：一鍵安裝、自動偵測商品頁、AI 生成試穿，當天上線" width="1400" height="801" loading="lazy"></a>
+              <a class="lb" data-g="itsu" href="assets/itsu-widget.webp"><img src="assets/itsu-widget.webp" alt="安裝後的商品頁：右下角自動出現「AI 試穿」按鈕" width="1400" height="875" loading="lazy"></a>
+            </div>
+          </section>
+
+          <section class="v reveal">
+            <span class="vnum">02 · 消費心理學</span>
+            <h4>每一步試穿，都對應一個讓人想買的理由</h4>
+            <p>試穿不只是看效果。我照四個消費心理原理設計流程，讓「看看而已」變成「想買」：</p>
+            <ul>
+              <li><b>稟賦效應：</b>人對「已經擁有」的東西更捨不得放手。看到自己穿上的樣子，心裡已經把它當成自己的。</li>
+              <li><b>投入感（IKEA 效應）：</b>上傳自拍、等待、比對，約 30 秒的投入，讓顧客覺得「都試了，不買可惜」。</li>
+              <li><b>降低不確定性：</b>網購退貨最常見的原因是「跟想像的不一樣」。先看到上身效果，買的就不再是猜測。</li>
+              <li><b>自我形象：</b>試穿圖是一張「未來的我」，購買變成認同自己的決定。</li>
+            </ul>
+            <div class="vshots">
+              <a class="lb" data-g="itsu" href="assets/itsu-psych.webp"><img src="assets/itsu-psych.webp" alt="官網的消費心理學說明：稟賦效應、投入感、降低不確定性、自我形象" width="1400" height="1089" loading="lazy"></a>
+              <a class="lb" data-g="itsu" href="assets/itsu-journey.webp"><img src="assets/itsu-journey.webp" alt="試穿旅程：在顧客最有興趣的當下，零跳出就能試穿" width="1200" height="675" loading="lazy"></a>
+            </div>
+          </section>
+
+          <section class="v reveal">
+            <span class="vnum">03 · AI 攝影工作室（Pro 方案）</span>
+            <h4>一張商品圖，做出模特兒形象照</h4>
+            <p>小品牌拍一組形象照要租攝影棚、請模特兒和攝影師，新品一多就拍不完。攝影工作室把這件事變成三個步驟：</p>
+            <ol class="steps">
+              <li>設定模特兒的外型特徵。</li>
+              <li>選姿勢，套上自家的商品。</li>
+              <li>選場景與尺寸，一次產出形象照。</li>
+            </ol>
+            <p>另有海報合成、素材庫與虛擬衣櫃。畫質分三級，依等級扣 1、1.5 或 3 倍點數。</p>
+            <div class="vshots flow">
+              <a class="lb" data-g="itsu" href="assets/itsu-dress-product.webp"><img src="assets/itsu-dress-product.webp" alt="步驟起點：品牌提供的商品平拍圖" width="700" height="900" loading="lazy"><span class="lbl">商品圖</span></a>
+              <a class="lb" data-g="itsu" href="assets/itsu-dress-tryon.webp"><img src="assets/itsu-dress-tryon.webp" alt="AI 讓模特兒穿上同一件商品" width="700" height="900" loading="lazy"><span class="lbl">試穿</span></a>
+              <a class="lb" data-g="itsu" href="assets/itsu-dress-scene.webp"><img src="assets/itsu-dress-scene.webp" alt="換上場景後的形象照，可直接用在官網與社群" width="700" height="1050" loading="lazy"><span class="lbl">情境照</span></a>
+            </div>
+          </section>
+
+          <section class="v reveal">
+            <span class="vnum">04 · 品牌融合、數據與隱私</span>
+            <h4>融入品牌風格，看得到數據，顧客也放心</h4>
+            <ul>
+              <li><b>品牌融合：</b>按鈕顏色、樣式、品牌 LOGO 都能自訂，不破壞原本的網站風格。</li>
+              <li><b>數據儀表板：</b>後台看得到哪些商品最多人試穿、每次生成的紀錄，行銷可以拿來挑主推商品。</li>
+              <li><b>隱私：</b>自拍只在生成過程中暫存，產出試穿圖後立即刪除，不拿去訓練模型。</li>
+              <li><b>收費：</b>月費加點數，沒有設定費，先免費試用再決定。</li>
+            </ul>
+            <div class="plans">
+              <div class="plan"><h5>FREE</h5><b>NT$ 0</b><span>送 50 點，試用不綁約</span></div>
+              <div class="plan"><h5>STARTER</h5><b>NT$ 1,680</b><span>每月 150 點，基本報表</span></div>
+              <div class="plan pro"><h5>PRO</h5><b>NT$ 2,999</b><span>每月 300 點，含攝影工作室</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
 
       <article class="case flip">
         <div class="text reveal">
           <p class="tag">室內設計 AI 行銷工具</p>
-          <h3>RenoShow：幾分鐘做出設計公司接案用的空間效果圖</h3>
+          <h3>RenoShow：一杯咖啡的時間，做出設計公司接案用的空間效果圖</h3>
           <dl>
-            <div><dt>問題</dt><dd>室內設計公司接案前要給客戶看效果圖。外包 3D 渲染又貴又慢，完工照也很難變成吸睛的行銷素材。</dd></div>
+            <div><dt>問題</dt><dd>室內設計公司接案前要給客戶看效果圖。外包 3D 渲染一張約 3,000 到 5,000 元，還要等 3 到 5 天；完工照也很難變成吸睛的社群素材。</dd></div>
             <div><dt>做法</dt><dd><ul>
-              <li>上傳平面圖或施工前照片，AI 產出空間效果圖與展示影片。</li>
-              <li>中英雙語介面，串接線上金流，採訂閱制收費。</li>
-              <li>更換系統平台時，把既有 24 位用戶與 223 筆生成紀錄完整搬移。</li>
+              <li><b>裝潢靈感：</b>上傳毛胚屋或施工前照片，AI 換出多種裝潢風格，不限次數切換。</li>
+              <li><b>軟裝預覽：</b>家具、窗簾、燈具先放進照片裡看搭配。</li>
+              <li><b>完工前後對比：</b>施工前後的照片自動做成對比圖。</li>
+              <li><b>短影音：</b>把前後對比素材做成帶特效的短影音，直接發社群。</li>
+              <li>中英雙語介面、線上金流、訂閱制收費。更換系統平台時，把既有 24 位用戶與 223 筆生成紀錄完整搬移。</li>
             </ul></dd></div>
-            <div><dt>結果</dt><dd class="result">2026 年 4 月起正式收費營運，註冊、付款到生成都在線上自助完成。</dd></div>
+            <div><dt>適合誰</dt><dd>室內設計師、房仲，以及自己裝潢的屋主。</dd></div>
+            <div><dt>結果</dt><dd class="result">2026 年 4 月起正式收費營運，註冊、付款到生成都在線上自助完成。原本要等幾天的效果圖，縮短到幾分鐘。</dd></div>
           </dl>
           <a class="link" href="https://renoshow.app" target="_blank" rel="noopener">renoshow.app ↗</a>
         </div>
         <div class="shot reveal">
-          <a href="assets/renoshow.webp" target="_blank" rel="noopener"><img src="assets/renoshow.webp" alt="RenoShow 官網首頁：室內設計專用 AI 行銷工具" width="1400" height="875" loading="lazy"></a>
-          <p>RenoShow 官網首頁</p>
+          <a class="lb main" data-g="reno" href="assets/renoshow.webp"><img src="assets/renoshow.webp" alt="RenoShow 官網首頁：只要幾分鐘，讓更多人看見你的設計" width="1400" height="875" loading="lazy"></a>
+          <div class="thumbs c4">
+            <a class="lb" data-g="reno" href="assets/reno-compare.webp"><img src="assets/reno-compare.webp" alt="為什麼選 RenoShow：傳統外包要 3 到 5 天，RenoShow 只要幾分鐘" width="1400" height="566" loading="lazy"></a>
+            <a class="lb" data-g="reno" href="assets/reno-inspire.webp"><img src="assets/reno-inspire.webp" alt="裝潢靈感：同一間毛胚屋，換出多種裝潢風格" width="1400" height="898" loading="lazy"></a>
+            <a class="lb" data-g="reno" href="assets/reno-features.webp"><img src="assets/reno-features.webp" alt="四大功能：裝潢靈感、軟裝預覽、完工前後對比、短影音" width="1400" height="1620" loading="lazy"></a>
+            <a class="lb" data-g="reno" href="assets/reno-who.webp"><img src="assets/reno-who.webp" alt="適合誰：室內設計師、房仲、自己裝潢的屋主" width="1400" height="741" loading="lazy"></a>
+          </div>
+          <p>RenoShow 官網首頁<span class="count">點圖放大 · 共 5 張</span></p>
         </div>
       </article>
 
       <article class="case">
         <div class="text reveal">
           <p class="tag">直銷組織的會員與活動系統（前一份工作）</p>
-          <h3>全球真愛：把名片、報到、抽獎和資源庫，做成一整套會員工具</h3>
+          <h3>全球真愛：把名片、報名報到、抽獎和資源庫，做成一整套會員工具</h3>
           <dl>
             <div><dt>問題</dt><dd>經銷商要自己做名片、到處找輔銷資料。活動報到靠紙本點名，抽獎靠人工，工具各自為政，資料也對不起來。</dd></div>
             <div><dt>做法</dt><dd><ul>
-              <li>5 個系統放進同一個程式庫統一維護：電子名片、智慧報到、活動抽獎、資源庫前台與內容管理後台。</li>
+              <li>5 個系統放進同一個程式庫統一維護：電子名片、活動報名報到、活動抽獎、資源庫前台與內容管理後台。</li>
               <li>電子名片：經銷商用會員帳號登入，一頁整合聯絡方式、作品與專屬電商入口，連結自動帶入會員編號。</li>
               <li>活動報名與報到：線上報名、電子票券、掃 QR Code 報到，召集人名單與收款即時彙整（下方詳述）。</li>
               <li>活動抽獎：匯入名單就能抽，8 種動畫風格，AI 依文字描述自動設計配色。</li>
@@ -319,16 +481,22 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <div><dt>結果</dt><dd class="result">約 358 次版本更新，4 個網站正式上線使用。離職前寫好完整交接文件，接手的工程師可以獨立部署與維護。</dd></div>
           </dl>
           <a class="link" href="https://card.gtlovegroup.com" target="_blank" rel="noopener">電子名片 ↗</a>
-          <a class="link" href="https://truelovecheck.app" target="_blank" rel="noopener">智慧報到 ↗</a>
+          <a class="link" href="https://truelovecheck.app" target="_blank" rel="noopener">報名報到 ↗</a>
         </div>
         <div class="shot reveal">
-          <a href="assets/gtl-bizcard.webp" target="_blank" rel="noopener"><img src="assets/gtl-bizcard.webp" alt="全球真愛電子名片系統首頁：經銷商專屬數位名片與會員登入" width="1400" height="875" loading="lazy"></a>
-          <div class="gallery">
-            <a href="assets/gtl-toolbox.webp" target="_blank" rel="noopener"><img src="assets/gtl-toolbox.webp" alt="資源庫前台首頁" width="800" height="500" loading="lazy"></a>
-            <a href="assets/gtl-store.webp" target="_blank" rel="noopener"><img src="assets/gtl-store.webp" alt="名片內的會員專屬電商頁（測試站）" width="800" height="790" loading="lazy"></a>
-            <a href="assets/gtl-lottery.webp" target="_blank" rel="noopener"><img src="assets/gtl-lottery.webp" alt="活動抽獎系統畫面" width="800" height="500" loading="lazy"></a>
+          <a class="lb main" data-g="gtl" href="assets/gtl-dash.webp"><img src="assets/gtl-dash.webp" alt="報名報到系統總儀表板：活動數、總報名、報到人數與報到率（正式站，金額已遮蔽）" width="1568" height="698" loading="lazy"></a>
+          <div class="thumbs c5">
+            <a class="lb" data-g="gtl" href="assets/gtl-checkin-stats.webp"><img src="assets/gtl-checkin-stats.webp" alt="單場活動報到統計：報名、報到人數與每 15 分鐘的報到曲線" width="1568" height="600" loading="lazy"></a>
+            <a class="lb" data-g="gtl" href="assets/gtl-events.webp"><img src="assets/gtl-events.webp" alt="活動管理：所有活動的海報、日期與報名狀態" width="1568" height="698" loading="lazy"></a>
+            <a class="lb" data-g="gtl" href="assets/gtl-reg.webp"><img src="assets/gtl-reg.webp" alt="手機報名頁：會員掃碼就能填寫報名資料" width="780" height="1688" loading="lazy"></a>
+            <a class="lb" data-g="gtl" href="assets/gtl-venue.webp"><img src="assets/gtl-venue.webp" alt="場地預約日曆：召集人線上預訂，系統擋下同團隊連續預訂" width="1568" height="698" loading="lazy"></a>
+            <a class="lb" data-g="gtl" href="assets/gtl-stress.webp"><img src="assets/gtl-stress.webp" alt="壓力測試頁：模擬多台掃描器、500 人名單與重複掃碼偵測" width="1568" height="698" loading="lazy"></a>
+            <a class="lb" data-g="gtl" href="assets/gtl-bizcard.webp"><img src="assets/gtl-bizcard.webp" alt="電子名片首頁：經銷商專屬數位名片與會員登入" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="gtl" href="assets/gtl-toolbox.webp"><img src="assets/gtl-toolbox.webp" alt="資源庫前台：輔銷資料、證照與產品資訊集中下載" width="800" height="500" loading="lazy"></a>
+            <a class="lb" data-g="gtl" href="assets/gtl-store.webp"><img src="assets/gtl-store.webp" alt="名片內的會員專屬電商頁（測試站）" width="800" height="790" loading="lazy"></a>
+            <a class="lb" data-g="gtl" href="assets/gtl-lottery.webp"><img src="assets/gtl-lottery.webp" alt="活動抽獎系統：匯入名單、選動畫風格就能抽" width="800" height="500" loading="lazy"></a>
           </div>
-          <p>電子名片首頁；下排依序為資源庫、名片電商頁（測試站）、抽獎系統</p>
+          <p>報名報到總儀表板（正式站畫面，個資與金額已遮蔽）<span class="count">點圖放大 · 共 10 張</span></p>
         </div>
       </article>
 
@@ -347,21 +515,28 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <div><dt>做法</dt><dd><ul>
               <li>公開報名連結加上召集人專屬連結，名單即時回到同一個資料庫；召集人只看得到自己的名單。</li>
               <li>報名後自動產生電子票券，現場掃 QR Code 報到。忘了帶票，也能用姓名或身分證辨識（OCR，自動讀取證件上的文字）報到。</li>
-              <li>總儀表板即時顯示報到人數，以及每位召集人的應收、已收金額。</li>
+              <li>總儀表板即時顯示報到人數、報到率，以及每位召集人的應收、已收金額。</li>
+              <li>每場活動畫出每 15 分鐘的報到曲線。以 12/1 這場為例，116 人報名、78 人報到（67%），報到集中在開放後的 15 到 30 分鐘。</li>
               <li>每一次新增、修改、報到都留下操作紀錄，現場有爭議當場可查。</li>
-              <li>上線前做壓力測試（模擬大量人同時報到），資料權限規則寫成 13 項自動測試，全過才能部署。</li>
+              <li>上線前做壓力測試（模擬多台掃描器、500 人同時報到與重複掃碼），資料權限規則寫成 13 項自動測試，全過才能部署。</li>
             </ul></dd></div>
           </dl>
           <div class="reveal">
+            <p class="kgroup">正式站後台即時統計（2026/12/4）</p>
             <div class="kpis">
-              <div class="kpi"><b>47</b><span>場活動</span></div>
-              <div class="kpi"><b>3,629</b><span>筆報名</span></div>
+              <div class="kpi"><b>99</b><span>場活動（95 場公開、4 場邀約制）</span></div>
+              <div class="kpi"><b>7,548</b><span>筆報名</span></div>
+              <div class="kpi"><b>4,044</b><span>筆完成報到</span></div>
+              <div class="kpi"><b>54%</b><span>整體報到率</span></div>
+            </div>
+            <p class="kgroup">資料庫紀錄（統計至 2026/9/20）</p>
+            <div class="kpis">
               <div class="kpi"><b>8,856</b><span>筆現場報到與變更紀錄</span></div>
               <div class="kpi"><b>4,256</b><span>筆紀錄來自單場周年盛典</span></div>
               <div class="kpi"><b>41</b><span>位工作人員與召集人帳號</span></div>
               <div class="kpi"><b>31</b><span>組召集人收款指派</span></div>
             </div>
-            <p class="src">資料來源：系統資料庫統計，正式站 2026/3/30 至 2026/9/20。</p>
+            <p class="src">報到率＝完成報到 ÷ 報名筆數。兩組數字的統計日期不同，所以分開列出。</p>
           </div>
         </div>
 
@@ -398,7 +573,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <div><span class="num">02 / 團隊系統</span><h2>把重複的工作，<br>變成每天在用的系統</h2></div>
         <p>行銷部門的進度、設計交辦、網紅合作和數據報表，原本散在聊天群組和試算表。我用 Google 試算表加 Apps Script（Google 內建的自動化程式）做成網頁系統，團隊不用多花軟體費。</p>
       </div>
-      <div class="note reveal"><span aria-hidden="true">ⓘ</span><span><b>以下為在職公司的內部系統。</b>公司名稱、人員姓名與營收數字都已移除，畫面使用測試資料。</span></div>
+      <div class="note reveal"><span aria-hidden="true">ⓘ</span><span><b>以下為在職公司的內部系統。</b>公司名稱、人員姓名與營收數字都已移除。畫面多為測試資料；使用正式資料的畫面，數字與貼文內容已遮蔽。</span></div>
 
       <article class="case">
         <div class="text reveal">
@@ -406,13 +581,24 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>行銷部專案管理系統</h3>
           <dl>
             <div><dt>問題</dt><dd>任務散在各個聊天群組，主管看不出誰卡住、哪件事逾期，常常到期限當天才發現。</dd></div>
-            <div><dt>做法</dt><dd>儀表板自動標出逾期、本週到期和有風險的任務，每個人有自己的工作台，私密專案依權限顯示。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>儀表板自動標出逾期、本週到期和有風險的任務。</li>
+              <li>每個人有自己的工作台，只看到自己負責的事；私密專案依權限顯示。</li>
+              <li>行銷規劃用時程表排開，檔期衝突一眼看出來。</li>
+              <li>任務的討論和異動集中在動態牆，不用回頭翻聊天紀錄。</li>
+            </ul></dd></div>
             <div><dt>結果</dt><dd class="result">迭代超過 140 個版本，部門日常的任務進度都在這裡追蹤。</dd></div>
           </dl>
         </div>
         <div class="shot reveal">
-          <a href="assets/project-hub.webp" target="_blank" rel="noopener"><img src="assets/project-hub.webp" alt="專案管理系統儀表板：任務統計、需盯的檢查點與人員儀表板（測試資料）" width="1400" height="875" loading="lazy"></a>
-          <p>儀表板總覽（測試資料）</p>
+          <a class="lb main" data-g="mkt" href="assets/project-hub.webp"><img src="assets/project-hub.webp" alt="專案管理系統儀表板：任務統計、需盯的檢查點與人員儀表板（測試資料）" width="1400" height="875" loading="lazy"></a>
+          <div class="thumbs c4">
+            <a class="lb" data-g="mkt" href="assets/mkt-home.webp"><img src="assets/mkt-home.webp" alt="系統入口：依身分進入個人工作台或主管儀表板" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="mkt" href="assets/mkt-workspace.webp"><img src="assets/mkt-workspace.webp" alt="個人工作台：自己負責的任務、到期日與待辦（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="mkt" href="assets/mkt-plan.webp"><img src="assets/mkt-plan.webp" alt="行銷規劃時程表：各檔期與專案排在同一條時間軸（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="mkt" href="assets/mkt-feed.webp"><img src="assets/mkt-feed.webp" alt="動態牆：任務的討論與異動集中顯示（測試資料）" width="1400" height="875" loading="lazy"></a>
+          </div>
+          <p>儀表板總覽（測試資料）<span class="count">點圖放大 · 共 5 張</span></p>
         </div>
       </article>
 
@@ -422,13 +608,25 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>設計任務派工系統</h3>
           <dl>
             <div><dt>問題</dt><dd>設計需求靠口頭交辦，版本一多就分不清哪張是最終稿，確認也拖得很慢。</dd></div>
-            <div><dt>做法</dt><dd>交辦、進度和待我確認放在同一頁，依送出時間排序。另外寫了 77 項自動測試，改版時先跑過，避免改壞舊功能。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>交辦、進度和待我確認放在同一頁，依送出時間排序。</li>
+              <li>設計師有自己的工作台，每週自動統計件數與進度。</li>
+              <li>每個案件有時間軸，記下每次交稿、修改和確認，最終稿不會搞混。</li>
+              <li>寫了 77 項自動測試，改版時先跑過，避免改壞舊功能。</li>
+            </ul></dd></div>
             <div><dt>結果</dt><dd class="result">累計處理約 80 件設計案，交辦與確認都留下紀錄。</dd></div>
           </dl>
         </div>
         <div class="shot reveal">
-          <a href="assets/design-hub.webp" target="_blank" rel="noopener"><img src="assets/design-hub.webp" alt="設計派工系統管理台：交辦、交辦狀況與待確認清單（測試資料）" width="1400" height="875" loading="lazy"></a>
-          <p>派工管理台（測試資料）</p>
+          <a class="lb main" data-g="design" href="assets/design-hub.webp"><img src="assets/design-hub.webp" alt="設計派工系統管理台：交辦、交辦狀況與待確認清單（測試資料）" width="1400" height="875" loading="lazy"></a>
+          <div class="thumbs c5">
+            <a class="lb" data-g="design" href="assets/design-work.webp"><img src="assets/design-work.webp" alt="設計師工作台：手上案件與截止日（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="design" href="assets/design-weekly.webp"><img src="assets/design-weekly.webp" alt="每週統計：各類設計件數與進度（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="design" href="assets/design-timeline.webp"><img src="assets/design-timeline.webp" alt="案件時間軸：每次交稿、修改與確認的紀錄（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="design" href="assets/design-proc.webp"><img src="assets/design-proc.webp" alt="流程看板：案件依階段分欄（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="design" href="assets/design-detail.webp"><img src="assets/design-detail.webp" alt="案件詳細：需求、尺寸、附件與確認按鈕（測試資料）" width="1400" height="875" loading="lazy"></a>
+          </div>
+          <p>派工管理台（測試資料）<span class="count">點圖放大 · 共 6 張</span></p>
         </div>
       </article>
 
@@ -438,32 +636,105 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>網紅合作資料庫</h3>
           <dl>
             <div><dt>問題</dt><dd>網紅名單、合約和勞報單分散在不同檔案，每次合作的成本與成效都算不清楚。</dd></div>
-            <div><dt>做法</dt><dd>名單、合作流程、費用與預算放進同一個系統。從邀約、簽約、寄送到發文，每一步都看得到卡在哪裡。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>名單、合作流程、費用與預算放進同一個系統。</li>
+              <li>用標籤組合篩選網紅，找人不用翻試算表。</li>
+              <li>從邀約、簽約、寄送到發文，工作台顯示每一步卡在哪裡。</li>
+              <li>網紅端有自己的填寫頁，合作資料由對方直接回填，不用來回傳訊息。</li>
+            </ul></dd></div>
             <div><dt>結果</dt><dd class="result">迭代 84 個版本，合作狀況和預算使用率一頁看完。</dd></div>
           </dl>
         </div>
         <div class="shot reveal">
-          <a href="assets/kol-db.webp" target="_blank" rel="noopener"><img src="assets/kol-db.webp" alt="網紅資料庫合作分析頁：專案數、合作費用與流程漏斗（測試資料）" width="1400" height="875" loading="lazy"></a>
-          <p>合作分析頁（測試資料）</p>
+          <a class="lb main" data-g="kol" href="assets/kol-db.webp"><img src="assets/kol-db.webp" alt="網紅資料庫合作分析頁：專案數、合作費用與流程漏斗（測試資料）" width="1400" height="875" loading="lazy"></a>
+          <div class="thumbs c4">
+            <a class="lb" data-g="kol" href="assets/kol-list.webp"><img src="assets/kol-list.webp" alt="網紅名單：卡片顯示平台、粉絲數與合作評分（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="kol" href="assets/kol-tags.webp"><img src="assets/kol-tags.webp" alt="標籤探索：用標籤組合篩選合適的網紅（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="kol" href="assets/kol-work.webp"><img src="assets/kol-work.webp" alt="工作台：各合作階段的待辦（測試資料）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="kol" href="assets/kol-portal.webp"><img src="assets/kol-portal.webp" alt="網紅端填寫頁：合作資料由網紅直接回填（測試資料）" width="1400" height="875" loading="lazy"></a>
+          </div>
+          <p>合作分析頁（測試資料）<span class="count">點圖放大 · 共 5 張</span></p>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <div class="text reveal">
+          <p class="tag">流量追蹤</p>
+          <h3>UTM 追蹤連結管理系統</h3>
+          <dl>
+            <div><dt>問題</dt><dd>UTM 是加在網址後面、用來辨識流量來源的標記。每個人命名方式不同，同一個活動在報表裡被拆成好幾筆，成效對不回來源。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>統一產生連結和短網址，命名規則由系統套用，不靠人記。</li>
+              <li>所有連結可以依通路、執行者、期間查詢與複製，網紅連結直接跳到網紅資料庫。</li>
+              <li>健檢頁自動抓出常見錯誤：網站有流量但表上沒登記、同名不同大小寫、官網內部連結誤加 UTM、日期不合理、活動名稱重複。</li>
+              <li>成效分析直接接 GA4（Google 網站分析），每個連結帶來的進站、購買一頁看完。</li>
+            </ul></dd></div>
+            <div><dt>結果</dt><dd class="result">團隊採用率 100%，每筆成效都對得回來源。</dd></div>
+          </dl>
+        </div>
+        <div class="shot reveal">
+          <a class="lb main" data-g="utm" href="assets/utm-create.webp"><img src="assets/utm-create.webp" alt="UTM 產生器：選活動與平台，自動組出連結與短網址" width="1400" height="875" loading="lazy"></a>
+          <div class="thumbs">
+            <a class="lb" data-g="utm" href="assets/utm-search.webp"><img src="assets/utm-search.webp" alt="連結查詢：依通路、執行者、期間篩選與複製" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="utm" href="assets/utm-health.webp"><img src="assets/utm-health.webp" alt="連結健檢：自動抓出沒登記、大小寫不一致、日期不合理等錯誤（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="utm" href="assets/utm-analysis.webp"><img src="assets/utm-analysis.webp" alt="成效分析：每個連結帶來的進站與購買（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
+          </div>
+          <p>UTM 產生器<span class="count">點圖放大 · 共 4 張</span></p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="text reveal">
+          <p class="tag">數據報表</p>
+          <h3>行銷數據儀表板</h3>
+          <dl>
+            <div><dt>問題</dt><dd>每週要從廣告後台、網站分析、訂單系統分別下載報表再貼在一起，花時間又容易貼錯。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>每天自動整合 6 個資料來源，總覽頁看營收、流量和廣告的趨勢。</li>
+              <li>官網頁拆開看各流量來源的表現。</li>
+              <li>每個數字都和各平台原始報表核對過，口徑寫清楚。</li>
+            </ul></dd></div>
+            <div><dt>結果</dt><dd class="result">和原始報表核對 0 差異，不再手動貼報表。</dd></div>
+          </dl>
+        </div>
+        <div class="shot reveal">
+          <a class="lb main" data-g="dash" href="assets/dash-overview.webp"><img src="assets/dash-overview.webp" alt="行銷數據儀表板總覽：營收、流量與廣告趨勢（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
+          <div class="thumbs c2">
+            <a class="lb" data-g="dash" href="assets/dash-site.webp"><img src="assets/dash-site.webp" alt="官網頁：各流量來源的表現（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
+          </div>
+          <p>儀表板總覽（正式資料，數字已遮蔽）<span class="count">點圖放大 · 共 2 張</span></p>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <div class="text reveal">
+          <p class="tag">輿情監控</p>
+          <h3>品牌輿情監控系統</h3>
+          <dl>
+            <div><dt>問題</dt><dd>社群和論壇上的品牌討論很分散，負評常常發酵好幾天才被看到。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>每天自動掃描社群與論壇上的品牌討論。</li>
+              <li>AI 讀完全文和留言，判讀情緒與重點，再送出日報。</li>
+              <li>待處理貼文依急迫性排序，分成「要壓制的負面搜尋」和「可以接的機會」兩欄。</li>
+              <li>公關統計頁追蹤每日負面聲量、曝光與機會數，和上個月比較。</li>
+            </ul></dd></div>
+            <div><dt>結果</dt><dd class="result">迭代 50 個版本，品牌討論每天固定有人看、有紀錄。</dd></div>
+          </dl>
+        </div>
+        <div class="shot reveal">
+          <a class="lb main" data-g="mon" href="assets/monitor-main.webp"><img src="assets/monitor-main.webp" alt="輿情監控主畫面：依急迫性排序的待處理事項與公關統計（貼文內容已模糊）" width="1400" height="875" loading="lazy"></a>
+          <p>監控主畫面（貼文內容已模糊）</p>
         </div>
       </article>
 
       <div class="more reveal">
         <div>
-          <h4>UTM 追蹤連結管理</h4>
-          <p>UTM 是加在網址後面、用來辨識流量來源的標記。系統統一產生連結與短網址，團隊採用率 <strong>100%</strong>，每筆成效都對得回來源。</p>
-        </div>
-        <div>
-          <h4>行銷數據儀表板</h4>
-          <p>每天自動整合 <strong>6 個</strong>資料來源，和各平台原始報表核對 <strong>0 差異</strong>，不再手動貼報表。</p>
-        </div>
-        <div>
-          <h4>品牌輿情監控</h4>
-          <p>每天掃描社群與論壇上的品牌討論，由 AI 判讀重點後送出日報。迭代 <strong>50 個</strong>版本。</p>
-        </div>
-        <div>
           <h4>共同原則</h4>
           <p>每套系統都有版本紀錄、可以退回，正式上線前先在測試畫面驗過。</p>
+        </div>
+        <div>
+          <h4>不多花軟體費</h4>
+          <p>全部建在公司既有的 Google 帳號上，沒有額外的訂閱費用。</p>
         </div>
       </div>
     </div>
@@ -500,8 +771,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
       <div class="method">
         <div class="shot reveal">
-          <a href="assets/meeting-room.webp" target="_blank" rel="noopener"><img src="assets/meeting-room.webp" alt="AI 專案會議室：Claude 與 Codex 在同一個看板討論與分工" width="1280" height="720" loading="lazy"></a>
-          <p>AI 專案會議室：兩個 AI 在同一個看板討論、分工、互相檢查</p>
+          <a class="lb main" data-g="meet" href="assets/meeting-room.webp"><img src="assets/meeting-room.webp" alt="AI 專案會議室：Claude 與 Codex 在同一個看板討論與分工" width="1280" height="720" loading="lazy"></a>
+          <div class="thumbs c2">
+            <a class="lb" data-g="meet" href="assets/meeting-dark.webp"><img src="assets/meeting-dark.webp" alt="會議室討論串：兩個 AI 針對同一個議題提出方案、互相找漏洞" width="1280" height="800" loading="lazy"></a>
+            <a class="lb" data-g="meet" href="assets/meeting-quota.webp"><img src="assets/meeting-quota.webp" alt="額度面板：兩個 AI 的剩餘額度、使用中的模型與回應延遲" width="640" height="880" loading="lazy"></a>
+          </div>
+          <p>AI 專案會議室：兩個 AI 在同一個看板討論、分工、互相檢查<span class="count">點圖放大 · 共 3 張</span></p>
         </div>
         <ol class="reveal">
           <li><h4>多個 AI 在同一間會議室協作</h4><p>自建本機看板，讓 Claude 與 Codex 兩個 AI 討論、分工、互相找漏洞。決策、待辦和交付驗收集中一處，我只負責拍板。</p></li>
@@ -527,9 +802,19 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <footer>
   <div class="wrap">
     <span>© 2026 Leo</span>
-    <span>內部系統畫面皆為測試資料，已移除公司與個人資訊。</span>
+    <span>在職公司系統已移除公司與個人資訊；正式站畫面的個資、金額與數字已遮蔽。</span>
   </div>
 </footer>
+
+<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="圖片檢視" hidden>
+  <button type="button" class="lb-close" aria-label="關閉">✕</button>
+  <button type="button" class="lb-prev" aria-label="上一張">←</button>
+  <figure>
+    <img alt="">
+    <figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-next" aria-label="下一張">→</button>
+</div>
 
 <script>
 document.body.classList.remove('no-js');
@@ -544,6 +829,89 @@ document.body.classList.remove('no-js');
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  var box = document.getElementById('lbox');
+  var img = box.querySelector('img');
+  var cap = box.querySelector('.lb-cap');
+  var cnt = box.querySelector('.lb-count');
+  var btnClose = box.querySelector('.lb-close');
+  var btnPrev = box.querySelector('.lb-prev');
+  var btnNext = box.querySelector('.lb-next');
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
+  var list = [], idx = 0, opener = null;
+
+  function uniqueGroup(g) {
+    var seen = {}, out = [];
+    links.forEach(function (l) {
+      if (l.dataset.g !== g) return;
+      var h = l.getAttribute('href');
+      if (seen[h]) return;
+      seen[h] = true; out.push(l);
+    });
+    return out;
+  }
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    var a = list[idx], t = a.querySelector('img');
+    img.src = a.getAttribute('href');
+    img.alt = t ? t.alt : '';
+    cap.textContent = t ? t.alt : '';
+    cnt.textContent = (idx + 1) + ' / ' + list.length;
+    var multi = list.length > 1;
+    btnPrev.hidden = !multi; btnNext.hidden = !multi;
+    var n = list[(idx + 1) % list.length];
+    if (n) { var pre = new Image(); pre.src = n.getAttribute('href'); }
+  }
+  function open(a) {
+    opener = a;
+    list = uniqueGroup(a.dataset.g);
+    var h = a.getAttribute('href'), start = 0;
+    list.forEach(function (l, i) { if (l.getAttribute('href') === h) start = i; });
+    show(start);
+    box.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { box.classList.add('on'); });
+    btnClose.focus();
+  }
+  function close() {
+    box.classList.remove('on');
+    box.hidden = true;
+    img.src = '';
+    document.documentElement.style.overflow = '';
+    if (opener) opener.focus();
+  }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault(); open(a);
+    });
+  });
+  btnClose.addEventListener('click', close);
+  btnPrev.addEventListener('click', function () { show(idx - 1); });
+  btnNext.addEventListener('click', function () { show(idx + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.tagName === 'FIGURE') close(); });
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') { close(); }
+    else if (e.key === 'ArrowLeft') { show(idx - 1); }
+    else if (e.key === 'ArrowRight') { show(idx + 1); }
+    else if (e.key === 'Tab') {
+      var f = [btnClose, btnPrev, btnNext].filter(function (b) { return !b.hidden; });
+      var i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+  var sx = null;
+  box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50 && list.length > 1) show(idx + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
 })();
 </script>
 </body>
