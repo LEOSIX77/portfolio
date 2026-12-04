@@ -232,6 +232,7 @@ a.lb img { transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .2s; }
 /* Compact list */
 .more { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); margin-top: 24px; }
 @media (min-width: 760px) { .more { grid-template-columns: repeat(2, 1fr); column-gap: 56px; } }
+@media (min-width: 1000px) { .more.three { grid-template-columns: repeat(3, 1fr); column-gap: 44px; } }
 .more div { padding: 26px 0; border-bottom: 1px solid var(--line); }
 .more h4 { margin: 0 0 6px; font-size: 18px; font-weight: 700; font-family: "Noto Sans TC", var(--sans); }
 .more p { margin: 0; color: var(--muted); font-size: 15.5px; }
@@ -341,7 +342,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <a class="btn btn-ghost" href="#contact">聯絡方式</a>
         </div>
         <div class="facts">
-          <div><b>2 套</b><span>AI 商業產品已上線</span></div>
+          <div><b>3 套</b><span>對外營運的產品</span></div>
           <div><b>6 套</b><span>團隊每天在用的系統</span></div>
           <div><b>1 人</b><span>從規劃、設計到上線</span></div>
         </div>
@@ -357,7 +358,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <div class="head reveal">
         <div><span class="num">01 / 跨領域</span><h2>為什麼一個人，<br>做得出這麼多種系統</h2></div>
-        <p>AI 能把想法寫成程式，但它不知道該做什麼、做成什麼樣子、怎麼確認有效。這些判斷來自我在不同領域累積的經驗，每一段經驗都直接變成下面某一套系統。</p>
+        <p>AI 能寫程式，但不知道該做什麼、做成什麼樣子、怎麼驗證有效。這些判斷來自我在不同領域的經驗，每一段都直接變成下面某一套系統。</p>
       </div>
       <div class="cross reveal">
         <div class="xrow">
@@ -383,7 +384,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <div class="xrow">
           <h3><small>行銷長</small>團隊管理與考核</h3>
           <p>帶過團隊、設計過考核，知道主管要看什麼、同仁卡在哪裡。<b>系統解決的是管理問題</b>，不只是記錄工具。</p>
-          <div class="xcases"><a class="chip" href="#s-project">專案管理</a><a class="chip" href="#s-design">設計派工</a><a class="chip" href="#s-kol">網紅合作</a></div>
+          <div class="xcases"><a class="chip" href="#s-project">專案管理</a><a class="chip" href="#s-design">設計派工</a><a class="chip" href="#s-kol">網紅合作</a><a class="chip" href="#p-ugc">UGC 接案平台</a></div>
         </div>
         <div class="xrow">
           <h3><small>前一份工作</small>組織與活動經營</h3>
@@ -399,7 +400,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <div class="head reveal">
         <div><span class="num">02 / 產品</span><h2>從市場需求出發，<br>一個人把產品做上線</h2></div>
-        <p>先找出一群人真正卡住、而且願意付費解決的問題，再把解法做成能自助註冊、線上付款的服務。從市場定位、產品設計到上線營運，一人完成。</p>
+        <p>先找出有人卡住、願意付費解決的問題，再做成能自助使用的線上服務。從市場定位、產品設計到上線營運，一人完成。</p>
       </div>
 
       <article class="case" id="p-itsu">
@@ -408,14 +409,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>It'sU：讓服飾電商的顧客，下單前先看到自己穿上的樣子</h3>
           <p class="uses"><span class="chip">產品設計</span><span class="chip">消費心理</span><span class="chip">電商營運</span></p>
           <dl>
-            <div><dt>痛點</dt><dd>網購衣服看不到穿在自己身上的樣子。顧客猶豫、放棄購物車，收到後覺得「跟想像的不一樣」就退貨。大品牌能自己開發試穿功能，中小品牌沒有預算，也沒有工程師。</dd></div>
+            <div><dt>痛點</dt><dd>網購衣服看不到上身效果，顧客猶豫、棄單，收到後又因為「跟想像的不一樣」退貨。大品牌能自己開發試穿功能，中小品牌沒預算也沒工程師。</dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>顧客：</b>在商品頁上傳一張自拍，約 20 秒看到自己穿上的樣子，不用離開網站。</li>
-              <li><b>品牌：</b>不用改網站、不用工程師，申請當天就能上線。</li>
-              <li><b>行銷：</b>一張商品圖就能做出模特兒形象照，新品上架不必等拍攝（Pro 方案）。</li>
-              <li><b>品類：</b>衣服、鞋包、飾品到行李箱都能試，一套服務涵蓋全店商品。</li>
+              <li><b>顧客：</b>在商品頁上傳自拍，約 20 秒看到自己穿上的樣子。</li>
+              <li><b>品牌：</b>不改網站、不用工程師，申請當天上線。</li>
+              <li><b>行銷：</b>一張商品圖做出模特兒形象照，上新品不等拍攝。</li>
+              <li><b>品類：</b>衣服、鞋包、飾品到行李箱，一套涵蓋全店。</li>
             </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">已正式對外營運：三種訂閱方案、線上付款，品牌可免費試用，24 小時內啟用。上線前通過資安檢測與金流測試。</dd></div>
+            <div><dt>成果</dt><dd class="result">已正式對外營運：三種訂閱方案、線上付款，免費試用 24 小時內啟用。上線前通過資安檢測與金流測試。</dd></div>
           </dl>
           <a class="link" href="https://its-u.app" target="_blank" rel="noopener">its-u.app ↗</a>
         </div>
@@ -434,16 +435,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="value">
         <div class="value-head reveal">
           <div><p class="tag">It'sU 的價值，拆開來看</p><h3>品牌要的不是好玩的試穿功能，而是能幫忙賣東西的工具</h3></div>
-          <p>品牌評估試穿服務，最在意四件事：裝不裝得起來、顧客會不會用、用了會不會買、數據和隱私顧不顧得到。It'sU 逐一回答。</p>
+          <p>品牌最在意四件事：裝不裝得起來、顧客會不會用、用了會不會買、數據和隱私顧不顧得到。</p>
         </div>
         <div class="vgrid">
           <section class="v reveal">
             <span class="vnum">01 · 簡易安裝</span>
             <h4>不用工程師，申請當天就上線</h4>
-            <p>中小品牌多半沒有工程師，改網站要外包、要排期，好功能也裝不上去。</p>
+            <p>中小品牌多半沒有工程師，改網站要外包、要排期。</p>
             <ul>
-              <li><b>約 30 秒裝好：</b>貼上一段代碼就完成，不動原本的網站。</li>
-              <li><b>新品自動支援：</b>每個商品頁自動出現「試穿」按鈕，上新品不用另外設定。</li>
+              <li><b>約 30 秒裝好：</b>貼上一段代碼，不動原本的網站。</li>
+              <li><b>新品自動支援：</b>商品頁自動出現「試穿」按鈕。</li>
               <li><b>平台不挑：</b>Shopify、WooCommerce 與一般電商網站都能用。</li>
             </ul>
             <div class="vshots">
@@ -455,12 +456,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <section class="v reveal">
             <span class="vnum">02 · 消費心理學</span>
             <h4>試穿不是噱頭，是推人下單的設計</h4>
-            <p>顧客猶豫，多半是因為想像不出來、不確定。每一步試穿，都對應一個讓人想買的理由：</p>
+            <p>顧客猶豫，多半是想像不出來。每一步試穿都對應一個想買的理由：</p>
             <ul>
-              <li><b>稟賦效應：</b>看到自己穿上的樣子，心裡已經把它當成自己的，放下反而覺得可惜。</li>
-              <li><b>投入感（IKEA 效應）：</b>上傳、等待、比對，花了時間的人更想完成購買。</li>
-              <li><b>降低不確定性：</b>「跟想像的不一樣」是網購退貨的常見原因。先看到上身效果，買的就不再是猜測。</li>
-              <li><b>自我形象：</b>試穿圖是一張「更好的自己」，購買變成認同自己的決定。</li>
+              <li><b>稟賦效應：</b>看到自己穿上，就覺得已經是自己的。</li>
+              <li><b>投入感：</b>花時間上傳、等待，更想完成購買。</li>
+              <li><b>降低不確定性：</b>先看到上身效果，不再用猜的。</li>
+              <li><b>自我形象：</b>試穿圖是「更好的自己」，購買變成認同自己。</li>
             </ul>
             <div class="vshots">
               <a class="lb" data-g="itsu" href="assets/itsu-psych.webp"><img src="assets/itsu-psych.webp" alt="官網的消費心理學說明：稟賦效應、投入感、降低不確定性、自我形象" width="1400" height="1089" loading="lazy"></a>
@@ -471,11 +472,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <section class="v reveal">
             <span class="vnum">03 · AI 攝影工作室（Pro 方案）</span>
             <h4>一張商品圖，做出能直接上架的形象照</h4>
-            <p>拍一組形象照要租攝影棚、請模特兒和攝影師。新品一多，小品牌拍不完、也拍不起。</p>
+            <p>拍形象照要租棚、請模特兒，新品一多，小品牌拍不完也拍不起。</p>
             <ul>
-              <li><b>不用租棚：</b>用品牌自己的商品圖，產出模特兒穿搭照與情境照。</li>
-              <li><b>素材一次備齊：</b>官網、電商平台和社群需要的尺寸一起產出，另有海報合成與素材庫。</li>
-              <li><b>上新品不卡拍攝：</b>商品到貨當天就有形象照可以上架。</li>
+              <li><b>不用租棚：</b>用商品圖產出模特兒照與情境照。</li>
+              <li><b>一次備齊：</b>官網、電商和社群的尺寸一起產出。</li>
+              <li><b>不卡上架：</b>商品到貨當天就有形象照。</li>
             </ul>
             <div class="vshots flow">
               <a class="lb" data-g="itsu" href="assets/itsu-dress-product.webp"><img src="assets/itsu-dress-product.webp" alt="步驟起點：品牌提供的商品平拍圖" width="700" height="900" loading="lazy"><span class="lbl">商品圖</span></a>
@@ -488,10 +489,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <span class="vnum">04 · 品牌融合、數據與隱私</span>
             <h4>融入品牌風格，看得到數據，顧客也放心</h4>
             <ul>
-              <li><b>品牌融合：</b>按鈕顏色、樣式、品牌 LOGO 都能自訂，融入原本的網站風格。</li>
-              <li><b>數據儀表板：</b>看得到哪些商品最多人試穿，行銷可以拿來挑主推商品、排檔期。</li>
-              <li><b>隱私：</b>自拍只在生成時暫存，完成後立即刪除，不拿去訓練模型。</li>
-              <li><b>收費：</b>月費加點數，沒有設定費，先免費試用再決定。</li>
+              <li><b>品牌融合：</b>按鈕顏色、樣式、LOGO 都能自訂。</li>
+              <li><b>數據儀表板：</b>看出哪些商品最多人試穿，挑主推、排檔期有依據。</li>
+              <li><b>隱私：</b>自拍生成後立即刪除，不拿去訓練模型。</li>
             </ul>
             <div class="plans">
               <div class="plan"><h5>FREE</h5><b>NT$ 0</b><span>送 50 點，試用不綁約</span></div>
@@ -508,14 +508,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>RenoShow：一杯咖啡的時間，做出設計公司接案用的空間效果圖</h3>
           <p class="uses"><span class="chip">視覺設計</span><span class="chip">產品定位</span><span class="chip">社群行銷</span></p>
           <dl>
-            <div><dt>痛點</dt><dd>室內設計公司接案前要給客戶看效果圖。外包 3D 渲染一張約 3,000 到 5,000 元，還要等 3 到 5 天；客戶想換個風格，又是一筆錢、一段等待。完工照也很難變成吸睛的社群素材。</dd></div>
+            <div><dt>痛點</dt><dd>設計公司提案要給客戶看效果圖。外包渲染一張約 3,000 到 5,000 元、要等 3 到 5 天，客戶想換風格又得重來。</dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>提案更快成交：</b>上傳毛胚屋或施工前照片，幾分鐘換出多種裝潢風格，客戶當場就能比較。</li>
-              <li><b>減少做完才後悔：</b>家具、窗簾、燈具先放進照片看搭配，溝通成本降低。</li>
-              <li><b>完工就是行銷素材：</b>施工前後自動做成對比圖和短影音，直接發社群接下一個案子。</li>
+              <li><b>提案更快成交：</b>上傳施工前照片，幾分鐘換出多種風格，客戶當場比較。</li>
+              <li><b>減少做完才後悔：</b>家具、燈具先放進照片看搭配。</li>
+              <li><b>完工就是素材：</b>前後對比圖和短影音直接發社群接下一案。</li>
             </ul></dd></div>
             <div><dt>適合誰</dt><dd>室內設計師、房仲，以及自己裝潢的屋主。</dd></div>
-            <div><dt>成果</dt><dd class="result">2026 年 4 月起正式收費營運，中英雙語、訂閱制，註冊、付款到出圖都能線上自助完成。效果圖從等 3 到 5 天縮短到幾分鐘，已累積 24 位註冊用戶、223 次生成。</dd></div>
+            <div><dt>成果</dt><dd class="result">2026 年 4 月起正式收費營運，註冊、付款到出圖全程線上自助。效果圖從 3 到 5 天縮短到幾分鐘，已累積 24 位註冊用戶、223 次生成。</dd></div>
           </dl>
           <a class="link" href="https://renoshow.app" target="_blank" rel="noopener">renoshow.app ↗</a>
         </div>
@@ -531,20 +531,46 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         </div>
       </article>
 
-      <article class="case" id="p-gtl">
+      <article class="case" id="p-ugc">
+        <div class="text reveal">
+          <p class="tag">UGC 創作者接案平台（LINE）</p>
+          <h3>UGC 接案平台：從發案、報名到交件結算，全在 LINE 裡完成</h3>
+          <p class="uses"><span class="chip">網紅行銷</span><span class="chip">流程設計</span><span class="chip">團隊管理</span></p>
+          <dl>
+            <div><dt>痛點</dt><dd>找素人創作者合作，報名靠表單、聯絡靠私訊、交件靠截圖。名單、報價、合約和付款散在各處，案子一多就漏人、漏件、漏帳。</dd></div>
+            <div><dt>帶來的價值</dt><dd><ul>
+              <li><b>創作者：</b>加 LINE 官方帳號就能看案、報名、報價和交件，不用下載 App。</li>
+              <li><b>發案方：</b>依類型、地區、粉絲數篩人，新案只推給符合條件的創作者。</li>
+              <li><b>營運：</b>錄取、交件、結算走同一條流程，逾期自動提醒，每一步都有紀錄。</li>
+            </ul></dd></div>
+            <div><dt>成果</dt><dd class="result">2026 年 10 月上線，創作者透過 LINE 官方帳號完成綁定與報名。支援報價、名額、比稿、專案四種合作模式；證件與合約檔案存在私有空間，授權後才能查看。</dd></div>
+          </dl>
+        </div>
+        <div class="shot reveal">
+          <a class="lb main" data-g="ugc" href="assets/ugc-main.webp"><img src="assets/ugc-main.webp" alt="創作者在 LINE 裡看到的畫面：案件列表、案件詳情與我的報名進度（示範資料）" width="1600" height="1000" loading="lazy"></a>
+          <div class="thumbs c4">
+            <a class="lb" data-g="ugc" href="assets/ugc-admin-cases.webp"><img src="assets/ugc-admin-cases.webp" alt="管理後台：所有案件的類型、名額與狀態（示範資料）" width="1440" height="900" loading="lazy"></a>
+            <a class="lb" data-g="ugc" href="assets/ugc-admin-push.webp"><img src="assets/ugc-admin-push.webp" alt="推播新案：依類型、地區、性別、年齡與粉絲數篩選創作者（示範資料）" width="1440" height="900" loading="lazy"></a>
+            <a class="lb" data-g="ugc" href="assets/ugc-admin-review.webp"><img src="assets/ugc-admin-review.webp" alt="報名審核：勾選錄取，同步發送 LINE 通知（示範資料）" width="1440" height="900" loading="lazy"></a>
+            <a class="lb" data-g="ugc" href="assets/ugc-admin-pending.webp"><img src="assets/ugc-admin-pending.webp" alt="待處理：跨案件彙整待審交件與逾期未交（示範資料）" width="1440" height="900" loading="lazy"></a>
+          </div>
+          <p>創作者端畫面（示範資料）<span class="count">點圖放大 · 共 5 張</span></p>
+        </div>
+      </article>
+
+      <article class="case flip" id="p-gtl">
         <div class="text reveal">
           <p class="tag">直銷組織的會員與活動系統（前一份工作）</p>
           <h3>全球真愛：把名片、報名報到、抽獎和資源庫，做成一整套會員工具</h3>
           <p class="uses"><span class="chip">組織經營</span><span class="chip">活動執行</span><span class="chip">介面設計</span></p>
           <dl>
-            <div><dt>痛點</dt><dd>經銷商要自己做名片、到處找輔銷資料。活動報到靠紙本點名，抽獎靠人工，工具各自為政，資料也對不起來。</dd></div>
+            <div><dt>痛點</dt><dd>經銷商自己做名片、到處找資料；活動靠紙本點名、人工抽獎，工具各自為政，資料對不起來。</dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>經銷商：</b>一張電子名片整合聯絡方式、作品與專屬購物入口，分享出去的連結自動帶入會員編號，業績歸屬清楚。</li>
-              <li><b>總部辦活動：</b>線上報名、電子票券、掃碼報到，名單與收款即時彙整（下方詳述）。</li>
-              <li><b>輔銷資料：</b>集中在資源庫，會員隨時下載最新版本，不再到處詢問。</li>
-              <li><b>活動抽獎：</b>匯入名單就能抽，現場有動畫氣氛，結果公開透明。</li>
+              <li><b>經銷商：</b>電子名片整合聯絡方式與專屬購物入口，業績歸屬自動帶入。</li>
+              <li><b>總部辦活動：</b>線上報名、掃碼報到，名單與收款即時彙整（下方詳述）。</li>
+              <li><b>資源庫與抽獎：</b>輔銷資料隨時下載；匯入名單就能抽獎，結果公開。</li>
             </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">4 個網站正式上線，累計 99 場活動、7,548 筆報名在系統上完成。離職前完成交接，接手同仁可以獨立維護。</dd></div>
+            <div><dt>成果</dt><dd class="result">4 個網站正式上線，累計 99 場活動、7,548 筆報名。離職前完成交接，同仁可獨立維護。</dd></div>
           </dl>
           <a class="link" href="https://card.gtlovegroup.com" target="_blank" rel="noopener">電子名片 ↗</a>
           <a class="link" href="https://truelovecheck.app" target="_blank" rel="noopener">報名報到 ↗</a>
@@ -579,12 +605,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
               <li><b>爭議查不到：</b>「我明明報名了」「我報到了系統說沒有」，沒有紀錄能還原是誰改過資料。</li>
             </ul></dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>總部不用再彙整：</b>每位召集人有專屬報名連結，名單即時回到同一處；召集人只看得到自己的名單。</li>
-              <li><b>報到口不再排長龍：</b>掃電子票券就報到；忘了帶票，拍身分證或輸入姓名也能報到。</li>
-              <li><b>人數與金額一眼看清：</b>總儀表板即時顯示報到率，以及每位召集人的應收、已收金額。</li>
-              <li><b>用數據安排人力：</b>每場活動都有每 15 分鐘的報到曲線。以 12/1 這場為例，116 人報名、78 人報到（67%），人潮集中在開放後 15 到 30 分鐘，下次就知道那段時間要多開報到口。</li>
-              <li><b>爭議當場查得到：</b>每次新增、修改、報到都有紀錄，「我明明報名了」可以馬上還原。</li>
-              <li><b>大型活動撐得住：</b>單場周年盛典就有 4,256 筆報到與變更紀錄，現場運作順暢。</li>
+              <li><b>總部不用再彙整：</b>每位召集人有專屬報名連結，名單即時回到同一處。</li>
+              <li><b>報到口不再排長龍：</b>掃電子票券報到；忘了帶票，輸入姓名也行。</li>
+              <li><b>用數據安排人力：</b>每 15 分鐘一條報到曲線。12/1 那場 116 人報名、78 人報到，人潮集中在開放後 15 到 30 分鐘，下次就知道何時多開報到口。</li>
+              <li><b>爭議當場查得到：</b>每次新增、修改、報到都有紀錄，可馬上還原。</li>
             </ul></dd></div>
           </dl>
           <div class="reveal">
@@ -610,22 +634,22 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <div class="more others reveal">
           <div>
             <h4>場地預約</h4>
-            <p>召集人在日曆上搶訂場地，系統自動擋下同一團隊連續預訂，讓場地公平輪流使用。</p>
+            <p>日曆線上預訂，自動擋下同團隊連續預訂，場地公平輪流。</p>
             <p class="stat"><strong>5</strong> 個場地 · <strong>12</strong> 個團隊 · <strong>104</strong> 筆預約（2026/7/7 至 9/19）</p>
           </div>
           <div>
             <h4>電子名片</h4>
-            <p>經銷商一頁整合聯絡方式、作品與專屬電商入口。另提出對外銷售提案：月訂閱加點數儲值。</p>
+            <p>一頁整合聯絡方式、作品與專屬電商入口，並提出對外銷售方案。</p>
             <p class="stat">服務對象約 <strong>1,500</strong> 名會員 · 提案估算開發成本為傳統團隊的 <strong>1/10 至 1/30</strong></p>
           </div>
           <div>
             <h4>資源庫（百寶箱）</h4>
-            <p>輔銷資料、證照資料、產品資訊集中一處，會員免登入就能下載；內容由後台統一管理。</p>
+            <p>輔銷、證照與產品資料集中一處，會員免登入下載。</p>
             <p class="stat"><strong>5</strong> 大資料分類 · <strong>10</strong> 本活動相簿</p>
           </div>
           <div>
             <h4>活動抽獎</h4>
-            <p>匯入 Excel 名單就能抽，可設定抽出人數與是否重複得獎；輸入活動主題，畫面配色自動配好。</p>
+            <p>匯入 Excel 名單就能抽，輸入活動主題自動配色。</p>
             <p class="stat"><strong>8</strong> 種抽獎動畫 · 名單不留存，保護會員個資</p>
           </div>
         </div>
@@ -637,7 +661,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <div class="head reveal">
         <div><span class="num">03 / 團隊系統</span><h2>把重複的工作，<br>變成每天在用的系統</h2></div>
-        <p>行銷部的進度、設計交辦、網紅合作和數據報表，原本散在聊天群組和試算表裡。我把它們做成團隊每天打開就能用的系統，主管看得到全局，同仁少做重複工。</p>
+        <p>進度、設計交辦、網紅合作和報表，原本散在聊天群組和試算表裡。做成系統後，主管看得到全局，同仁少做重複工。</p>
       </div>
       <div class="note reveal"><span aria-hidden="true">ⓘ</span><span><b>以下為在職公司的內部系統。</b>公司名稱、人員姓名與營收數字都已移除。畫面多為示範資料；使用正式資料的畫面，數字與貼文內容已遮蔽。</span></div>
 
@@ -651,8 +675,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <div><dt>帶來的價值</dt><dd><ul>
               <li><b>主管不用逐一追問：</b>逾期、本週到期和有風險的任務自動標出來。</li>
               <li><b>同仁打開就知道要做什麼：</b>每個人只看到自己負責的事，私密專案依權限顯示。</li>
-              <li><b>檔期衝突提早發現：</b>行銷活動排在同一張時程表，規劃階段就看得到撞期。</li>
-              <li><b>不用翻聊天紀錄：</b>討論和異動都留在任務裡，交接也查得到來龍去脈。</li>
+              <li><b>檔期衝突提早發現：</b>活動排在同一張時程表，規劃時就看得到撞期。</li>
             </ul></dd></div>
             <div><dt>成果</dt><dd class="result">部門日常任務都在這裡追蹤，主管開會前看一眼儀表板就掌握進度。</dd></div>
           </dl>
@@ -705,9 +728,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <dl>
             <div><dt>痛點</dt><dd>網紅名單、合約和勞報單分散在不同檔案，每次合作的成本與成效都算不清楚。</dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>成本算得清：</b>名單、合約、費用與預算集中一處，每次合作花多少一目了然。</li>
-              <li><b>找人更快：</b>用標籤組合篩選網紅，不用翻試算表。</li>
-              <li><b>進度不卡關：</b>從邀約、簽約、寄送到發文，每一步卡在哪裡清清楚楚。</li>
+              <li><b>成本算得清：</b>名單、合約、費用與預算集中一處。</li>
+              <li><b>找人更快：</b>用標籤組合篩選；在 IG 看到合適的人，按一下就加進名單，自動檢查重複。</li>
+              <li><b>進度不卡關：</b>邀約、簽約、寄送到發文，卡在哪一步清清楚楚。</li>
               <li><b>少來回傳訊息：</b>網紅自己線上回填資料、簽署文件。</li>
             </ul></dd></div>
             <div><dt>成果</dt><dd class="result">合作進度、費用與預算使用率一頁看完，結案檢討有數據可依。</dd></div>
@@ -731,11 +754,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>UTM 追蹤連結管理系統</h3>
           <p class="uses"><span class="chip">數據追蹤</span><span class="chip">廣告投放</span></p>
           <dl>
-            <div><dt>痛點</dt><dd>UTM 是加在網址後面、用來辨識流量來源的標記。每個人命名方式不同，同一個活動在報表裡被拆成好幾筆，成效對不回來源，預算也就分不準。</dd></div>
+            <div><dt>痛點</dt><dd>UTM 是加在網址後、辨識流量來源的標記。每個人命名不同，同一活動在報表裡被拆成好幾筆，成效對不回來源。</dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>命名不再各寫各的：</b>連結和短網址一鍵產生，規則自動套用，不靠人記。</li>
-              <li><b>任何連結都找得回：</b>依通路、執行者、期間就能查到並複製。</li>
-              <li><b>錯誤自動抓出來：</b>有流量卻沒登記、大小寫不一致、日期不合理、活動名稱重複，報表不再被拆散。</li>
+              <li><b>命名不再各寫各的：</b>連結和短網址一鍵產生，規則自動套用。</li>
+              <li><b>錯誤自動抓出來：</b>沒登記、大小寫不一致、日期不合理都會標出。</li>
               <li><b>成效直接對到營收：</b>每個連結帶來多少進站與購買，一頁看完。</li>
             </ul></dd></div>
             <div><dt>成果</dt><dd class="result">團隊採用率 100%，每筆成效都對得回來源。</dd></div>
@@ -758,7 +780,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>行銷數據儀表板</h3>
           <p class="uses"><span class="chip">數據判讀</span><span class="chip">電商營運</span></p>
           <dl>
-            <div><dt>痛點</dt><dd>每週要從廣告後台、網站分析、訂單系統分別下載報表再貼在一起，花時間又容易貼錯，主管拿到的數字也常常對不起來。</dd></div>
+            <div><dt>痛點</dt><dd>每週從廣告後台、網站分析、訂單系統分別下載報表再貼在一起，費時又容易貼錯，數字常對不起來。</dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
               <li><b>每天自動更新：</b>整合 6 個資料來源，營收、流量和廣告趨勢一頁看完。</li>
               <li><b>預算放哪有依據：</b>拆開看各流量來源的表現，哪個管道值得加碼一目了然。</li>
@@ -782,14 +804,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>品牌口碑與輿情經營系統</h3>
           <p class="uses"><span class="chip">品牌公關</span><span class="chip">危機管理</span><span class="chip">社群經營</span><span class="chip">團隊管理</span></p>
           <dl>
-            <div><dt>痛點</dt><dd>品牌討論散在 Threads、Dcard，負評常常發酵好幾天才被看到。消費者在網路上問「該買哪個牌子」時，品牌也錯過被推薦的時機。團隊每天花時間翻帖，卻說不出做了多少、有沒有效。</dd></div>
+            <div><dt>痛點</dt><dd>品牌討論散在 Threads、Dcard，負評常發酵幾天才被看到，也錯過消費者問「該買哪牌」的推薦時機。團隊每天翻帖，卻說不出成效。</dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>風險分級不靠感覺：</b>平穩、留意、升溫、危機四級，依新負面、擴散程度、搜尋前幾名、媒體轉載四項門檻判定，主管一眼知道要不要出手。</li>
-              <li><b>每天挑出值得接的對話：</b>上午、下午各巡查一輪，挑出最多 10 則值得回覆的討論，附重點摘要與建議怎麼接；官方帳號與口碑帳號分開處理。</li>
-              <li><b>團隊成效算得出來：</b>處理率、回覆時效、積壓與回覆量按工作日結算，做了多少一清二楚。</li>
-              <li><b>看清楚市場位置：</b>品牌和主要競品的好評、負評每月並排比較；口碑文章從主題、撰寫到審核上線在同一處管理。</li>
+              <li><b>風險分級不靠感覺：</b>依負評、擴散、搜尋排名、媒體轉載四項門檻分四級，主管一眼知道要不要出手。</li>
+              <li><b>每天挑出值得接的對話：</b>一天兩輪巡查，挑出最多 10 則，附摘要與建議接法。</li>
+              <li><b>團隊成效算得出來：</b>處理率、回覆時效、積壓按工作日結算。</li>
+              <li><b>看清楚市場位置：</b>和主要競品的好評、負評每月並排比較。</li>
             </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">2026 年 6 月上線至今（12/4），AI 判讀 477 則品牌討論、收錄 1,299 則可互動的消費者對話。工作日每天兩輪巡查，日報直接推送到 LINE，最近 5 個工作日每一輪都準時執行。</dd></div>
+            <div><dt>成果</dt><dd class="result">2026 年 6 月上線至今（12/4），AI 判讀 477 則品牌討論、收錄 1,299 則可互動的消費者對話。日報每天推送到 LINE，最近 5 個工作日每輪都準時執行。</dd></div>
           </dl>
         </div>
         <div class="shot reveal">
@@ -804,7 +826,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         </div>
       </article>
 
-      <div class="more reveal">
+      <div class="more three reveal">
         <div>
           <h4>穩定可靠</h4>
           <p>每套系統上線前都先驗證，出問題能立即退回，日常工作不中斷。</p>
@@ -812,6 +834,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <div>
           <h4>零額外軟體費</h4>
           <p>全部建在公司既有的 Google 帳號上，不必另外買專案管理或報表軟體。</p>
+        </div>
+        <div>
+          <h4>品牌吉祥物桌面程式（原型）</h4>
+          <p>把品牌吉祥物做成會員電腦上的桌面角色，會走動、互動、收品牌通知，讓顧客每天看見品牌。</p>
+          <p class="stat">原型測試中 · 規劃會員專屬造型與免重裝的內容更新</p>
         </div>
       </div>
     </div>
@@ -821,7 +848,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <div class="head reveal">
         <div><span class="num">04 / AI 工作流程</span><h2>把行銷專業，<br>寫成 AI 照做的流程</h2></div>
-        <p>廣告提案、市場判斷和 SEO 文章，過去靠資深人員的經驗，品質因人而異。我把這些判斷標準寫成自訂的 AI 工作流程（skill），一句話啟動，每次都照同一套標準產出。</p>
+        <p>廣告提案、市場判斷和 SEO 文章，過去靠資深人員的經驗，品質因人而異。我把判斷標準寫成自訂的 AI 工作流程（skill），一句話啟動，每次照同一套標準產出。</p>
       </div>
 
       <article class="case" id="k-ad">
@@ -830,14 +857,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h3>電商平面廣告提案：從選商品到一整批可選方向</h3>
           <p class="uses"><span class="chip">廣告創意</span><span class="chip">文案</span><span class="chip">視覺設計</span><span class="chip">消費心理</span></p>
           <dl>
-            <div><dt>痛點</dt><dd>一檔廣告提案要找靈感、想切點、寫文案、配視覺，設計和文案來回好幾輪。最後常常只做出兩三個長得很像的版本，換色、換句就當成不同方案。</dd></div>
+            <div><dt>痛點</dt><dd>一檔提案要找靈感、想切點、寫文案、配視覺，來回好幾輪，最後常只有兩三個換色、換句的相似版本。</dd></div>
             <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>方向夠廣：</b>一次提出 10 到 20 款實質不同的方向，購買理由、文案說法、構圖都不一樣，不靠換色充數。</li>
-              <li><b>先想清楚再寫：</b>寫文案前先推演不同受眾會怎麼理解、相不相信、還缺什麼資訊，避開「好看但賣不動」。</li>
-              <li><b>有靈感庫撐腰：</b>每個方向都能對到靈感庫裡的真實案例與手法，不是憑空發想。</li>
-              <li><b>不出錯的成品：</b>包裝、商品比例、價格與優惠逐項核對，選定的方向才做成正式大圖。</li>
+              <li><b>方向夠廣：</b>一次 10 到 20 款實質不同的方向，購買理由、文案、構圖都不同。</li>
+              <li><b>先想清楚再寫：</b>先推演受眾會不會相信、還缺什麼資訊，避開「好看但賣不動」。</li>
+              <li><b>有靈感庫撐腰：</b>每個方向都對得到真實案例與手法。</li>
+              <li><b>成品不出錯：</b>包裝、比例、價格逐項核對，才做成正式大圖。</li>
             </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">靈感庫累積 1,369 筆廣告案例，其中 1,312 筆完成主標字設計分析；依 14 個面向、234 個標籤，能從「買前阻力」「文案手法」「構圖」快速找到可用的參考。已用於跨品牌的電商平面廣告提案。</dd></div>
+            <div><dt>成果</dt><dd class="result">靈感庫累積 1,369 筆廣告案例、1,312 筆主標字分析，用 14 個面向、234 個標籤快速找到參考。已用於跨品牌的電商平面廣告提案。</dd></div>
           </dl>
         </div>
         <div class="shot reveal">
@@ -852,12 +879,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="more reveal">
         <div id="k-sim">
           <h4>市場效果模擬</h4>
-          <p>說一句「模擬分析一下市場效果」，就推演不同受眾看到商品、廣告或促銷時的第一反應、疑慮和購買阻力，比較在哪些條件下結論會反轉，最後給出最小可行的測試建議。推演結果一律標成假設，不編造轉換率。</p>
+          <p>一句話推演不同受眾看到商品或廣告時的反應、疑慮與購買阻力，比較結論在什麼條件下會反轉，最後給出最小測試建議。結果一律標成假設。</p>
           <p class="stat">接在廣告提案流程裡，<strong>先篩方向、再寫文案</strong>，也能單獨用來評估活動方案</p>
         </div>
         <div id="k-seo">
           <h4>SEO 與 AI 搜尋文章優化</h4>
-          <p>品牌官網累積大量專業文章，但寫法各異、搜尋表現不一。這套流程保留作者原意，逐篇查核事實、補齊讀者常問的問題，讓 Google 和 AI 搜尋都讀得懂、願意引用，並直接交付上架欄位。</p>
+          <p>保留作者原意，逐篇查核事實、補齊讀者常問的問題，讓 Google 和 AI 搜尋都讀得懂、願意引用，並直接交付上架欄位。</p>
           <p class="stat">盤點近 <strong>200</strong> 篇既有文章 · 每篇至少 <strong>2,000</strong> 字、<strong>4 到 6</strong> 題問答 · 事實查核後才進專業審稿</p>
         </div>
       </div>
@@ -903,7 +930,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <p>AI 專案會議室：兩個 AI 在同一個看板討論、分工、互相檢查<span class="count">點圖放大 · 共 3 張</span></p>
         </div>
         <ol class="reveal">
-          <li><h4>一個人，產出一個團隊的量</h4><p>讓 Claude 與 Codex 兩個 AI 分工、互相找漏洞，我負責判斷與拍板。2 套商業產品和 6 套團隊系統，都是這樣做出來的。</p></li>
+          <li><h4>一個人，產出一個團隊的量</h4><p>讓 Claude 與 Codex 兩個 AI 分工、互相找漏洞，我負責判斷與拍板。3 套對外產品和 6 套團隊系統，都是這樣做出來的。</p></li>
           <li><h4>同樣的錯只犯一次</h4><p>被糾正過的錯改成自動檢查，例如機密外洩或動到不該動的資料，交付前就擋下。</p></li>
           <li><h4>交付前一定經過審查</h4><p>大型工作拆給多個 AI 同時進行，再由另一個 AI 交叉審查，最後我驗收成品。</p></li>
           <li><h4>做法標準化，團隊可以複製</h4><p>近百個 AI 工作指令整理成清單，寫清楚什麼任務用哪個，換人、換電腦都能沿用。</p></li>
