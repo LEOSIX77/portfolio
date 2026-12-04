@@ -43,7 +43,8 @@
   }
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+[id] { scroll-margin-top: 76px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -74,7 +75,14 @@ a { color: inherit; }
 .nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
 .nav a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s; }
 .nav a:hover { color: var(--text); }
-@media (max-width: 640px) { .nav a:not(.keep) { display: none; } }
+@media (max-width: 640px) {
+  .top .wrap { gap: 16px; }
+  .nav { gap: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0; padding: 4px 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font-size: 14px; white-space: nowrap; flex: none; }
+  .nav a:last-child { padding-right: 24px; }
+}
 
 /* Hero */
 .hero { padding: clamp(48px, 9vw, 112px) 0 clamp(56px, 8vw, 96px); }
@@ -299,7 +307,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .shot a.main, .btn, a.lb img, .lbox { transition: none; }
 }
@@ -892,6 +899,48 @@ document.body.classList.remove('no-js');
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function targetY(el) {
+    if (!el || el.id === 'top' || el === document.body || el === document.documentElement) return 0;
+    var m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    return Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - m);
+  }
+  function go(el, smooth) {
+    var y = targetY(el);
+    if (!smooth || reduce) { window.scrollTo(0, y); return; }
+    var start = window.pageYOffset, dist = y - start, t0 = null, dur = Math.min(900, 300 + Math.abs(dist) / 12), done = false;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, start + dist * e);
+      if (k < 1) requestAnimationFrame(step); else done = true;
+    }
+    requestAnimationFrame(step);
+    // 若瀏覽器沒有執行動畫（背景分頁、預覽窗），直接跳到位置
+    setTimeout(function () { if (!done) { done = true; window.scrollTo(0, targetY(el)); } }, dur + 250);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id ? document.getElementById(id) : document.documentElement;
+    if (!el) return;
+    e.preventDefault();
+    if (id) { history.pushState(null, '', '#' + id); } else { history.pushState(null, '', location.pathname + location.search); }
+    go(el, true);
+  });
+  window.addEventListener('popstate', function () {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    window.scrollTo(0, el ? targetY(el) : 0);
+  });
+  if (location.hash) {
+    var first = document.getElementById(location.hash.slice(1));
+    if (first) window.addEventListener('load', function () { window.scrollTo(0, targetY(first)); });
+  }
 })();
 
 (function () {
