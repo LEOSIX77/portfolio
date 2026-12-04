@@ -142,6 +142,10 @@ section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(-
 .case .link { display: inline-flex; margin-top: 24px; font-size: 15px; font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .shot a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
 .shot a:hover { transform: translateY(-4px); }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.gallery a { border-radius: 10px; box-shadow: none; }
+.gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.case .link + .link { margin-left: 20px; }
 .shot p { font-size: 13px; color: var(--muted); margin: 12px 2px 0; }
 
 .note { display: flex; gap: 12px; align-items: flex-start; padding: 16px 20px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); font-size: 15px; margin-bottom: 8px; }
@@ -234,8 +238,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   <section class="block" id="products">
     <div class="wrap">
       <div class="head reveal">
-        <div><span class="num">01 / 自有產品</span><h2>從市場需求出發，<br>一個人把產品做上線</h2></div>
-        <p>我先找出一群人真正卡住的地方，再用 AI 寫程式把解法做出來。規劃、介面設計、開發、金流與上線，全部自己完成。</p>
+        <div><span class="num">01 / 產品</span><h2>從市場需求出發，<br>一個人把產品做上線</h2></div>
+        <p>我先找出一群人真正卡住的地方，再用 AI 寫程式把解法做出來。規劃、介面設計、開發與上線，全部自己完成。</p>
       </div>
 
       <article class="case">
@@ -280,16 +284,34 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         </div>
       </article>
 
-      <div class="more reveal">
-        <div>
-          <h4>活動與會員工具組（為前一份工作的組織打造）</h4>
-          <p>電子名片、活動報到、抽獎、場地預約與內部工具庫。約 <strong>358 次</strong>版本更新，<strong>4 個網站</strong>正式上線供組織使用。</p>
+      <article class="case">
+        <div class="text reveal">
+          <p class="tag">直銷組織的會員與活動系統（前一份工作）</p>
+          <h3>全球真愛：把名片、報到、抽獎和資源庫，做成一整套會員工具</h3>
+          <dl>
+            <div><dt>問題</dt><dd>經銷商要自己做名片、到處找輔銷資料。活動報到靠紙本點名，抽獎靠人工，工具各自為政，資料也對不起來。</dd></div>
+            <div><dt>做法</dt><dd><ul>
+              <li>5 個系統放進同一個程式庫統一維護：電子名片、智慧報到、活動抽獎、資源庫前台與內容管理後台。</li>
+              <li>電子名片：經銷商用會員帳號登入，一頁整合聯絡方式、作品與專屬電商入口，連結自動帶入會員編號。</li>
+              <li>智慧報到：線上報名、掃 QR Code 報到、即時同步。資料權限規則寫成 13 項自動測試，部署前必須全部通過。</li>
+              <li>活動抽獎：匯入名單就能抽，8 種動畫風格，AI 依文字描述自動設計配色。</li>
+              <li>安全與成本：金鑰限定網域使用、後端限制請求次數、每月預算超標自動警示。</li>
+            </ul></dd></div>
+            <div><dt>結果</dt><dd class="result">約 358 次版本更新，4 個網站正式上線使用。離職前寫好完整交接文件，接手的工程師可以獨立部署與維護。</dd></div>
+          </dl>
+          <a class="link" href="https://card.gtlovegroup.com" target="_blank" rel="noopener">電子名片 ↗</a>
+          <a class="link" href="https://truelovecheck.app" target="_blank" rel="noopener">智慧報到 ↗</a>
         </div>
-        <div>
-          <h4>同樣的做法，可以用在你的團隊</h4>
-          <p>需求拆解、畫面設計、AI 開發、測試到上線，我用同一套流程交付。產品不必等工程師排期才開始。</p>
+        <div class="shot reveal">
+          <a href="assets/gtl-bizcard.webp" target="_blank" rel="noopener"><img src="assets/gtl-bizcard.webp" alt="全球真愛電子名片系統首頁：經銷商專屬數位名片與會員登入" width="1400" height="875" loading="lazy"></a>
+          <div class="gallery">
+            <a href="assets/gtl-toolbox.webp" target="_blank" rel="noopener"><img src="assets/gtl-toolbox.webp" alt="資源庫前台首頁" width="800" height="500" loading="lazy"></a>
+            <a href="assets/gtl-store.webp" target="_blank" rel="noopener"><img src="assets/gtl-store.webp" alt="名片內的會員專屬電商頁（測試站）" width="800" height="790" loading="lazy"></a>
+            <a href="assets/gtl-lottery.webp" target="_blank" rel="noopener"><img src="assets/gtl-lottery.webp" alt="活動抽獎系統畫面" width="800" height="500" loading="lazy"></a>
+          </div>
+          <p>電子名片首頁；下排依序為資源庫、名片電商頁（測試站）、抽獎系統</p>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
