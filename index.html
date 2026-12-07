@@ -181,7 +181,8 @@ a.lb img { transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .2s; }
 .props-grid a.wide { grid-column: 1 / -1; }
 .props-grid a.wide img { aspect-ratio: 1983 / 793; }
 .props-grid a:hover img { transform: scale(1.03); opacity: .92; }
-@media (min-width: 760px) { .props-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+.props-grid a.feat { grid-column: 1 / -1; }
+@media (min-width: 760px) { .props-grid { grid-template-columns: repeat(5, 1fr); gap: 14px; } .props-grid a.feat { grid-column: auto; } }
 
 /* It'sU value blocks */
 .value { margin: 8px 0 clamp(48px, 6vw, 72px); padding: clamp(36px, 5vw, 56px) clamp(20px, 3vw, 40px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -893,16 +894,15 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="props reveal">
         <div class="props-head">
           <h4>實際產出：同一個商品，一次給一整批不同的購買理由</h4>
-          <p>4 項商品 · 7 組提案板<span class="count">共 74 張廣告圖 · 點圖放大</span></p>
+          <p>4 項商品 · 6 組提案板<span class="count">共 70 張廣告圖 · 點圖放大</span></p>
         </div>
         <div class="props-grid">
             <a class="lb wide" data-g="kprop" href="assets/k-prop-1.webp"><img src="assets/k-prop-1.webp" alt="提案成品：豆腐砂兩款組合，10 款平面方向，從試用、香味、低粉塵到大組囤貨" width="1983" height="793" loading="lazy"></a>
             <a class="lb" data-g="kprop" href="assets/k-prop-2.webp"><img src="assets/k-prop-2.webp" alt="提案成品：羊奶粉 16 款，從補貨提醒、多件優惠到配方解說" width="1254" height="1254" loading="lazy"></a>
             <a class="lb" data-g="kprop" href="assets/k-prop-3.webp"><img src="assets/k-prop-3.webp" alt="提案成品：羊奶粉 16 款，以低乳糖、牛磺酸、台灣製造為購買理由" width="1254" height="1254" loading="lazy"></a>
-            <a class="lb" data-g="kprop" href="assets/k-prop-5.webp"><img src="assets/k-prop-5.webp" alt="提案成品：兩項商品 20 種切點，對應品牌主視覺、使用證據、疑問解答、操作教學等平面形式" width="1214" height="1295" loading="lazy"></a>
             <a class="lb" data-g="kprop" href="assets/k-prop-6.webp"><img src="assets/k-prop-6.webp" alt="提案成品：潔牙片 4 款，主打口氣、成分、造型與口感" width="1254" height="1254" loading="lazy"></a>
             <a class="lb" data-g="kprop" href="assets/k-prop-4.webp"><img src="assets/k-prop-4.webp" alt="提案成品：潔牙片促銷 4 款，體型、試吃、七折、新客免運四種說法" width="1254" height="1254" loading="lazy"></a>
-            <a class="lb" data-g="kprop" href="assets/k-prop-7.webp"><img src="assets/k-prop-7.webp" alt="提案成品：潔牙片促銷修正版，依核對結果調整件數標示" width="1254" height="1254" loading="lazy"></a>
+            <a class="lb feat" data-g="kprop" href="assets/k-prop-5.webp"><img src="assets/k-prop-5.webp" alt="提案成品：兩項商品 20 種切點，對應品牌主視覺、使用證據、疑問解答、操作教學等平面形式" width="1214" height="1295" loading="lazy"></a>
         </div>
       </div>
 
