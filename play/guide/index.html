@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>官網吉祥物店員｜Leo 作品集</title>
+<style>
+:root { --bar: 48px; color-scheme: light dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0f1012; }
+body { display: flex; flex-direction: column; height: 100dvh; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; }
+.bar { flex: none; height: var(--bar); display: flex; align-items: center; gap: 14px; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); background: #0f1012; color: #ececE8; font-size: 14px; white-space: nowrap; }
+.bar a { color: #9db3ff; text-decoration: none; padding: 8px 0; }
+.bar a:hover { text-decoration: underline; }
+.bar b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.bar span { margin-left: auto; color: #a8a8a2; font-size: 13px; }
+iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #f7f6f1; opacity: 0; transition: opacity .25s; }
+iframe.on { opacity: 1; }
+@media (max-height: 480px) { :root { --bar: 32px; } .bar { font-size: 13px; } .bar a { padding: 4px 0; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="../../#w-guide">← 回作品集</a><b>官網吉祥物店員</b><span>互動提案 · 示範資料</span></div>
+<iframe id="f" src="/bluebay-mascot-demo/" title="官網吉祥物店員" allow="autoplay; fullscreen; clipboard-write; gamepad; screen-wake-lock"></iframe>
+<script>
+(function () {
+  var f = document.getElementById('f'), css = '';
+  // 嵌入頁與作品集同網域：隱藏人員姓名，外部連結另開分頁
+  function dress(frame) {
+    var d; try { d = frame.contentDocument; } catch (e) { return; }
+    if (!d || !d.head || d.URL === 'about:blank') return;
+    if (!d.documentElement.dataset.pf) {
+      d.documentElement.dataset.pf = '1';
+      if (css) {
+        var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s);
+        d.querySelectorAll('.signature span').forEach(function (e) { e.textContent = e.textContent.trim().split(' ')[0]; });
+        d.querySelectorAll('.people img').forEach(function (e) { e.alt = ''; });
+      }
+      d.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (a && a.host && a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
+      }, true);
+    }
+    d.querySelectorAll('iframe').forEach(dress);
+  }
+  f.addEventListener('load', function () { dress(f); f.classList.add('on'); f.focus(); });
+  setInterval(function () { dress(f); }, 300);
+  setTimeout(function () { f.classList.add('on'); }, 6000);
+})();
+</script>
+</body>
+</html>

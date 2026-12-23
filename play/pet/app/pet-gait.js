@@ -1,0 +1,2 @@
+/* Shared distance-driven gait. Stride is one full four-foot cycle in source pixels. */
+(function(g){g.PetGait=Object.freeze({airFrame(vy,launchSpeed,count){const p=Math.max(0,Math.min(1,(vy/Math.max(1,launchSpeed)+1)/2));return Math.min(count-2,1+Math.floor(p*(count-2)));},phase(distance,width,sourceWidth,stride,frames){if(!(width>0&&sourceWidth>0&&stride>0&&frames>0))return 0;return Math.max(0,distance)/(stride*width/sourceWidth)*frames;}})})(globalThis);

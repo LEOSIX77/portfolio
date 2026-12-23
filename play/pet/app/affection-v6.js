@@ -1,0 +1,15 @@
+// A surprise is earned by completed care, never a random idle timer.
+let affection={hearts:0,pending:0},affectionShownUntil=0,affectionReadyAt=0,playHeartContacts=0,lastPlayHeart=0,affectionSerial=0;
+try{const a=JSON.parse(localStorage.getItem('petdemo-affection-v6'));if(a){affection.hearts=clamp(Math.floor(Number(a.hearts)||0),0,4);affection.pending=clamp(Math.floor(Number(a.pending)||0),0,3)}}catch{}
+const affectionBadge=document.createElement('div');affectionBadge.id='affectionBadge';affectionBadge.hidden=true;affectionBadge.setAttribute('aria-live','polite');document.body.append(affectionBadge);
+function saveAffection(){try{localStorage.setItem('petdemo-affection-v6',JSON.stringify(affection))}catch{}}
+function earnCareHeart(reason){affection.hearts++;const displayed=affection.hearts;if(affection.hearts>=5){affection.hearts-=5;affection.pending=Math.min(3,affection.pending+1);affectionReadyAt=performance.now()+2600}affectionShownUntil=performance.now()+2400;affectionBadge.textContent='♥'.repeat(displayed)+'♡'.repeat(5-displayed);affectionBadge.setAttribute('aria-label',reason+'，愛心 '+displayed+' / 5');saveAffection()}
+const saveBeforeAffection=save;save=function(kind){saveBeforeAffection(kind);if(kind==='eat')earnCareHeart('完成餵食');else if(kind==='love')earnCareHeart('完成摸摸')};
+const disposeBeforeAffection=disposeClump;disposeClump=function(){const completed=!!carriedClump;disposeBeforeAffection();if(completed)earnCareHeart('完成清潔')};
+const padBeforeAffection=replacePuppyPad;replacePuppyPad=function(){const completed=padBeforeAffection();if(completed)earnCareHeart('更換尿墊');return completed};
+// The original listener resolves the function by name, allowing completion hooks.
+function completedPlayContact(){if(performance.now()-lastInteraction>60000)return;playHeartContacts++;if(playHeartContacts>=3&&performance.now()-lastPlayHeart>12000){playHeartContacts=0;lastPlayHeart=performance.now();earnCareHeart('一起玩耍')}}
+const contactBeforeAffection=contactTick;contactTick=function(now){const before=ballContact;contactBeforeAffection(now);if(before&&!ballContact&&before.released)completedPlayContact()};
+function canEarnedSurprise(){return out&&affection.pending>0&&performance.now()>=affectionReadyAt&&mode==='resting'&&menu.hidden&&!drag&&!propDrag&&!mealJob&&!toiletJob&&!chasing&&!ballContact&&!wandInteraction&&!wandDrag&&performance.now()>wandActiveUntil}
+function affectionStep(now){affectionBadge.hidden=now>affectionShownUntil;if(!affectionBadge.hidden){affectionBadge.style.left=clamp((out?x+petSize()/2:logo.offsetLeft+logo.offsetWidth/2)-55,8,innerWidth-118)+'px';affectionBadge.style.top=Math.max(8,out?y+20:logo.offsetTop-30)+'px'}if(canEarnedSurprise()){affection.pending--;saveAffection();surprise()}}
+const extraBeforeAffection=extraTick;extraTick=function(dt,now){const wandBefore=wandInteraction;extraBeforeAffection(dt,now);if(wandBefore&&!wandInteraction&&out&&((wandBefore.kind==='kick'&&now-wandBefore.start>=1350)||(wandBefore.kind==='jump'&&wandBefore.caught&&mode==='landing')))completedPlayContact();affectionStep(now)};

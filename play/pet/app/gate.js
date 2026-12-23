@@ -1,0 +1,1 @@
+(()=>{const raf=window.requestAnimationFrame.bind(window),q=[];let open=false;window.requestAnimationFrame=f=>open?raf(f):q.push(f);addEventListener('load',()=>{open=true;q.splice(0).forEach(f=>raf(f))})})();

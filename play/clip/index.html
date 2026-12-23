@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>油滴夾 3D 模型｜Leo 作品集</title>
+<style>
+:root { --bar: 48px; --bg: #e9eeee; --bg2: #d3dddd; --ink: #1c2426; --muted: #55646a; --line: rgba(28,36,38,.16); --chip: rgba(255,255,255,.72); --accent: #2d5be3; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #26302f; --bg2: #171d1d; --ink: #eef1f0; --muted: #a9b6b6; --line: rgba(238,241,240,.2); --chip: rgba(20,26,26,.6); --accent: #7f9cff; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); }
+body { display: flex; flex-direction: column; height: 100dvh; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; }
+.bar { flex: none; height: var(--bar); display: flex; align-items: center; gap: 14px; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); background: #0f1012; color: #ececE8; font-size: 14px; white-space: nowrap; }
+.bar a { color: #9db3ff; text-decoration: none; padding: 8px 0; }
+.bar a:hover { text-decoration: underline; }
+.bar b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.bar span { margin-left: auto; color: #a8a8a2; font-size: 13px; }
+.embed .bar { display: none; }
+.stage { position: relative; flex: 1; min-height: 0; background: radial-gradient(ellipse at 50% 42%, var(--bg), var(--bg2)); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none; }
+.embed canvas { touch-action: pan-y; }
+canvas:active { cursor: grabbing; }
+canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.views { position: absolute; top: 14px; left: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.zoom { position: absolute; top: 14px; right: 14px; display: grid; gap: 6px; }
+button { appearance: none; font: inherit; font-size: 13.5px; line-height: 1; min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--ink); }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zoom button { width: 36px; padding: 0; font-size: 18px; }
+.squeeze { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(430px, calc(100% - 28px)); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); font-size: 14px; }
+input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.hint { position: absolute; left: 0; right: 0; bottom: 78px; margin: 0; text-align: center; font-size: 12.5px; color: var(--muted); pointer-events: none; }
+.fail { position: absolute; inset: 0; display: grid; place-items: center; }
+.fail img { width: 100%; height: 100%; object-fit: cover; }
+[hidden] { display: none !important; }
+@media (max-width: 420px) { button { padding: 0 11px; font-size: 13px; } .views { right: 58px; } }
+</style>
+</head>
+<body>
+<script>if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');</script>
+<div class="bar"><a href="../../#w-clip">← 回作品集</a><b>油滴夾</b><span>概念設計</span></div>
+<div class="stage">
+  <canvas id="c" tabindex="0" role="img" aria-label="油滴夾 3D 模型，可拖曳旋轉，方向鍵也能轉動"></canvas>
+  <div class="views" id="views">
+    <button type="button" data-v="hero" aria-pressed="true">斜角</button>
+    <button type="button" data-v="side" aria-pressed="false">側面</button>
+    <button type="button" data-v="in" aria-pressed="false">內側</button>
+    <button type="button" data-v="top" aria-pressed="false">正面</button>
+    <button type="button" id="cap" aria-pressed="true">膠囊</button>
+  </div>
+  <div class="zoom"><button type="button" id="zi" aria-label="放大">+</button><button type="button" id="zo" aria-label="縮小">−</button></div>
+  <p class="hint">拖曳旋轉，拉下方滑桿捏合。動作為示意</p>
+  <label class="squeeze"><span>張開</span><input id="s" type="range" min="0" max="100" value="0" aria-label="捏合程度"><span>捏合</span></label>
+  <div class="fail" id="fail" hidden><img src="../../assets/clip-shut.webp" alt="油滴夾闔上的外形"></div>
+</div>
+<script>
+(function () {
+  var cv = document.getElementById('c'), embed = document.body.classList.contains('embed');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gl = cv.getContext('webgl2', { antialias: true, alpha: true });
+  function fail() { document.getElementById('fail').hidden = false; }
+  if (!gl) { fail(); return; }
+
+  /* ---- 小工具 ---- */
+  function mul(a, b) { var o = new Float32Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }
+  function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function look(e, t, up) { var z = norm([e[0] - t[0], e[1] - t[1], e[2] - t[2]]), x = norm(cross(up, z)), y = cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); }
+  function persp(f, a, n, r) { var t = 1 / Math.tan(f / 2); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]); }
+  function ortho(s, n, f) { return new Float32Array([1 / s, 0, 0, 0, 0, 1 / s, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]); }
+  function prog(v, f) { var p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (d) { var s = gl.createShader(d[0]); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + d[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }); gl.bindAttribLocation(p, 0, 'p'); gl.bindAttribLocation(p, 1, 'n'); gl.linkProgram(p); var u = {}; for (var i = 0, k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < k; i++) { var a = gl.getActiveUniform(p, i).name; u[a] = gl.getUniformLocation(p, a); } return { p: p, u: u }; }
+
+  var VS = 'layout(location=0) in vec3 p; layout(location=1) in vec3 n; uniform mat4 vp, lm; out vec3 P, N; out vec4 L; void main(){ P=p; N=n; L=lm*vec4(p,1.); gl_Position=vp*vec4(p,1.); }';
+  var SH = 'uniform highp sampler2DShadow sm; in vec4 L; float lit(float b){ vec3 q=L.xyz/L.w*.5+.5; float s=0.; for(int x=-2;x<=2;x++) for(int y=-2;y<=2;y++) s+=texture(sm, vec3(q.xy+vec2(x,y)*SPREAD/2048., q.z-b)); return s/25.; }';
+  var solid = prog(VS, SH.replace('SPREAD', '1.4') + 'in vec3 P, N; out vec4 o; uniform vec3 eye, ld, base; uniform float gloss, alpha; void main(){ vec3 n=normalize(N), v=normalize(eye-P); if(dot(n,v)<0.) n=-n; float d=max(dot(n,ld),0.); float s=lit(.0022+.004*(1.-d)); vec3 sky=mix(vec3(.36,.38,.40), vec3(.74,.78,.80), n.z*.5+.5); float back=max(dot(n,normalize(vec3(-.6,.7,.15))),0.)*.16; vec3 c=base*(sky*mix(.70,.98,gloss)+vec3(1.,.97,.92)*d*s*mix(.44,.42,gloss)+back); vec3 h=normalize(ld+v); float sp=pow(max(dot(n,h),0.),mix(28.,150.,gloss))*mix(.10,.85,gloss)*s; float fr=pow(1.-max(dot(n,v),0.),4.); c+=sp+fr*mix(.06,.35,gloss); o=vec4(pow(c,vec3(.94)),1.)*vec4(1.,1.,1.,1.); o.a=min(1.,alpha+fr*.5+sp); o.rgb*=o.a; }');
+  var ground = prog(VS, SH.replace('SPREAD', '5.0') + 'in vec3 P, N; out vec4 o; uniform float k; void main(){ float r=length(P.xy-vec2(18.,0.))/58.; float a=(1.-lit(.001))*k*smoothstep(1.,.45,r); o=vec4(0.,.02,.03,1.)*a; }');
+  var depth = prog('layout(location=0) in vec3 p; layout(location=1) in vec3 n; uniform mat4 vp; void main(){ gl_Position=vp*vec4(p,1.)+vec4(n*0.,0.); }', 'void main(){}');
+
+  function mesh(pos, nor, idx) { var m = { vao: gl.createVertexArray(), pb: gl.createBuffer(), nb: gl.createBuffer(), count: idx.length }; gl.bindVertexArray(m.vao); [[m.pb, pos, 0], [m.nb, nor, 1]].forEach(function (b) { gl.bindBuffer(gl.ARRAY_BUFFER, b[0]); gl.bufferData(gl.ARRAY_BUFFER, b[1], gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(b[2]); gl.vertexAttribPointer(b[2], 3, gl.FLOAT, false, 0, 0); }); var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW); gl.bindVertexArray(null); return m; }
+  function put(m, pos, nor) { gl.bindBuffer(gl.ARRAY_BUFFER, m.pb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos); gl.bindBuffer(gl.ARRAY_BUFFER, m.nb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, nor); }
+  function draw(m) { gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0); }
+
+  /* 陰影貼圖 */
+  var SM = 2048, st = gl.createTexture(), fb = gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D, st); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM);
+  [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]].forEach(function (t) { gl.texParameteri(gl.TEXTURE_2D, t[0], t[1]); });
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, st, 0); gl.drawBuffers([gl.NONE]); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+  /* ---- 夾子：彎折處帶著兩臂轉動 ---- */
+  var A0 = 11 * Math.PI / 180, A1 = .15 * Math.PI / 180, TT = 1.15, T = 3.5, H = Math.PI / 2;
+  function ro(a) { return (T - TT / 2) * Math.PI / (Math.PI - 2 * a) + TT / 2; }
+  var clip, P0, N0, P, N, nv, capsule, cp, cn, C0, floorM, squeeze = 0, showCap = true, dirty = true, bend = true;
+  function pose() {
+    var a = A0 + (A1 - A0) * squeeze, dr = ro(a) - ro(A0), k = (H - a) / (H - A0), c0 = Math.cos(A0), s0 = Math.sin(A0);
+    for (var i = 0; i < nv; i++) {
+      var j = i * 3, x = P0[j], sg = P0[j + 2] < 0 ? -1 : 1, z = P0[j + 2] * sg, nx = N0[j], nz = N0[j + 2] * sg, t, ox, oz;
+      if (x * c0 + z * s0 < 0) { var f = Math.atan2(z, -x), r = Math.hypot(x, z) + dr, g = f * k; t = f - g; ox = -r * Math.cos(g); oz = r * Math.sin(g); }
+      else { t = A0 - a; var c = Math.cos(t), s = Math.sin(t); ox = x * c + z * s - dr * Math.sin(a); oz = -x * s + z * c + dr * Math.cos(a); }
+      var ct = Math.cos(t), sn = Math.sin(t) * (x * c0 + z * s0 < 0 ? -1 : 1);
+      P[j] = ox; P[j + 1] = P0[j + 1]; P[j + 2] = oz * sg; N[j] = nx * ct + nz * sn; N[j + 1] = N0[j + 1]; N[j + 2] = (-nx * sn + nz * ct) * sg;
+    }
+    put(clip, P, N);
+    /* 膠囊：夾到後變扁變寬，並往夾片內收 */
+    var gap = 2 * (ro(a) * Math.cos(a) + 36.5 * Math.sin(a) - T * Math.cos(a)) + 1.3, th = Math.max(1.25, Math.min(9, gap)) / 9, w = 1 - th;
+    var sx = 1 + .42 * w, sy = 1 + .16 * w, cx = 37.2 - 2.3 * w;
+    for (i = 0; i < C0.length; i += 3) { var X = C0[i], Y = C0[i + 1], Z = C0[i + 2]; cp[i] = cx + X * 4.5 * sx; cp[i + 1] = Y * 8 * sy; cp[i + 2] = Z * 4.5 * th; var q = norm([X / (4.5 * sx), Y / (8 * sy), Z / (4.5 * th)]); cn[i] = q[0]; cn[i + 1] = q[1]; cn[i + 2] = q[2]; }
+    put(capsule, cp, cn); bend = false;
+  }
+  function ball() { var p = [], ix = [], U = 48, V = 28; for (var v = 0; v <= V; v++) for (var u = 0; u <= U; u++) { var a = v / V * Math.PI, b = u / U * 2 * Math.PI; p.push(Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)); } for (v = 0; v < V; v++) for (u = 0; u < U; u++) { var i = v * (U + 1) + u; ix.push(i, i + 1, i + U + 1, i + 1, i + U + 2, i + U + 1); } C0 = new Float32Array(p); cp = new Float32Array(p.length); cn = new Float32Array(p.length); capsule = mesh(cp, cn, new Uint16Array(ix)); }
+
+  /* ---- 視角 ---- */
+  var D = Math.PI / 180, V = { hero: [-52, 27, 1], side: [-90, 2, .95], 'in': [24, 24, 1.02], top: [-90, 89, .95] };
+  var az = V.hero[0] * D, el = V.hero[1] * D, zoom = 1, to = null, spin = !still, GZ = -14;
+  function go(v) { spin = false; var t = V[v]; var a = t[0] * D; while (a - az > Math.PI) a -= 2 * Math.PI; while (a - az < -Math.PI) a += 2 * Math.PI; to = [a, t[1] * D, t[2]]; if (still) { az = to[0]; el = to[1]; zoom = to[2]; to = null; } mark(v); dirty = true; }
+  function mark(v) { document.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v); }); }
+
+  function render() {
+    var dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr); if (!w || !h) return;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    if (bend) pose();
+    var asp = w / h, fov = 26 * D, tgt = [18.5, 0, -1.5], dist = (asp < 1.2 ? 114 * 1.2 / asp : 114) * zoom;
+    var ce = Math.cos(el), eye = [tgt[0] + dist * ce * Math.cos(az), tgt[1] + dist * ce * Math.sin(az), tgt[2] + dist * Math.sin(el)];
+    var fwd = [-Math.sin(el) * Math.cos(az), -Math.sin(el) * Math.sin(az), ce];
+    var pj = persp(fov, asp, 10, 600); pj[9] = -.06;
+    var vp = mul(pj, look(eye, tgt, fwd)), ld = norm([.42, -.5, 1.15]);
+    var lm = mul(ortho(46, 20, 180), look([18 + ld[0] * 100, ld[1] * 100, ld[2] * 100], [18, 0, 0], [0, 1, 0]));
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(depth.p); gl.uniformMatrix4fv(depth.u.vp, false, lm); draw(clip); if (showCap) draw(capsule);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.bindTexture(gl.TEXTURE_2D, st);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    if (el > 0) { gl.depthMask(false); gl.useProgram(ground.p); gl.uniformMatrix4fv(ground.u.vp, false, vp); gl.uniformMatrix4fv(ground.u.lm, false, lm); gl.uniform1f(ground.u.k, .34 * Math.min(1, el / .2)); draw(floorM); gl.depthMask(true); }
+    gl.useProgram(solid.p); gl.uniformMatrix4fv(solid.u.vp, false, vp); gl.uniformMatrix4fv(solid.u.lm, false, lm); gl.uniform3fv(solid.u.eye, eye); gl.uniform3fv(solid.u.ld, ld);
+    gl.uniform3f(solid.u.base, .955, .945, .915); gl.uniform1f(solid.u.gloss, 0); gl.uniform1f(solid.u.alpha, 1); draw(clip);
+    if (showCap) { gl.uniform3f(solid.u.base, 1, .70, .16); gl.uniform1f(solid.u.gloss, 1); gl.uniform1f(solid.u.alpha, .84); draw(capsule); }
+  }
+  var last = 0, seen = true, spun = 0;
+  /* 捲出畫面就暫停，不拖慢作品集 */
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v && !seen) { seen = true; last = performance.now(); requestAnimationFrame(tick); } else seen = v; }).observe(cv);
+  function tick(t) {
+    if (!seen) return;
+    var dt = Math.min(50, Math.max(0, t - last)); last = t;
+    if (spin) { az += dt * .00022; spun += dt; if (spun > 9000) spin = false; dirty = true; }
+    if (to) { var k = 1 - Math.exp(-dt / 110); az += (to[0] - az) * k; el += (to[1] - el) * k; zoom += (to[2] - zoom) * k; if (Math.abs(to[0] - az) + Math.abs(to[1] - el) + Math.abs(to[2] - zoom) < .002) to = null; dirty = true; }
+    if (dirty) { dirty = false; render(); }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---- 操作 ---- */
+  var pts = {}, pinch = 0;
+  function free() { spin = false; to = null; mark(''); }
+  function setZoom(z) { zoom = Math.max(.4, Math.min(1.7, z)); dirty = true; }
+  cv.addEventListener('pointerdown', function (e) { pts[e.pointerId] = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); pinch = 0; free(); });
+  cv.addEventListener('pointermove', function (e) {
+    var p = pts[e.pointerId]; if (!p) return; var ids = Object.keys(pts), dx = e.clientX - p[0], dy = e.clientY - p[1]; pts[e.pointerId] = [e.clientX, e.clientY];
+    if (ids.length > 1) { var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) setZoom(zoom * pinch / d); pinch = d; return; }
+    az -= dx * .009; el = Math.max(-1.55, Math.min(1.55, el + dy * .009)); dirty = true;
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { cv.addEventListener(n, function (e) { delete pts[e.pointerId]; pinch = 0; }); });
+  cv.addEventListener('wheel', function (e) { if (embed && !e.ctrlKey) return; e.preventDefault(); spin = false; to = null; setZoom(zoom * Math.exp(e.deltaY * .0012)); }, { passive: false });
+  cv.addEventListener('keydown', function (e) { var m = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (!m) return; e.preventDefault(); free(); az += m[0]; el = Math.max(-1.55, Math.min(1.55, el + m[1])); dirty = true; });
+  document.getElementById('views').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) go(b.dataset.v); });
+  document.getElementById('cap').addEventListener('click', function () { showCap = !showCap; this.setAttribute('aria-pressed', showCap); dirty = true; });
+  document.getElementById('zi').addEventListener('click', function () { spin = false; to = null; setZoom(zoom * .82); });
+  document.getElementById('zo').addEventListener('click', function () { spin = false; to = null; setZoom(zoom / .82); });
+  document.getElementById('s').addEventListener('input', function () { squeeze = this.value / 100; bend = dirty = true; spin = false; });
+  new ResizeObserver(function () { dirty = true; }).observe(cv);
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); fail(); });
+
+  fetch('model.bin').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) {
+    var h = new Uint32Array(b, 0, 2), n = h[0], m = h[1], q = new Int16Array(b, 8, n * 3), ix = new Uint16Array(b, 8 + n * 6, m), nn = new Int8Array(b, 8 + n * 6 + m * 2, n * 3);
+    nv = n; P0 = new Float32Array(n * 3); N0 = new Float32Array(n * 3); for (var i = 0; i < n * 3; i++) { P0[i] = q[i] / 500; N0[i] = nn[i] / 127; }
+    P = new Float32Array(P0); N = new Float32Array(N0); clip = mesh(P, N, ix); ball();
+    var g = 60; floorM = mesh(new Float32Array([18 - g, -g, GZ, 18 + g, -g, GZ, 18 + g, g, GZ, 18 - g, g, GZ]), new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]), new Uint16Array([0, 1, 2, 0, 2, 3]));
+    requestAnimationFrame(tick); document.documentElement.dataset.ready = '1';
+  }).catch(function (e) { console.error(e); fail(); });
+})();
+</script>
+</body>
+</html>

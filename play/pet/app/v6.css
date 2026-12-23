@@ -1,0 +1,34 @@
+@import url('v5.css');
+#logo,#logo.open,#houseFront{width:350px;height:313px;right:18px;bottom:14px}
+#supplies{position:absolute;z-index:35;display:flex;gap:6px;padding:10px;background:#f8f4e9ed;border:1px solid #d9d4c4;border-radius:18px;box-shadow:0 7px 25px #243c4420;touch-action:none}
+#supplies[hidden]{display:none}#supplies button{width:52px;height:67px;padding:5px;border:1px solid #d8d6c8;border-radius:10px;background:#fffdf6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:grab;touch-action:none}#supplies img{width:40px;height:43px;object-fit:contain;pointer-events:none}#supplies b{font-size:10px;color:#476064}#supplies .empty{background:transparent;border-style:dashed;opacity:.45}#supplies .empty img{visibility:hidden}#supplies .empty b{opacity:.7}
+#bowl{pointer-events:auto!important;cursor:grab;touch-action:none;z-index:15}#bowlLiquid{position:absolute;width:48px;height:12px;border-radius:50%;z-index:16;pointer-events:none;box-shadow:inset 0 1px 3px #547d8030}#waterJug,#milkTin{position:absolute;padding:0;background:none;border:0;z-index:22;touch-action:none;cursor:grab;transform-origin:50% 50%}#waterJug{width:86px;height:100px}#milkTin{width:79px;height:114px}#waterJug img,#milkTin img{width:100%;height:100%;object-fit:contain;pointer-events:none}#foodBag{z-index:22}#wand{width:150px;height:28px;transform-origin:128px 14px}#rope{position:absolute;inset:0;z-index:20;pointer-events:none}#feather{position:absolute;width:36px;height:62px;object-fit:contain;transform-origin:50% 0;pointer-events:none;z-index:21}#needBubble{position:absolute;z-index:17;width:34px;height:32px;background:#fffdf0;border-radius:50%;border:1px solid #d7dccf;text-align:center;line-height:32px;font-size:20px;pointer-events:none}#mealHearts{position:absolute;z-index:24;pointer-events:none;color:#ec8d9a;font-size:24px;animation:mealJoy 1.4s ease-out infinite}@keyframes mealJoy{from{transform:translateY(0) scale(.7);opacity:0}30%{opacity:1}to{transform:translateY(-38px) scale(1.1);opacity:0}}
+#logo.drop-ready{filter:drop-shadow(0 0 12px #8dbbaa)}
+@media(max-width:650px){#logo,#logo.open,#houseFront{width:280px;height:250px;right:4px}#supplies{gap:3px;padding:6px}#supplies button{width:44px}}
+
+#supplies,#supplies button{pointer-events:auto}#supplies{z-index:40}#needBubble svg{width:23px;height:23px;margin:4px;fill:none;stroke:#5e96a0;stroke-width:1.7}
+
+#bowlFront,#bowlFood{position:absolute;width:70px;height:50px;pointer-events:none}#bowlFront{z-index:18;clip-path:polygon(0 33%,15% 44%,35% 52%,65% 52%,85% 44%,100% 33%,100% 100%,0 100%)}#bowlFood{z-index:16}#bowlLiquid{box-shadow:inset 0 1px 3px #5d645c35;transition:none}
+
+#waterJug,#milkTin,#foodBag,#wand,#ball,#bowl{z-index:50}#bowlFood,#bowlLiquid{z-index:51}#bowlFront{z-index:53}
+
+#supplies{max-width:calc(100vw - 8px)}#litterTray,#litterScoop{position:absolute;z-index:50;background:none;border:0;padding:0;cursor:grab;touch-action:none}#litterTray{width:145px;height:92px}#litterScoop{width:76px;height:110px}#litterTray img,#litterScoop img{width:100%;height:100%;object-fit:contain;pointer-events:none}#wasteLayer{position:absolute;inset:0;pointer-events:none;z-index:54}#wasteLayer img{position:absolute;width:29px;height:23px;object-fit:contain}.dirty{filter:drop-shadow(0 0 5px #a8976445)}@media(max-width:650px){#supplies button{width:36px;flex-shrink:0}#supplies img{width:30px}#supplies b{font-size:9px}}
+
+#litterFront{position:absolute;width:145px;height:92px;pointer-events:none;z-index:53;clip-path:polygon(0 50%,16% 66%,45% 73%,77% 65%,100% 44%,100% 100%,0 100%)}
+
+#pet{overflow:visible}#sprite{position:absolute;width:125%;height:125%;max-width:none;left:-12.5%;top:-12.5%;pointer-events:none}#petMenu{z-index:70}
+
+/* The tray fits the existing cat; the cat is never resized for toileting. */
+#litterTray,#litterFront{width:230px;height:132px}#wasteLayer{z-index:51}#litterFront{clip-path:polygon(0 50%,16% 66%,45% 73%,77% 65%,100% 44%,100% 100%,0 100%)}
+
+#litterBag{position:absolute;z-index:55;width:90px;height:145px;border:0;padding:0;background:none;cursor:grab;touch-action:none}#litterBag img{width:100%;height:100%;object-fit:contain;pointer-events:none}#sandSurface{position:absolute;width:230px;height:132px;z-index:51;pointer-events:none}#litterScoop{z-index:56}#litterScoop #scoopLoad{position:absolute;width:25px;height:17px;object-fit:contain;pointer-events:none}#supplies{flex-wrap:wrap;width:max-content}#supplies button{flex-shrink:0}
+
+/* Compact two-row inventory; keep each slot a stable drag target. */
+#supplies{display:grid;grid-template-columns:repeat(5,52px);grid-auto-rows:67px;width:max-content;gap:6px;padding:10px}#supplies[hidden]{display:none}#supplies button{width:52px;height:67px}@media(max-width:650px){#supplies{grid-template-columns:repeat(5,44px);gap:4px;padding:7px}#supplies button{width:44px}#supplies img{width:34px}}
+
+#houseSleeper{position:absolute;z-index:11;pointer-events:none}
+
+#affectionBadge{position:absolute;z-index:65;color:#d17c87;font-size:19px;letter-spacing:3px;pointer-events:none;text-shadow:0 1px 2px #fff}
+
+/* Foreground uses the same empty basin, tracing its photographed inner lip. */
+#litterFront{clip-path:path('M 0 32 L 15 32 C 24 60 72 71 86 84 C 101 95 127 98 153 91 C 190 86 220 72 215 52 L 230 52 L 230 132 L 0 132 Z')}

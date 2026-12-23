@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>品牌吉祥物桌面程式｜Leo 作品集</title>
+<style>
+:root { --bar: 48px; color-scheme: light dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0f1012; }
+body { display: flex; flex-direction: column; height: 100dvh; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; }
+.bar { flex: none; height: var(--bar); display: flex; align-items: center; gap: 14px; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); background: #0f1012; color: #ececE8; font-size: 14px; white-space: nowrap; }
+.bar a { color: #9db3ff; text-decoration: none; padding: 8px 0; }
+.bar a:hover { text-decoration: underline; }
+.bar b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.bar span { margin-left: auto; color: #a8a8a2; font-size: 13px; }
+iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #f7f6f1; opacity: 0; transition: opacity .25s; }
+iframe.on { opacity: 1; }
+@media (max-height: 480px) { :root { --bar: 32px; } .bar { font-size: 13px; } .bar a { padding: 4px 0; } }
+.sw { display: flex; gap: 4px; }
+.sw button { font: inherit; color: #ececE8; background: none; border: 1px solid #44464c; border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.sw button[aria-pressed="true"] { background: #ececE8; color: #0f1012; border-color: #ececE8; }
+.sw button:focus-visible { outline: 2px solid #9db3ff; outline-offset: 2px; }
+@media (max-width: 620px) { .bar span { display: none; } .sw { margin-left: auto; } .bar { gap: 10px; } .bar b { flex: 0 1 auto; min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="../../#m-pet">← 回作品集</a><b>品牌吉祥物桌面程式</b><div class="sw" role="group" aria-label="選擇角色"><button type="button" data-p="cat" aria-pressed="true">貓咪</button><button type="button" data-p="dog" aria-pressed="false">狗狗</button></div><span>網頁試玩版 · 原型</span></div>
+<iframe id="f" src="app/cat.html" title="品牌吉祥物桌面程式"></iframe>
+<script>
+(function () {
+  var f = document.getElementById('f'), b = [].slice.call(document.querySelectorAll('.sw button'));
+  f.addEventListener('load', function () { f.classList.add('on'); f.focus(); });
+  setTimeout(function () { f.classList.add('on'); }, 6000);
+  b.forEach(function (x) { x.addEventListener('click', function () {
+    if (x.getAttribute('aria-pressed') === 'true') return;
+    b.forEach(function (y) { y.setAttribute('aria-pressed', String(y === x)); });
+    f.classList.remove('on'); f.contentWindow.location.replace('app/' + x.dataset.p + '.html');
+  }); });
+})();
+</script>
+</body>
+</html>
