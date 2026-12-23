@@ -9,6 +9,17 @@
 <meta property="og:description" content="用 AI 把行銷想法，做成上線的產品。每個案例都從真實痛點出發，附上成果數據。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/renoshow.webp">
+<script>
+/* 明暗模式：先看使用者選過什麼，沒有就跟著系統 */
+(function () {
+  var r = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function saved() { try { var v = localStorage.getItem('theme'); return v === 'light' || v === 'dark' ? v : ''; } catch (e) { return ''; } }
+  function apply() { r.dataset.theme = saved() || (mq && mq.matches ? 'dark' : 'light'); r.dispatchEvent(new Event('themechange')); }
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+  window.addEventListener('storage', function (e) { if (e.key === 'theme' || e.key === null) apply(); });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,18 +40,16 @@
   --mono: "JetBrains Mono", ui-monospace, monospace;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1012;
-    --surface: #17181b;
-    --text: #ececE8;
-    --muted: #9b9b95;
-    --line: #2a2b30;
-    --accent: #7f9cff;
-    --accent-ink: #0f1012;
-    --shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  --bg: #0f1012;
+  --surface: #17181b;
+  --text: #ececE8;
+  --muted: #9b9b95;
+  --line: #2a2b30;
+  --accent: #7f9cff;
+  --accent-ink: #0f1012;
+  --shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -83,6 +92,19 @@ a { color: inherit; }
   .nav a { font-size: 14px; white-space: nowrap; flex: none; }
   .nav a:last-child { padding-right: 24px; }
 }
+
+/* 明暗切換 */
+.top .nav { margin-left: auto; }
+.theme { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-left: clamp(12px, 2vw, 28px); padding: 0 14px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: 500 14px/1 var(--sans); white-space: nowrap; cursor: pointer; transition: border-color .2s; }
+.theme:hover { border-color: var(--accent); }
+.theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme:active { transform: scale(.97); }
+.theme i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+[data-theme="dark"] .theme i { transform: rotate(180deg); }
+.no-js .theme { display: none; }
+@media (max-width: 960px) { .theme { width: 40px; padding: 0; justify-content: center; margin-left: 12px; } .theme span { display: none; } }
+@media (max-width: 640px) { .theme { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .theme, .theme i { transition: none; } }
 
 /* Hero */
 .hero { padding: clamp(48px, 9vw, 112px) 0 clamp(56px, 8vw, 96px); }
@@ -350,6 +372,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <a href="#method">工作方法</a>
       <a class="keep" href="#contact">聯絡</a>
     </nav>
+    <button type="button" class="theme" id="theme"><i aria-hidden="true"></i><span></span></button>
   </div>
 </header>
 
@@ -1152,6 +1175,20 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 
 <script>
 document.body.classList.remove('no-js');
+(function () {
+  var r = document.documentElement, b = document.getElementById('theme'), t = b.querySelector('span');
+  function label() { var d = r.dataset.theme === 'dark'; t.textContent = d ? '明亮模式' : '深色模式'; b.setAttribute('aria-label', d ? '切換到明亮模式' : '切換到深色模式'); b.title = b.getAttribute('aria-label'); }
+  function frames() { document.querySelectorAll('.view3d iframe').forEach(function (f) { try { f.contentDocument.documentElement.dataset.theme = r.dataset.theme; } catch (e) {} }); }
+  r.addEventListener('themechange', function () { label(); frames(); });
+  document.querySelectorAll('.view3d iframe').forEach(function (f) { f.addEventListener('load', frames); });
+  b.addEventListener('click', function () {
+    var n = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    r.dataset.theme = n;
+    try { localStorage.setItem('theme', n); } catch (e) {}
+    label(); frames();
+  });
+  label();
+})();
 (function () {
   var top = document.getElementById('top');
   var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8); };

@@ -5,9 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>油滴夾 3D 模型｜Leo 作品集</title>
+<script>
+/* 明暗模式：先看使用者選過什麼，沒有就跟著系統 */
+(function () {
+  var r = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function saved() { try { var v = localStorage.getItem('theme'); return v === 'light' || v === 'dark' ? v : ''; } catch (e) { return ''; } }
+  function apply() { r.dataset.theme = saved() || (mq && mq.matches ? 'dark' : 'light'); r.dispatchEvent(new Event('themechange')); }
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+  window.addEventListener('storage', function (e) { if (e.key === 'theme' || e.key === null) apply(); });
+})();
+</script>
 <style>
-:root { --bar: 48px; --bg: #e9eeee; --bg2: #d3dddd; --ink: #1c2426; --muted: #55646a; --line: rgba(28,36,38,.16); --chip: rgba(255,255,255,.72); --accent: #2d5be3; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --bg: #26302f; --bg2: #171d1d; --ink: #eef1f0; --muted: #a9b6b6; --line: rgba(238,241,240,.2); --chip: rgba(20,26,26,.6); --accent: #7f9cff; } }
+:root { --bar: 48px; --bg: #e9eeee; --bg2: #d3dddd; --ink: #1c2426; --muted: #55646a; --line: rgba(28,36,38,.16); --chip: rgba(255,255,255,.72); --accent: #2d5be3; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #26302f; --bg2: #171d1d; --ink: #eef1f0; --muted: #a9b6b6; --line: rgba(238,241,240,.2); --chip: rgba(20,26,26,.6); --accent: #7f9cff;  color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); }
 body { display: flex; flex-direction: column; height: 100dvh; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; }
