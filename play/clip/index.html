@@ -147,7 +147,7 @@ input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--ac
     gl.uniform3f(solid.u.base, .955, .945, .915); gl.uniform1f(solid.u.gloss, 0); gl.uniform1f(solid.u.alpha, 1); draw(clip);
     if (showCap) { gl.uniform3f(solid.u.base, 1, .70, .16); gl.uniform1f(solid.u.gloss, 1); gl.uniform1f(solid.u.alpha, .84); draw(capsule); }
   }
-  var last = 0, seen = true, spun = 0;
+  var last = 0, seen = true, spun = 0, demo = 0;
   /* 捲出畫面就暫停，不拖慢作品集 */
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v && !seen) { seen = true; last = performance.now(); requestAnimationFrame(tick); } else seen = v; }).observe(cv);
   function tick(t) {
@@ -155,6 +155,11 @@ input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--ac
     var dt = Math.min(50, Math.max(0, t - last)); last = t;
     if (spin) { az += dt * .00022; spun += dt; if (spun > 9000) spin = false; dirty = true; }
     if (to) { var k = 1 - Math.exp(-dt / 110); az += (to[0] - az) * k; el += (to[1] - el) * k; zoom += (to[2] - zoom) * k; if (Math.abs(to[0] - az) + Math.abs(to[1] - el) + Math.abs(to[2] - zoom) < .002) to = null; dirty = true; }
+    if (demo > 0) { /* 第一次看到時自動捏合一次，提示可以操作 */
+      demo += dt; var q = Math.min(1, demo / 2400), w = q < .42 ? q / .42 : q < .58 ? 1 : (1 - q) / .42;
+      squeeze = w * w * (3 - 2 * w); document.getElementById('s').value = Math.round(squeeze * 100); bend = dirty = true;
+      if (q >= 1) { demo = -1; squeeze = 0; document.getElementById('s').value = 0; }
+    }
     if (dirty) { dirty = false; render(); }
     requestAnimationFrame(tick);
   }
@@ -186,6 +191,8 @@ input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--ac
     P = new Float32Array(P0); N = new Float32Array(N0); clip = mesh(P, N, ix); ball();
     var g = 60; floorM = mesh(new Float32Array([18 - g, -g, GZ, 18 + g, -g, GZ, 18 + g, g, GZ, 18 - g, g, GZ]), new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]), new Uint16Array([0, 1, 2, 0, 2, 3]));
     requestAnimationFrame(tick); document.documentElement.dataset.ready = '1';
+    if (embed && !still && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { io.disconnect(); setTimeout(function () { if (demo === 0) demo = 1; }, 500); } }, { threshold: .6 }); io.observe(cv); }
+    ['pointerdown', 'keydown'].forEach(function (n) { document.addEventListener(n, function () { demo = -1; }, true); });
   }).catch(function (e) { console.error(e); fail(); });
 })();
 </script>

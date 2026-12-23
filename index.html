@@ -37,7 +37,7 @@
   --max: 1240px;
   --gutter: clamp(16px, 4vw, 40px);
   --sans: "Outfit", "Noto Sans TC", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --mono: "JetBrains Mono", "Noto Sans TC", ui-monospace, monospace;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -84,14 +84,6 @@ a { color: inherit; }
 .nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
 .nav a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s; }
 .nav a:hover { color: var(--text); }
-@media (max-width: 640px) {
-  .top .wrap { gap: 16px; }
-  .nav { gap: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0; padding: 4px 0;
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { font-size: 14px; white-space: nowrap; flex: none; }
-  .nav a:last-child { padding-right: 24px; }
-}
 
 /* 明暗切換 */
 .top .nav { margin-left: auto; }
@@ -154,13 +146,6 @@ section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(-
 .head p { margin: 0; color: var(--muted); max-width: 56ch; }
 
 /* Case rows */
-.case { display: grid; grid-template-columns: 1fr; gap: 32px; padding: clamp(40px, 5vw, 64px) 0; }
-.case + .case { border-top: 1px solid var(--line); }
-@media (min-width: 960px) {
-  .case { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
-  .case.flip .text { order: 2; }
-  .case.flip .shot { order: 1; }
-}
 .case .tag { font: 500 13px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; }
 .case h3 .nb { display: inline-block; }
 .case h3 { font-family: "Noto Sans TC", var(--sans); font-size: clamp(24px, 2.6vw, 30px); font-weight: 700; line-height: 1.3; margin: 0 0 24px; letter-spacing: -0.01em; }
@@ -185,12 +170,7 @@ section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(-
 .shot a.main:hover { transform: translateY(-4px); }
 a.lb { cursor: zoom-in; position: relative; }
 a.lb img { transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .2s; }
-.thumbs { display: grid; gap: 10px; margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
-.thumbs.c2, .thumbs.c4 { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 640px) {
-  .thumbs.c4 { grid-template-columns: repeat(4, 1fr); }
-  .thumbs.c5 { grid-template-columns: repeat(5, 1fr); }
-}
+.thumbs { display: grid; margin-top: 10px; }
 .thumbs a { border-radius: 9px; }
 .thumbs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .thumbs a:hover img { transform: scale(1.04); opacity: .92; }
@@ -347,14 +327,213 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   .lb-next { left: calc(50% + 12px); }
 }
 
-/* Reveal */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .shot a.main, .btn, a.lb img, .lbox { transition: none; }
+/* ===== 版型：預設（左文右圖）、產品（大圖）、系統（切換）、互動作品（卡片牆） ===== */
+:root { --ease: cubic-bezier(.2,.7,.2,1); --quick: .18s; --mid: .36s; --slow: .8s; }
+html { scrollbar-gutter: stable; }
+.case { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: clamp(40px, 5vw, 64px) 0; }
+.case + .case { border-top: 1px solid var(--line); }
+.case .lede h3 { margin-bottom: 16px; }
+.case .uses { margin: 0; }
+.case .body { min-width: 0; }
+.case .shot { min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.acts .try { margin: 0; }
+@media (min-width: 960px) {
+  .case { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; grid-template-areas: "lede shot" "body shot"; gap: 24px 64px; }
+  .case .lede { grid-area: lede; } .case .shot { grid-area: shot; } .case .body { grid-area: body; }
 }
+
+section.block { padding: clamp(64px, 7vw, 96px) 0; }
+.head { margin-bottom: clamp(32px, 4vw, 56px); }
+.head + .case { padding-top: 0; }
+.tabs + .more { margin-top: 56px; }
+.method .shot a.main { aspect-ratio: 16 / 9; }
+
+/* 圖框：點縮圖換大圖，點大圖放大 */
+.shot a.main { aspect-ratio: 16 / 10; }
+.shot a.main img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shot a.main img.fit { object-fit: contain; object-position: center; }
+.thumbs, .thumbs.c2, .thumbs.c4, .thumbs.c5 { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px; }
+.thumbs a { transition: border-color var(--quick); }
+.thumbs a.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.thumbs a.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--accent); }
+.thumbs a:focus-visible, .shot a.main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .thumbs img { aspect-ratio: 1 / 1; } }
+
+/* 帶來的價值：先看重點，點開看全文 */
+.val { margin-top: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.val summary, .fold > summary { list-style: none; cursor: pointer; position: relative; }
+.val summary::-webkit-details-marker, .fold > summary::-webkit-details-marker { display: none; }
+.val summary { display: block; padding: 14px 40px 14px 0; }
+.val .sk { display: block; font-size: 13px; font-weight: 700; color: var(--accent); }
+.val .st { display: block; font-size: 15.5px; line-height: 1.65; }
+.val[open] .st { display: none; }
+.val summary::before, .val summary::after, .fold > summary::before, .fold > summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 14px; height: 1.5px; margin-top: -1px; background: var(--text); transition: transform var(--mid) var(--ease); }
+.val summary::after, .fold > summary::after { transform: rotate(90deg); }
+.val[open] summary::after, .fold[open] > summary::after { transform: rotate(0); }
+.val summary:hover .sk { text-decoration: underline; text-underline-offset: 4px; }
+.val summary:focus-visible, .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.val .in { padding: 0 0 18px; }
+.val .in ul { margin: 0; padding-left: 1.1em; }
+.val .in li + li { margin-top: 4px; }
+.val .in b { font-weight: 700; }
+.val .in p { margin: 10px 0 0; }
+
+.value.fold, .deep.fold { padding: 0; margin: 0 0 clamp(16px, 2vw, 24px); }
+.fold > summary { padding: 24px clamp(56px, 6vw, 72px) 24px clamp(20px, 3vw, 40px); }
+.fold > summary::before, .fold > summary::after { right: clamp(20px, 3vw, 40px); }
+.fold .value-head, .fold .deep-head { margin: 0; }
+.fold .deep-head h3, .fold .value-head h3 { margin: 0; max-width: none; font-size: clamp(19px, 1.9vw, 23px); }
+.fold .tag { margin: 0 0 6px; }
+.fold > .in { padding: 8px clamp(20px, 3vw, 40px) clamp(28px, 4vw, 48px); }
+.fold .deep-grid { padding-top: 16px; }
+
+/* 產品：大圖＋右側縮圖，文字在下方分欄 */
+@media (min-width: 960px) {
+  #products .case { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "lede" "shot" "body"; gap: 28px; }
+  #products .case .lede { display: grid; grid-template-columns: 1fr auto; gap: 0 48px; align-items: end; }
+  #products .case .lede .tag { grid-column: 1 / -1; }
+  #products .case .lede h3 { margin: 0; max-width: none; }
+  #products .case .shot { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 0 10px; }
+  #products .case .shot .thumbs { grid-template-columns: 1fr; grid-auto-rows: minmax(0, 1fr); margin: 0; gap: 10px; position: relative; min-height: 0; }
+  #products .case .shot .thumbs a { min-height: 0; }
+  #products .case .shot .thumbs img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+  #products .case .shot > p { grid-column: 1 / -1; }
+  #products .case .body { display: grid; grid-template-columns: 8fr 4.4fr; gap: 0 56px; align-items: start; }
+  #products .case .body dl { grid-template-columns: 1fr 1fr; gap: 0 48px; grid-row: 1 / span 2; }
+  #products .case .val { margin-top: 0; border-top: 0; }
+  #products .case .val summary { padding-top: 0; }
+  #products .case .val summary::before, #products .case .val summary::after { top: 12px; }
+}
+
+/* It'sU：一件商品的三個階段 */
+.frame { position: relative; }
+.frame > a.main { position: absolute; inset: 0; aspect-ratio: auto; visibility: hidden; opacity: 0; transition: opacity var(--mid) var(--ease), visibility 0s var(--mid); }
+.frame.pic > a.main { visibility: visible; opacity: 1; transition: opacity var(--mid) var(--ease); }
+.frame.pic .flow3 { visibility: hidden; }
+.flow3 { aspect-ratio: 16 / 10; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow); background: #ebe7e1; color: #1b1a18; overflow: hidden; display: grid; grid-template-columns: 1fr auto; }
+.flow3 .say { padding: clamp(20px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: clamp(4px, 1vw, 12px); }
+.flow3 button { appearance: none; background: none; border: 0; color: inherit; text-align: left; font: inherit; padding: 10px 0; cursor: pointer; opacity: .5; transition: opacity var(--mid); }
+.flow3 button b { display: block; font: 700 clamp(17px, 2.2vw, 26px)/1.35 "Noto Sans TC", var(--sans); }
+.flow3 button span { display: block; font-size: clamp(13px, 1.3vw, 15.5px); line-height: 1.6; }
+.flow3 button::after { content: ""; display: block; height: 2px; margin-top: 10px; background: #1b1a18; transform: scaleX(0); transform-origin: left; transition: transform var(--mid) var(--ease); }
+.flow3 button[aria-pressed="true"] { opacity: 1; }
+.flow3 button[aria-pressed="true"]::after { transform: scaleX(1); }
+.flow3 button:focus-visible { outline: 2px solid #2d5be3; outline-offset: 2px; }
+.flow3 .pics { position: relative; height: 100%; aspect-ratio: 7 / 9; }
+.flow3 .pics a { position: absolute; inset: 0; border: 0; border-radius: 0; background: none; clip-path: inset(0 0 0 100%); transition: clip-path .9s cubic-bezier(.65,0,.25,1); }
+.flow3 .pics a.show { clip-path: inset(0); }
+.flow3 .pics img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+@media (max-width: 640px) {
+  .flow3 { aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); }
+  .flow3 .pics { order: -1; height: 340px; justify-self: center; }
+  .flow3 .say { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 4px 16px 14px; }
+  .flow3 button { padding: 10px 0 0; min-height: 44px; }
+  .flow3 button b { font-size: 16px; }
+  .flow3 button span { display: none; }
+  .frame > a.main img { object-fit: contain; object-position: center; }
+}
+
+/* 團隊系統：點名稱切換 */
+.tabs { display: grid; gap: 24px; margin-top: 32px; }
+.tablist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.no-js .tablist { display: none; }
+.tablist button { appearance: none; text-align: left; background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: var(--muted); font: 400 14px/1.5 var(--sans); cursor: pointer; transition: background-color var(--quick), border-color var(--quick), color var(--quick); }
+.tablist button b { display: block; font: 700 16px/1.5 "Noto Sans TC", var(--sans); color: var(--text); }
+.tablist button:hover { border-color: var(--muted); }
+.tablist button[aria-selected="true"] { background: var(--surface); border-color: var(--accent); }
+.tablist button[aria-selected="true"] b { color: var(--accent); }
+.tablist button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panels { min-width: 0; }
+.tabs.on .case { padding: 0; border: 0; }
+.tabs.on .case[hidden] { display: none; }
+.tabs .shot a.main { aspect-ratio: 16 / 9; }
+@media (min-width: 960px) {
+  .tabs { grid-template-columns: 232px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .tablist { grid-template-columns: 1fr; position: sticky; top: 96px; }
+  .tablist button { padding: 12px 16px; }
+  .tabs .case { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "lede" "shot" "body"; gap: 24px; }
+  .tabs .case .lede { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+  .tabs .case .lede .tag { display: none; }
+  .tabs .case .lede h3 { margin: 0; }
+  .tabs .case dl { grid-template-columns: 1fr 1fr; gap: 0 48px; }
+}
+
+/* 互動作品：卡片牆 */
+@media (min-width: 960px) {
+  .wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px 40px; }
+  .wall .case { padding: 0; border: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "shot" "lede" "body"; gap: 20px; align-content: start; }
+  .wall .case { grid-column: span 6; }
+  .wall #w-clip { grid-column: 1 / -1; grid-template-columns: 7fr 5fr; grid-template-rows: auto 1fr; grid-template-areas: "shot lede" "shot body"; gap: 20px 56px; padding-top: 56px; border-top: 1px solid var(--line); }
+}
+
+/* 數據對照長條 */
+.bars { display: grid; gap: 10px; margin: 20px 0 0; }
+.bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; font-size: 14px; line-height: 1.5; }
+.bar span { color: var(--muted); }
+.bar b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar i { grid-column: 1 / -1; display: block; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 34%, transparent); width: calc(var(--v) * 1%); min-width: 3px; transform-origin: left; }
+.bar.hot i { background: linear-gradient(90deg, var(--accent) calc(var(--lo, 100) * 1%), color-mix(in srgb, var(--accent) 45%, transparent) 0); }
+.bar.hot b { color: var(--accent); }
+
+/* 選單：標示目前段落；手機改成展開式 */
+.nav a { position: relative; }
+.nav a[aria-current] { color: var(--text); }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--mid) var(--ease); }
+.nav a[aria-current]::after { transform: scaleX(1); }
+.menu { display: none; }
+@media (max-width: 760px) {
+  .menu { display: inline-flex; align-items: center; gap: 10px; height: 40px; margin-left: auto; padding: 0 14px 0 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: 500 15px/1 var(--sans); cursor: pointer; }
+  .menu::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-2px) rotate(45deg); transition: transform var(--mid) var(--ease); }
+  .menu[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .theme { margin-left: 8px !important; }
+  .menu:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .no-js .menu { display: none; }
+  body:not(.no-js) .nav { position: absolute; left: 0; right: 0; top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; padding: 8px var(--gutter) 16px; margin: 0; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity var(--quick), transform var(--quick) var(--ease), visibility 0s var(--quick); }
+  body:not(.no-js) .nav.open { visibility: visible; opacity: 1; transform: none; transition: opacity var(--mid), transform var(--mid) var(--ease); }
+  body:not(.no-js) .nav a { padding: 12px 0; font-size: 16px; border-bottom: 1px solid var(--line); }
+  body:not(.no-js) .nav a::after { bottom: -1px; }
+  .no-js .nav { overflow-x: auto; white-space: nowrap; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .facts div { min-width: 0; }
+  .facts b { font-size: 28px; }
+  .facts span { display: block; font-size: 13px; line-height: 1.5; margin-top: 4px; }
+}
+
+/* ===== 動效 ===== */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.shot.reveal { transform: scale(.975); transition-duration: .7s; }
+.reveal.in { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
+.shot a.main img.swap { animation: swap var(--mid) var(--ease); }
+@keyframes swap { from { opacity: 0; transform: scale(1.015); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .ln { animation: line .75s var(--ease) both; }
+  .hero h1 .ln + .ln { animation-delay: .14s; }
+  .hero .lead { animation: up .6s var(--ease) .3s both; }
+  .hero .actions { animation: up .6s var(--ease) .38s both; }
+  .hero .facts { animation: up .6s var(--ease) .46s both; }
+  .stack .back { animation: back .9s var(--ease) .1s both; }
+  .stack .front { animation: front .9s var(--ease) .24s both; }
+  .val[open] .in, .fold[open] > .in { animation: rise var(--mid) var(--ease); }
+  .tabs .case.enter .shot { animation: panel var(--mid) var(--ease); }
+  .tabs .case.enter .body, .tabs .case.enter .lede { animation: rise var(--mid) var(--ease); }
+  .js-bars .bar i { transform: scaleX(0); transition: transform 1s var(--ease); }
+  .js-bars.in .bar i { transform: none; }
+  .js-bars.in .bar + .bar i { transition-delay: .18s; }
+}
+@keyframes line { from { opacity: 0; transform: translateY(42%); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-10% -2% -20% -2%); } }
+@keyframes up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes back { from { opacity: 0; transform: translate(40px, 24px) scale(.95); } }
+@keyframes front { from { opacity: 0; transform: translate(-32px, 48px) scale(.95); } }
+@keyframes panel { from { opacity: 0; transform: translateX(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media print { .reveal { opacity: 1; transform: none; } .tabs .case[hidden] { display: grid !important; } .tablist, .theme, .menu, .view3d { display: none; } }
 </style>
 </head>
 <body class="no-js">
@@ -362,7 +541,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#">Leo<span>.</span></a>
-    <nav class="nav" aria-label="主選單">
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">選單</button>
+    <nav class="nav" id="nav" aria-label="主選單">
       <a href="#cross">跨領域</a>
       <a href="#products">產品</a>
       <a href="#systems">團隊系統</a>
@@ -379,7 +559,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="reveal">
+      <div>
         <h1><span class="ln">用 AI 把行銷想法，</span><span class="ln">做成<em>上線的產品</em>。</span></h1>
         <p class="lead">行銷 10 年、設計 20 年，加上數據、公關與團隊管理的實戰經驗。每個案例都從真實痛點出發，多數已經上線、有人每天在用。</p>
         <div class="actions">
@@ -392,7 +572,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <div><b>6 件</b><span>可直接操作的互動作品</span></div>
         </div>
       </div>
-      <div class="stack reveal" aria-hidden="true">
+      <div class="stack" aria-hidden="true">
         <figure class="back"><img src="assets/renoshow.webp" alt="" width="1400" height="875" loading="eager"><figcaption>RenoShow</figcaption></figure>
         <figure class="front"><img src="assets/itsu.webp" alt="" width="1400" height="608" loading="eager"><figcaption>It'sU</figcaption></figure>
       </div>
@@ -405,7 +585,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <div><span class="num">01 / 跨領域</span><h2>為什麼一個人，<br>做得出這麼多種系統</h2></div>
         <p>AI 能寫程式，但不知道該做什麼、做成什麼樣子、怎麼驗證有效。這些判斷來自我在不同領域的經驗，每一段都直接變成下面的作品。</p>
       </div>
-      <div class="cross reveal">
+      <div class="cross">
         <div class="xrow">
           <h3><small>20 年</small>視覺與產品設計</h3>
           <p>看得出介面好不好用、有沒有質感。<b>產品一上線就像成熟的品牌服務</b>，派工流程也是從設計師的角度訂的。</p>
@@ -437,7 +617,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <div class="xcases"><a class="chip" href="#p-gtl">全球真愛會員工具</a></div>
         </div>
       </div>
-      <p class="xsum reveal">一般要找 PM、設計師、工程師和數據分析師一起做的事，我用<em>跨領域的判斷力加上 AI</em>，一個人做到能上線營運。</p>
+      <p class="xsum">一般要找 PM、設計師、工程師和數據分析師一起做的事，我用<em>跨領域的判斷力加上 AI</em>，一個人做到能上線營運。</p>
     </div>
   </section>
 
@@ -449,41 +629,62 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
 
       <article class="case" id="p-itsu">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">AI 虛擬試穿 SaaS（訂閱制軟體服務）</p>
           <h3>It'sU：讓服飾電商的顧客，下單前先看到自己穿上的樣子</h3>
           <p class="uses"><span class="chip">產品設計</span><span class="chip">消費心理</span><span class="chip">電商營運</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>網購衣服看不到上身效果，顧客猶豫、棄單，收到後又因為「跟想像的不一樣」退貨。大品牌能自己開發試穿功能，中小品牌沒預算也沒工程師。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>顧客：</b>在商品頁上傳自拍，約 20 秒看到自己穿上的樣子。</li>
-              <li><b>品牌：</b>不改網站、不用工程師，啟用後當天上線。</li>
-              <li><b>行銷：</b>一張商品圖做出模特兒形象照，上新品不等拍攝。</li>
-              <li><b>品類：</b>衣服、鞋包、飾品到行李箱，一套涵蓋全店。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">已正式對外營運：三種訂閱方案、線上付款，免費試用 24 小時內啟用。上線前通過資安檢測與金流測試。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="https://its-u.app" target="_blank" rel="noopener">its-u.app ↗</a>
         </div>
         <div class="shot reveal">
-          <a class="lb main" data-g="itsu" href="assets/itsu.webp"><img src="assets/itsu.webp" alt="It'sU 官網首頁：顧客上傳自拍，AI 約 20 秒生成試穿圖" width="1400" height="608" loading="lazy"></a>
-          <div class="thumbs c4">
+          <div class="frame">
+            <div class="flow3" id="flow3">
+              <div class="say">
+                <button type="button" aria-pressed="false"><b>商品圖</b><span>品牌只要一張平拍照</span></button>
+                <button type="button" aria-pressed="false"><b>試穿</b><span>AI 讓模特兒穿上同一件</span></button>
+                <button type="button" aria-pressed="true"><b>情境照</b><span>直接用在官網和社群</span></button>
+              </div>
+              <div class="pics">
+                <a class="lb show" data-g="itsu" href="assets/itsu-dress-product.webp"><img src="assets/itsu-dress-product.webp" alt="步驟起點：品牌提供的商品平拍圖" width="700" height="900" loading="lazy"></a>
+                <a class="lb show" data-g="itsu" href="assets/itsu-dress-tryon.webp"><img src="assets/itsu-dress-tryon.webp" alt="AI 讓模特兒穿上同一件商品" width="700" height="900" loading="lazy"></a>
+                <a class="lb show" data-g="itsu" href="assets/itsu-dress-scene.webp"><img src="assets/itsu-dress-scene.webp" alt="換上場景後的形象照，可直接用在官網與社群" width="700" height="1050" loading="lazy"></a>
+              </div>
+            </div>
+            <a class="lb main" data-g="itsu" href="assets/itsu.webp"><img src="assets/itsu.webp" alt="It'sU 官網首頁：顧客上傳自拍，AI 約 20 秒生成試穿圖" width="1400" height="608" loading="lazy"></a>
+          </div>
+          <div class="thumbs" style="--n:6">
+            <a class="lb on" data-flow data-g="itsu" href="assets/itsu-dress-tryon.webp"><img src="assets/itsu-dress-tryon.webp" alt="一張商品圖，做出試穿照和情境照" width="700" height="900" loading="lazy"></a>
+            <a class="lb" data-g="itsu" href="assets/itsu.webp"><img src="assets/itsu.webp" alt="It'sU 官網首頁：顧客上傳自拍，AI 約 20 秒生成試穿圖" width="1400" height="608" loading="lazy"></a>
             <a class="lb" data-g="itsu" href="assets/itsu-widget.webp"><img src="assets/itsu-widget.webp" alt="示範商品頁：AI 自動在商品圖旁浮出「試穿」按鈕" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="itsu" href="assets/itsu-how.webp"><img src="assets/itsu-how.webp" alt="導入只要三步，不需要工程師，當天上線" width="1400" height="801" loading="lazy"></a>
             <a class="lb" data-g="itsu" href="assets/itsu-journey.webp"><img src="assets/itsu-journey.webp" alt="顧客試穿旅程：瀏覽商品、上傳自拍、放心購買" width="1200" height="675" loading="lazy"></a>
             <a class="lb" data-g="itsu" href="assets/itsu-why.webp"><img src="assets/itsu-why.webp" alt="為電商品牌設計：快速上線、全品類支援、數據儀表板、品牌融合" width="1400" height="646" loading="lazy"></a>
           </div>
-          <p>It'sU 官網首頁<span class="count">點圖放大 · 共 9 張</span></p>
+          <p>一張商品圖，做出試穿照和情境照<span class="count">點大圖可放大 · 共 9 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>網購衣服看不到上身效果，顧客猶豫、棄單，收到後又因為「跟想像的不一樣」退貨。大品牌能自己開發試穿功能，中小品牌沒預算也沒工程師。</dd></div>
+            <div><dt>成果</dt><dd class="result">已正式對外營運：三種訂閱方案、線上付款，免費試用 24 小時內啟用。上線前通過資安檢測與金流測試。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">約 20 秒看到上身效果、當天上線、上新品不等拍攝</span></summary><div class="in"><ul>
+              <li><b>顧客：</b>在商品頁上傳自拍，約 20 秒看到自己穿上的樣子。</li>
+              <li><b>品牌：</b>不改網站、不用工程師，啟用後當天上線。</li>
+              <li><b>行銷：</b>一張商品圖做出模特兒形象照，上新品不等拍攝。</li>
+              <li><b>品類：</b>衣服、鞋包、飾品到行李箱，一套涵蓋全店。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-primary try" href="https://its-u.app" target="_blank" rel="noopener">its-u.app ↗</a>
+          </div>
         </div>
       </article>
 
-      <div class="value">
-        <div class="value-head reveal">
+      <details class="value fold">
+        <summary><div class="value-head">
           <div><p class="tag">It'sU 的價值，拆開來看</p><h3>品牌要的不是好玩的試穿功能，而是能幫忙賣東西的工具</h3></div>
           <p>品牌最在意四件事：裝不裝得起來、顧客會不會用、用了會不會買、數據和隱私顧不顧得到。</p>
-        </div>
+        </div></summary>
+        <div class="in">
         <div class="vgrid">
-          <section class="v reveal">
+          <section class="v">
             <span class="vnum">01 · 簡易安裝</span>
             <h4>不用工程師，啟用後當天就上線</h4>
             <p>中小品牌多半沒有工程師，改網站要外包、要排期。</p>
@@ -498,7 +699,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             </div>
           </section>
 
-          <section class="v reveal">
+          <section class="v">
             <span class="vnum">02 · 消費心理學</span>
             <h4>試穿不是噱頭，是推人下單的設計</h4>
             <p>顧客猶豫，多半是想像不出來。每一步試穿都對應一個想買的理由：</p>
@@ -514,7 +715,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             </div>
           </section>
 
-          <section class="v reveal">
+          <section class="v">
             <span class="vnum">03 · AI 攝影工作室（Pro 方案）</span>
             <h4>一張商品圖，做出能直接上架的形象照</h4>
             <p>拍形象照要租棚、請模特兒，新品一多，小品牌拍不完也拍不起。</p>
@@ -530,7 +731,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             </div>
           </section>
 
-          <section class="v reveal">
+          <section class="v">
             <span class="vnum">04 · 品牌融合、數據與隱私</span>
             <h4>融入品牌風格，看得到數據，顧客也放心</h4>
             <ul>
@@ -545,101 +746,117 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             </div>
           </section>
         </div>
-      </div>
+        </div>
+      </details>
 
-      <article class="case flip" id="p-reno">
-        <div class="text reveal">
+      <article class="case" id="p-reno">
+        <div class="lede">
           <p class="tag">室內設計 AI 行銷工具</p>
           <h3>RenoShow：一杯咖啡的時間，做出設計公司接案用的空間效果圖</h3>
           <p class="uses"><span class="chip">視覺設計</span><span class="chip">產品定位</span><span class="chip">社群行銷</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>設計公司提案要給客戶看效果圖。外包渲染一張約 3,000 到 5,000 元、要等 3 到 5 天，客戶想換風格又得重來。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>提案更快成交：</b>上傳施工前照片，幾分鐘換出多種風格，客戶當場比較。</li>
-              <li><b>減少做完才後悔：</b>家具、燈具先放進照片看搭配。</li>
-              <li><b>完工就是素材：</b>前後對比圖和短影音直接發社群接下一案。</li>
-            </ul></dd></div>
-            <div><dt>適合誰</dt><dd>室內設計師、房仲，以及自己裝潢的屋主。</dd></div>
-            <div><dt>成果</dt><dd class="result">2026 年 4 月起正式收費營運，註冊、付款到出圖全程線上自助。效果圖從 3 到 5 天縮短到幾分鐘。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="https://renoshow.app" target="_blank" rel="noopener">renoshow.app ↗</a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="reno" href="assets/renoshow.webp"><img src="assets/renoshow.webp" alt="RenoShow 官網首頁：只要幾分鐘，讓更多人看見你的設計" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs c4">
+          <div class="thumbs" style="--n:5">
+            <a class="lb on" data-g="reno" href="assets/renoshow.webp"><img src="assets/renoshow.webp" alt="RenoShow 官網首頁：只要幾分鐘，讓更多人看見你的設計" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="reno" href="assets/reno-compare.webp"><img src="assets/reno-compare.webp" alt="為什麼選 RenoShow：傳統外包要 3 到 5 天，RenoShow 只要幾分鐘" width="1400" height="566" loading="lazy"></a>
             <a class="lb" data-g="reno" href="assets/reno-inspire.webp"><img src="assets/reno-inspire.webp" alt="裝潢靈感：同一間毛胚屋，換出多種裝潢風格" width="1400" height="898" loading="lazy"></a>
             <a class="lb" data-g="reno" href="assets/reno-features.webp"><img src="assets/reno-features.webp" alt="四大功能：裝潢靈感、軟裝預覽、完工前後對比、短影音" width="1400" height="1620" loading="lazy"></a>
             <a class="lb" data-g="reno" href="assets/reno-who.webp"><img src="assets/reno-who.webp" alt="適合誰：室內設計師、房仲、自己裝潢的屋主" width="1400" height="741" loading="lazy"></a>
           </div>
-          <p>RenoShow 官網首頁<span class="count">點圖放大 · 共 5 張</span></p>
+          <p>RenoShow 官網首頁<span class="count">點大圖可放大 · 共 5 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>設計公司提案要給客戶看效果圖。外包渲染一張約 3,000 到 5,000 元、要等 3 到 5 天，客戶想換風格又得重來。</dd></div>
+            <div><dt>成果</dt><dd class="result">2026 年 4 月起正式收費營運，註冊、付款到出圖全程線上自助。效果圖從 3 到 5 天縮短到幾分鐘。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">提案更快成交、減少做完才後悔、完工就是素材</span></summary><div class="in"><ul>
+              <li><b>提案更快成交：</b>上傳施工前照片，幾分鐘換出多種風格，客戶當場比較。</li>
+              <li><b>減少做完才後悔：</b>家具、燈具先放進照片看搭配。</li>
+              <li><b>完工就是素材：</b>前後對比圖和短影音直接發社群接下一案。</li>
+            </ul><p><b>適合誰：</b>室內設計師、房仲，以及自己裝潢的屋主。</p></div></details>
+          <div class="acts">
+            <a class="btn btn-primary try" href="https://renoshow.app" target="_blank" rel="noopener">renoshow.app ↗</a>
+          </div>
         </div>
       </article>
 
       <article class="case" id="p-ugc">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">UGC 創作者接案平台（LINE）</p>
           <h3>UGC 接案平台：從發案、報名到交件結算，全在 LINE 裡完成</h3>
           <p class="uses"><span class="chip">網紅行銷</span><span class="chip">流程設計</span><span class="chip">團隊管理</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>找素人創作者合作，報名靠表單、聯絡靠私訊、交件靠截圖。名單、報價、合約和付款散在各處，案子一多就漏人、漏件、漏帳。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>創作者：</b>加 LINE 官方帳號就能看案、報名、報價和交件，不用下載 App。</li>
-              <li><b>發案方：</b>依類型、地區、粉絲數篩人，新案只推給符合條件的創作者。</li>
-              <li><b>營運：</b>錄取、交件、結算走同一條流程，逾期自動提醒，每一步都有紀錄。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">2026 年 10 月上線，創作者透過 LINE 官方帳號完成綁定與報名。支援報價、名額、比稿、專案四種合作模式；證件與合約檔案存在私有空間，授權後才能查看。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="open/ugc/" target="_blank" rel="noopener">進入平台<small>LINE 登入</small> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="ugc" href="assets/ugc-main.webp"><img src="assets/ugc-main.webp" alt="創作者在 LINE 裡看到的畫面：案件列表、案件詳情與我的報名進度（示範資料）" width="1600" height="1000" loading="lazy"></a>
-          <div class="thumbs c4">
+          <div class="thumbs" style="--n:5">
+            <a class="lb on" data-g="ugc" href="assets/ugc-main.webp"><img src="assets/ugc-main.webp" alt="創作者在 LINE 裡看到的畫面：案件列表、案件詳情與我的報名進度（示範資料）" width="1600" height="1000" loading="lazy"></a>
             <a class="lb" data-g="ugc" href="assets/ugc-admin-cases.webp"><img src="assets/ugc-admin-cases.webp" alt="管理後台：所有案件的類型、名額與狀態（示範資料）" width="1440" height="900" loading="lazy"></a>
             <a class="lb" data-g="ugc" href="assets/ugc-admin-push.webp"><img src="assets/ugc-admin-push.webp" alt="推播新案：依類型、地區、性別、年齡與粉絲數篩選創作者（示範資料）" width="1440" height="900" loading="lazy"></a>
             <a class="lb" data-g="ugc" href="assets/ugc-admin-review.webp"><img src="assets/ugc-admin-review.webp" alt="報名審核：勾選錄取，同步發送 LINE 通知（示範資料）" width="1440" height="900" loading="lazy"></a>
             <a class="lb" data-g="ugc" href="assets/ugc-admin-pending.webp"><img src="assets/ugc-admin-pending.webp" alt="待處理：跨案件彙整待審交件與逾期未交（示範資料）" width="1440" height="900" loading="lazy"></a>
           </div>
-          <p>創作者端畫面（示範資料）<span class="count">點圖放大 · 共 5 張</span></p>
+          <p>創作者端畫面（示範資料）<span class="count">點大圖可放大 · 共 5 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>找素人創作者合作，報名靠表單、聯絡靠私訊、交件靠截圖。名單、報價、合約和付款散在各處，案子一多就漏人、漏件、漏帳。</dd></div>
+            <div><dt>成果</dt><dd class="result">2026 年 10 月上線，創作者透過 LINE 官方帳號完成綁定與報名。支援報價、名額、比稿、專案四種合作模式；證件與合約檔案存在私有空間，授權後才能查看。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">不用下載 App、新案只推給符合的人、逾期自動提醒</span></summary><div class="in"><ul>
+              <li><b>創作者：</b>加 LINE 官方帳號就能看案、報名、報價和交件，不用下載 App。</li>
+              <li><b>發案方：</b>依類型、地區、粉絲數篩人，新案只推給符合條件的創作者。</li>
+              <li><b>營運：</b>錄取、交件、結算走同一條流程，逾期自動提醒，每一步都有紀錄。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="open/ugc/" target="_blank" rel="noopener">進入平台<small>LINE 登入</small> <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
-      <article class="case flip" id="p-gtl">
-        <div class="text reveal">
+      <article class="case" id="p-gtl">
+        <div class="lede">
           <p class="tag">直銷組織的會員與活動系統（前一份工作）</p>
           <h3>全球真愛：把名片、報名報到、抽獎和資源庫，做成一整套會員工具</h3>
           <p class="uses"><span class="chip">組織經營</span><span class="chip">活動執行</span><span class="chip">介面設計</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>經銷商自己做名片、到處找資料；活動靠紙本點名、人工抽獎，工具各自為政，資料對不起來。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>經銷商：</b>電子名片整合聯絡方式與專屬購物入口，業績歸屬自動帶入。</li>
-              <li><b>總部辦活動：</b>線上報名、掃碼報到，名單與收款即時彙整（下方詳述）。</li>
-              <li><b>資源庫與抽獎：</b>輔銷資料隨時下載；匯入名單就能抽獎，結果公開。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">4 個網站正式上線，涵蓋名片、報名報到、資源庫和抽獎。離職前完成交接，同仁可獨立維護。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="https://card.gtlovegroup.com" target="_blank" rel="noopener">電子名片 ↗</a>
-          <a class="btn btn-primary try" href="https://truelovecheck.app" target="_blank" rel="noopener">報名報到 ↗</a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="gtl" href="assets/gtl-bizcard.webp"><img src="assets/gtl-bizcard.webp" alt="電子名片首頁：經銷商專屬數位名片與會員登入" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs c4">
+          <div class="thumbs" style="--n:5">
+            <a class="lb on" data-g="gtl" href="assets/gtl-bizcard.webp"><img src="assets/gtl-bizcard.webp" alt="電子名片首頁：經銷商專屬數位名片與會員登入" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="gtl" href="assets/gtl-reg.webp"><img src="assets/gtl-reg.webp" alt="公開報名頁：會員用手機就能填寫報名資料" width="780" height="1688" loading="lazy"></a>
             <a class="lb" data-g="gtl" href="assets/gtl-toolbox.webp"><img src="assets/gtl-toolbox.webp" alt="資源庫前台：輔銷資料、證照與產品資訊集中下載" width="800" height="500" loading="lazy"></a>
             <a class="lb" data-g="gtl" href="assets/gtl-store.webp"><img src="assets/gtl-store.webp" alt="名片內的會員專屬電商頁（示範站）" width="800" height="790" loading="lazy"></a>
             <a class="lb" data-g="gtl" href="assets/gtl-lottery.webp"><img src="assets/gtl-lottery.webp" alt="活動抽獎系統：匯入名單、選動畫風格就能抽" width="800" height="500" loading="lazy"></a>
           </div>
-          <p>電子名片首頁（公開頁面）<span class="count">點圖放大 · 共 5 張</span></p>
+          <p>電子名片首頁（公開頁面）<span class="count">點大圖可放大 · 共 5 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>經銷商自己做名片、到處找資料；活動靠紙本點名、人工抽獎，工具各自為政，資料對不起來。</dd></div>
+            <div><dt>成果</dt><dd class="result">4 個網站正式上線，涵蓋名片、報名報到、資源庫和抽獎。離職前完成交接，同仁可獨立維護。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">業績歸屬自動帶入、名單與收款即時彙整、抽獎結果公開</span></summary><div class="in"><ul>
+              <li><b>經銷商：</b>電子名片整合聯絡方式與專屬購物入口，業績歸屬自動帶入。</li>
+              <li><b>總部辦活動：</b>線上報名、掃碼報到，名單與收款即時彙整（下方詳述）。</li>
+              <li><b>資源庫與抽獎：</b>輔銷資料隨時下載；匯入名單就能抽獎，結果公開。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="https://card.gtlovegroup.com" target="_blank" rel="noopener">電子名片 ↗</a>
+            <a class="btn btn-ghost try" href="https://truelovecheck.app" target="_blank" rel="noopener">報名報到 ↗</a>
+          </div>
         </div>
       </article>
 
-      <div class="deep">
-        <div class="deep-head reveal">
+      <details class="deep fold">
+        <summary><div class="deep-head">
           <p class="tag">重點系統</p>
           <h3>活動報名與報到系統：把散在各召集人手上的名單，收進同一個地方</h3>
-        </div>
+        </div></summary>
+        <div class="in">
         <div class="deep-grid">
-          <dl class="reveal">
+          <dl>
             <div><dt>痛點</dt><dd><ul>
               <li><b>名單分散：</b>邀約制活動由各召集人自己收名單、收款，總部要一筆筆彙整，人數和金額常對不起來。</li>
               <li><b>現場壅塞：</b>大型活動要逐一核對名單，報到口容易大排長龍。</li>
@@ -652,7 +869,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
               <li><b>爭議當場查得到：</b>每次新增、修改、報到都有紀錄，可馬上還原。</li>
             </ul></dd></div>
           </dl>
-          <div class="reveal">
+          <div>
             <p class="kgroup">一套系統，照顧三種人</p>
             <div class="kpis">
               <div class="kpi"><b>2 種</b><span>報到方式：掃票券、輸入姓名</span></div>
@@ -664,8 +881,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           </div>
         </div>
 
-        <h4 class="others-title reveal">同一套裡的其他工具</h4>
-        <div class="more others reveal">
+        <h4 class="others-title">同一套裡的其他工具</h4>
+        <div class="more others">
           <div>
             <h4>場地預約</h4>
             <p>召集人看線上日曆，直接預訂空檔。</p>
@@ -687,7 +904,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <p class="stat"><strong>8</strong> 種抽獎動畫 · 名單不留存，保護會員個資</p>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -697,173 +915,214 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <div><span class="num">03 / 團隊系統</span><h2>把重複的工作，<br>變成每天在用的系統</h2></div>
         <p>進度、設計交辦、網紅合作和報表，原本散在聊天群組和試算表裡。做成系統後，主管看得到全局，同仁少做重複工。</p>
       </div>
-      <div class="note reveal"><span aria-hidden="true">ⓘ</span><span><b>以下為在職公司的內部系統。</b>截圖與文字已移除公司名稱、人員姓名與營收數字。畫面多為示範資料；使用正式資料的畫面，數字與貼文內容已遮蔽。</span></div>
+      <div class="note"><span aria-hidden="true">ⓘ</span><span><b>以下為在職公司的內部系統。</b>截圖與文字已移除公司名稱、人員姓名與營收數字。畫面多為示範資料；使用正式資料的畫面，數字與貼文內容已遮蔽。</span></div>
 
+      <div class="tabs" id="sys">
+        <div class="tablist" role="tablist" aria-label="選擇系統">
+          <button type="button" role="tab" id="t-s-project" aria-controls="s-project"><b>專案管理</b>逾期任務自動標出</button>
+          <button type="button" role="tab" id="t-s-design" aria-controls="s-design"><b>設計派工</b>每件都有紀錄</button>
+          <button type="button" role="tab" id="t-s-kol" aria-controls="s-kol"><b>網紅合作</b>成本和進度算得清</button>
+          <button type="button" role="tab" id="t-s-utm" aria-controls="s-utm"><b>流量追蹤</b>成效直接對到營收</button>
+          <button type="button" role="tab" id="t-s-dash" aria-controls="s-dash"><b>數據報表</b>逐日核對 0 差異</button>
+          <button type="button" role="tab" id="t-s-monitor" aria-controls="s-monitor"><b>口碑經營</b>風險分四級</button>
+        </div>
+        <div class="panels">
       <article class="case" id="s-project">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">專案管理</p>
           <h3>行銷部專案管理系統</h3>
           <p class="uses"><span class="chip">團隊管理</span><span class="chip">行銷規劃</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>任務散在各個聊天群組，主管看不出誰卡住、哪件事逾期，常常到期限當天才發現。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>主管不用逐一追問：</b>逾期、本週到期和有風險的任務自動標出來。</li>
-              <li><b>同仁打開就知道要做什麼：</b>每個人只看到自己負責的事，私密專案依權限顯示。</li>
-              <li><b>檔期衝突提早發現：</b>活動排在同一張時程表，規劃時就看得到撞期。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">部門日常任務都在這裡追蹤，主管開會前看一眼儀表板就掌握進度。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="open/project/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="mkt" href="assets/project-hub.webp"><img src="assets/project-hub.webp" alt="專案管理系統儀表板：任務統計、需盯的檢查點與人員儀表板" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs c4">
+          <div class="thumbs" style="--n:5">
+            <a class="lb on" data-g="mkt" href="assets/project-hub.webp"><img src="assets/project-hub.webp" alt="專案管理系統儀表板：任務統計、需盯的檢查點與人員儀表板" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="mkt" href="assets/mkt-home.webp"><img src="assets/mkt-home.webp" alt="系統入口：依身分進入個人工作台或主管儀表板" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="mkt" href="assets/mkt-workspace.webp"><img src="assets/mkt-workspace.webp" alt="個人工作台：自己負責的任務、到期日與待辦" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="mkt" href="assets/mkt-plan.webp"><img src="assets/mkt-plan.webp" alt="行銷規劃時程表：各檔期與專案排在同一條時間軸" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="mkt" href="assets/mkt-feed.webp"><img src="assets/mkt-feed.webp" alt="動態牆：任務的討論與異動集中顯示" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>儀表板總覽（示範資料）<span class="count">點圖放大 · 共 5 張</span></p>
+          <p>儀表板總覽（示範資料）<span class="count">點大圖可放大 · 共 5 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>任務散在各個聊天群組，主管看不出誰卡住、哪件事逾期，常常到期限當天才發現。</dd></div>
+            <div><dt>成果</dt><dd class="result">部門日常任務都在這裡追蹤，主管開會前看一眼儀表板就掌握進度。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">主管不用逐一追問、同仁打開就知道要做什麼、檔期衝突提早發現</span></summary><div class="in"><ul>
+              <li><b>主管不用逐一追問：</b>逾期、本週到期和有風險的任務自動標出來。</li>
+              <li><b>同仁打開就知道要做什麼：</b>每個人只看到自己負責的事，私密專案依權限顯示。</li>
+              <li><b>檔期衝突提早發現：</b>活動排在同一張時程表，規劃時就看得到撞期。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="open/project/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
-      <article class="case flip" id="s-design">
-        <div class="text reveal">
+      <article class="case" id="s-design">
+        <div class="lede">
           <p class="tag">設計派工</p>
           <h3>設計任務派工系統</h3>
           <p class="uses"><span class="chip">設計專業</span><span class="chip">團隊管理</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>設計需求靠口頭交辦，版本一多就分不清哪張是最終稿，確認也拖得很慢。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>不漏件：</b>交辦、進度和「等我確認」放在同一頁，依送出時間排好。</li>
-              <li><b>工作量看得見：</b>每位設計師每週的件數與進度自動統計，分配更公平。</li>
-              <li><b>最終稿不搞混：</b>每件案子留下交稿、修改、確認的完整紀錄。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">累計處理約 80 件設計案，每件的交辦與確認都有紀錄可查。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="open/design/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="design" href="assets/design-hub.webp"><img src="assets/design-hub.webp" alt="設計派工系統管理台：交辦、交辦狀況與待確認清單" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs c5">
+          <div class="thumbs" style="--n:6">
+            <a class="lb on" data-g="design" href="assets/design-hub.webp"><img src="assets/design-hub.webp" alt="設計派工系統管理台：交辦、交辦狀況與待確認清單" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="design" href="assets/design-work.webp"><img src="assets/design-work.webp" alt="設計師工作台：手上案件與截止日" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="design" href="assets/design-weekly.webp"><img src="assets/design-weekly.webp" alt="每週統計：各類設計件數與進度" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="design" href="assets/design-timeline.webp"><img src="assets/design-timeline.webp" alt="案件時間軸：每次交稿、修改與確認的紀錄" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="design" href="assets/design-proc.webp"><img src="assets/design-proc.webp" alt="流程看板：案件依階段分欄" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="design" href="assets/design-detail.webp"><img src="assets/design-detail.webp" alt="案件詳細：需求、尺寸、附件與確認按鈕" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>派工管理台（示範資料）<span class="count">點圖放大 · 共 6 張</span></p>
+          <p>派工管理台（示範資料）<span class="count">點大圖可放大 · 共 6 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>設計需求靠口頭交辦，版本一多就分不清哪張是最終稿，確認也拖得很慢。</dd></div>
+            <div><dt>成果</dt><dd class="result">累計處理約 80 件設計案，每件的交辦與確認都有紀錄可查。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">不漏件、工作量看得見、最終稿不搞混</span></summary><div class="in"><ul>
+              <li><b>不漏件：</b>交辦、進度和「等我確認」放在同一頁，依送出時間排好。</li>
+              <li><b>工作量看得見：</b>每位設計師每週的件數與進度自動統計，分配更公平。</li>
+              <li><b>最終稿不搞混：</b>每件案子留下交稿、修改、確認的完整紀錄。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="open/design/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
       <article class="case" id="s-kol">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">網紅合作</p>
           <h3>網紅合作資料庫</h3>
           <p class="uses"><span class="chip">網紅行銷</span><span class="chip">預算控管</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>網紅名單、合約和勞報單分散在不同檔案，每次合作的成本與成效都算不清楚。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>成本算得清：</b>名單、合約、費用與預算集中一處。</li>
-              <li><b>找人更快：</b>用標籤組合篩選；在 IG 看到合適的人，按一下就加進名單，自動檢查重複。</li>
-              <li><b>進度不卡關：</b>邀約、簽約、寄送到發文，卡在哪一步清清楚楚。</li>
-              <li><b>少來回傳訊息：</b>網紅自己線上回填資料、簽署文件。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">合作進度、費用與預算使用率一頁看完，結案檢討有數據可依。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="open/kol/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="kol" href="assets/kol-db.webp"><img src="assets/kol-db.webp" alt="網紅資料庫合作分析頁：專案數、合作費用與流程漏斗" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs c4">
+          <div class="thumbs" style="--n:5">
+            <a class="lb on" data-g="kol" href="assets/kol-db.webp"><img src="assets/kol-db.webp" alt="網紅資料庫合作分析頁：專案數、合作費用與流程漏斗" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="kol" href="assets/kol-list.webp"><img src="assets/kol-list.webp" alt="網紅名單：卡片顯示平台、粉絲數與合作評分" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="kol" href="assets/kol-tags.webp"><img src="assets/kol-tags.webp" alt="標籤探索：用標籤組合篩選合適的網紅" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="kol" href="assets/kol-work.webp"><img src="assets/kol-work.webp" alt="工作台：各合作階段的待辦" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="kol" href="assets/kol-portal.webp"><img src="assets/kol-portal.webp" alt="網紅端填寫頁：合作資料由網紅直接回填" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>合作分析頁（示範資料）<span class="count">點圖放大 · 共 5 張</span></p>
+          <p>合作分析頁（示範資料）<span class="count">點大圖可放大 · 共 5 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>網紅名單、合約和勞報單分散在不同檔案，每次合作的成本與成效都算不清楚。</dd></div>
+            <div><dt>成果</dt><dd class="result">合作進度、費用與預算使用率一頁看完，結案檢討有數據可依。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">成本算得清、找人更快、進度不卡關、少來回傳訊息</span></summary><div class="in"><ul>
+              <li><b>成本算得清：</b>名單、合約、費用與預算集中一處。</li>
+              <li><b>找人更快：</b>用標籤組合篩選；在 IG 看到合適的人，按一下就加進名單，自動檢查重複。</li>
+              <li><b>進度不卡關：</b>邀約、簽約、寄送到發文，卡在哪一步清清楚楚。</li>
+              <li><b>少來回傳訊息：</b>網紅自己線上回填資料、簽署文件。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="open/kol/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
-      <article class="case flip" id="s-utm">
-        <div class="text reveal">
+      <article class="case" id="s-utm">
+        <div class="lede">
           <p class="tag">流量追蹤</p>
           <h3>UTM 追蹤連結管理系統</h3>
           <p class="uses"><span class="chip">數據追蹤</span><span class="chip">廣告投放</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>UTM 是加在網址後、辨識流量來源的標記。每個人命名不同，同一活動在報表裡被拆成好幾筆，成效對不回來源。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>命名不再各寫各的：</b>連結和短網址一鍵產生，規則自動套用。</li>
-              <li><b>錯誤自動抓出來：</b>沒登記、大小寫不一致、日期不合理都會標出。</li>
-              <li><b>成效直接對到營收：</b>每個連結帶來多少進站與購買，一頁看完。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">活動連結統一從這裡產生，沒登記的連結會自動抓出來補正。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="open/utm/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="utm" href="assets/utm-create.webp"><img src="assets/utm-create.webp" alt="UTM 產生器：選活動與平台，自動組出連結與短網址" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs">
+          <div class="thumbs" style="--n:4">
+            <a class="lb on" data-g="utm" href="assets/utm-create.webp"><img src="assets/utm-create.webp" alt="UTM 產生器：選活動與平台，自動組出連結與短網址" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="utm" href="assets/utm-search.webp"><img src="assets/utm-search.webp" alt="連結查詢：依通路、執行者、期間篩選與複製" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="utm" href="assets/utm-health.webp"><img src="assets/utm-health.webp" alt="連結健檢：自動抓出沒登記、大小寫不一致、日期不合理等錯誤（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="utm" href="assets/utm-analysis.webp"><img src="assets/utm-analysis.webp" alt="成效分析：每個連結帶來的進站與購買（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>UTM 產生器<span class="count">點圖放大 · 共 4 張</span></p>
+          <p>UTM 產生器<span class="count">點大圖可放大 · 共 4 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>UTM 是加在網址後、辨識流量來源的標記。每個人命名不同，同一活動在報表裡被拆成好幾筆，成效對不回來源。</dd></div>
+            <div><dt>成果</dt><dd class="result">活動連結統一從這裡產生，沒登記的連結會自動抓出來補正。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">命名不再各寫各的、錯誤自動抓出來、成效直接對到營收</span></summary><div class="in"><ul>
+              <li><b>命名不再各寫各的：</b>連結和短網址一鍵產生，規則自動套用。</li>
+              <li><b>錯誤自動抓出來：</b>沒登記、大小寫不一致、日期不合理都會標出。</li>
+              <li><b>成效直接對到營收：</b>每個連結帶來多少進站與購買，一頁看完。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="open/utm/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
       <article class="case" id="s-dash">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">數據報表</p>
           <h3>行銷數據儀表板</h3>
           <p class="uses"><span class="chip">數據判讀</span><span class="chip">電商營運</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>每週從廣告後台、網站分析、訂單系統分別下載報表再貼在一起，費時又容易貼錯，數字常對不起來。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>每天自動更新：</b>整合 6 個資料來源，營收、流量和廣告趨勢一頁看完。</li>
-              <li><b>預算放哪有依據：</b>拆開看各流量來源的表現，哪個管道值得加碼一目了然。</li>
-              <li><b>數字經得起追問：</b>來源和定義都寫清楚；廣告成效另用訂單資料驗證，不只看平台自報的數字。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">營業額和電商後台逐日核對 0 差異，團隊不再手動下載、貼報表。</dd></div>
-          </dl>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="dash" href="assets/dash-overview.webp"><img src="assets/dash-overview.webp" alt="行銷數據儀表板總覽：營收、流量與廣告趨勢（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs c2">
+          <div class="thumbs" style="--n:2">
+            <a class="lb on" data-g="dash" href="assets/dash-overview.webp"><img src="assets/dash-overview.webp" alt="行銷數據儀表板總覽：營收、流量與廣告趨勢（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="dash" href="assets/dash-site.webp"><img src="assets/dash-site.webp" alt="官網頁：各流量來源的表現（數字已遮蔽）" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>儀表板總覽（正式資料，數字已遮蔽）<span class="count">點圖放大 · 共 2 張</span></p>
+          <p>儀表板總覽（正式資料，數字已遮蔽）<span class="count">點大圖可放大 · 共 2 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>每週從廣告後台、網站分析、訂單系統分別下載報表再貼在一起，費時又容易貼錯，數字常對不起來。</dd></div>
+            <div><dt>成果</dt><dd class="result">營業額和電商後台逐日核對 0 差異，團隊不再手動下載、貼報表。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">每天自動更新、預算放哪有依據、數字經得起追問</span></summary><div class="in"><ul>
+              <li><b>每天自動更新：</b>整合 6 個資料來源，營收、流量和廣告趨勢一頁看完。</li>
+              <li><b>預算放哪有依據：</b>拆開看各流量來源的表現，哪個管道值得加碼一目了然。</li>
+              <li><b>數字經得起追問：</b>來源和定義都寫清楚；廣告成效另用訂單資料驗證，不只看平台自報的數字。</li>
+            </ul></div></details>
         </div>
       </article>
 
-      <article class="case flip" id="s-monitor">
-        <div class="text reveal">
+      <article class="case" id="s-monitor">
+        <div class="lede">
           <p class="tag">口碑經營</p>
           <h3>品牌口碑與輿情經營系統</h3>
           <p class="uses"><span class="chip">品牌公關</span><span class="chip">危機管理</span><span class="chip">社群經營</span><span class="chip">團隊管理</span></p>
+        </div>
+        <div class="shot reveal">
+          <a class="lb main" data-g="mon" href="assets/mon-overview.webp"><img src="assets/mon-overview.webp" alt="總覽：目前風險等級、判定依據與本月品牌聲量" width="1400" height="566" loading="lazy"></a>
+          <div class="thumbs" style="--n:3">
+            <a class="lb on" data-g="mon" href="assets/mon-overview.webp"><img src="assets/mon-overview.webp" alt="總覽：目前風險等級、判定依據與本月品牌聲量" width="1400" height="566" loading="lazy"></a>
+            <a class="lb" data-g="mon" href="assets/mon-intel.webp"><img src="assets/mon-intel.webp" alt="輿情分析：每月正負聲量走勢，與四級公關風險的量化門檻" width="1400" height="1000" loading="lazy"></a>
+            <a class="lb" data-g="mon" href="assets/mon-competitor.webp"><img src="assets/mon-competitor.webp" alt="競品：品牌與競品的提及數、好評與負評並排比較（競品名稱已隱藏）" width="1400" height="720" loading="lazy"></a>
+          </div>
+          <p>總覽：風險等級與本月聲量（正式資料，品牌名已遮蔽）<span class="count">點大圖可放大 · 共 3 張</span></p>
+        </div>
+        <div class="body">
           <dl>
             <div><dt>痛點</dt><dd>品牌討論散在 Threads、Dcard，負評常發酵幾天才被看到，也錯過消費者問「該買哪牌」的推薦時機。團隊每天翻帖，卻說不出成效。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
+            <div><dt>成果</dt><dd class="result">2026 年 6 月上線，截至 12 月初，AI 已判讀 477 則品牌討論、整理 1,299 則可互動的消費者對話，日報每天推送到 LINE。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">風險分級不靠感覺、每天挑出值得接的對話、團隊成效算得出來、看清楚市場位置</span></summary><div class="in"><ul>
               <li><b>風險分級不靠感覺：</b>依負評、擴散、搜尋排名、媒體轉載四項門檻分四級，主管一眼知道要不要出手。</li>
               <li><b>每天挑出值得接的對話：</b>一天兩輪巡查，挑出最多 10 則，附摘要與建議接法。</li>
               <li><b>團隊成效算得出來：</b>處理率、回覆時效、積壓按工作日結算。</li>
               <li><b>看清楚市場位置：</b>和主要競品的好評、負評每月並排比較。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">2026 年 6 月上線，截至 12 月初，AI 已判讀 477 則品牌討論、整理 1,299 則可互動的消費者對話，日報每天推送到 LINE。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="open/monitor/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="shot reveal">
-          <a class="lb main" data-g="mon" href="assets/mon-overview.webp"><img src="assets/mon-overview.webp" alt="總覽：目前風險等級、判定依據與本月品牌聲量" width="1400" height="566" loading="lazy"></a>
-          <div class="thumbs c2">
-            <a class="lb" data-g="mon" href="assets/mon-intel.webp"><img src="assets/mon-intel.webp" alt="輿情分析：每月正負聲量走勢，與四級公關風險的量化門檻" width="1400" height="1000" loading="lazy"></a>
-            <a class="lb" data-g="mon" href="assets/mon-competitor.webp"><img src="assets/mon-competitor.webp" alt="競品：品牌與競品的提及數、好評與負評並排比較（競品名稱已隱藏）" width="1400" height="720" loading="lazy"></a>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="open/monitor/" target="_blank" rel="noopener">進入系統<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
           </div>
-          <p>總覽：風險等級與本月聲量（正式資料，品牌名已遮蔽）<span class="count">點圖放大 · 共 3 張</span></p>
         </div>
       </article>
 
-      <div class="more three reveal">
+        </div>
+      </div>
+
+      <div class="more three">
         <div>
           <h4>穩定可靠</h4>
           <p>每套系統上線前都先驗證，出問題能立即退回，日常工作不中斷。</p>
@@ -876,7 +1135,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <h4>品牌吉祥物桌面程式（原型）</h4>
           <p>把品牌吉祥物做成會員電腦上的桌面角色，會走動、互動、收品牌通知，讓顧客每天看見品牌。</p>
           <p class="stat">原型測試中 · 規劃會員專屬造型與免重裝的內容更新</p>
-          <a class="btn btn-primary try" href="play/pet/" target="_blank" rel="noopener">和吉祥物互動 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost try" href="play/pet/" target="_blank" rel="noopener">和吉祥物互動 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -889,146 +1148,172 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <p>從官網、活動頁、遊戲到實體產品，直接做成可以操作的版本。主管不用看靜態稿想像，顧客也更容易找到下一步。</p>
       </div>
 
+      <div class="wall">
       <article class="case" id="w-home">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">品牌官網首頁改版（提案）</p>
           <h3><span class="nb">品牌官網首頁：</span><span class="nb">讓新客一眼找到入口，</span><span class="nb">也記得住品牌</span></h3>
           <p class="uses"><span class="chip">視覺設計</span><span class="chip">電商營運</span><span class="chip">品牌溝通</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>首頁塞滿商品和活動，新客不知道從哪裡開始；品牌理念只剩一段文字，很難留下印象。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>找得快：</b>六大分類用插畫分辨，桌機和手機各有適合的排法。</li>
-              <li><b>記得住：</b>主打商品環繞品牌理念登場，不只是一排商品圖。</li>
-              <li><b>好決定：</b>同一段做出三種展示方式，主管直接操作比較，不用看靜態稿想像。</li>
-              <li><b>好上架：</b>每一段都能單獨放進官網，不必整站翻新。</li>
-            </ul></dd></div>
-            <div><dt>目前進度</dt><dd class="result">分類選單、品牌理念、專業團隊三個段落已定案，整頁配色試排中。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="play/home/" target="_blank" rel="noopener">直接操作首頁 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="whome" href="assets/web-home.webp"><img src="assets/web-home.webp" alt="官網首頁改版：六大分類插畫選單，下方接品牌理念與主打商品" width="1400" height="822" loading="lazy"></a>
-          <div class="thumbs">
+          <div class="thumbs" style="--n:4">
+            <a class="lb on" data-g="whome" href="assets/web-home.webp"><img src="assets/web-home.webp" alt="官網首頁改版：六大分類插畫選單，下方接品牌理念與主打商品" width="1400" height="822" loading="lazy"></a>
             <a class="lb" data-g="whome" href="assets/web-space.webp"><img src="assets/web-space.webp" alt="展示方式一：主打商品環繞品牌理念" width="1400" height="617" loading="lazy"></a>
             <a class="lb" data-g="whome" href="assets/web-spot.webp"><img src="assets/web-spot.webp" alt="展示方式二：單品輪播，一次介紹一個主打商品" width="1400" height="617" loading="lazy"></a>
             <a class="lb" data-g="whome" href="assets/web-mobile.webp"><img src="assets/web-mobile.webp" alt="手機版：分類改成三欄，品牌理念接在下方" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>整頁試排（提案畫面）<span class="count">點圖放大 · 共 4 張</span></p>
+          <p>整頁試排（提案畫面）<span class="count">點大圖可放大 · 共 4 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>首頁塞滿商品和活動，新客不知道從哪裡開始；品牌理念只剩一段文字，很難留下印象。</dd></div>
+            <div><dt>目前進度</dt><dd class="result">分類選單、品牌理念、專業團隊三個段落已定案，整頁配色試排中。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">找得快、記得住、好決定、好上架</span></summary><div class="in"><ul>
+              <li><b>找得快：</b>六大分類用插畫分辨，桌機和手機各有適合的排法。</li>
+              <li><b>記得住：</b>主打商品環繞品牌理念登場，不只是一排商品圖。</li>
+              <li><b>好決定：</b>同一段做出三種展示方式，主管直接操作比較，不用看靜態稿想像。</li>
+              <li><b>好上架：</b>每一段都能單獨放進官網，不必整站翻新。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="play/home/" target="_blank" rel="noopener">直接操作首頁 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
-      <article class="case flip" id="w-joint">
-        <div class="text reveal">
+      <article class="case" id="w-joint">
+        <div class="lede">
           <p class="tag">保健品活動頁（上線前預覽）</p>
           <h3><span class="nb">商品活動頁：</span><span class="nb">把研究報告，</span><span class="nb">變成顧客看得懂的購買理由</span></h3>
           <p class="uses"><span class="chip">行銷企劃</span><span class="chip">視覺設計</span><span class="chip">資訊圖表</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>保健品的研究和成分太專業，顧客看不懂，最後只剩比價。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>看得懂：</b>研究觀察做成可切換的圖表，一次只講一個重點。</li>
-              <li><b>信得過：</b>數據附上來源，也寫明比較的限制。</li>
-              <li><b>分得出差異：</b>兩種成分並排比較，看圖就知道差在哪。</li>
-              <li><b>好換檔：</b>整頁拆成 7 個獨立段落，營運人員可以分段上架。</li>
-            </ul></dd></div>
-            <div><dt>目前進度</dt><dd class="result">可操作的預覽版已完成，正式價格與檔期確認後上線。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="play/campaign/" target="_blank" rel="noopener">打開活動頁 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="wjoint" href="assets/joint-hero.webp"><img src="assets/joint-hero.webp" alt="活動頁主視覺：研究成果、專業團隊與商品（人員姓名已移除）" width="1400" height="871" loading="lazy"></a>
-          <div class="thumbs">
+          <div class="thumbs" style="--n:4">
+            <a class="lb on" data-g="wjoint" href="assets/joint-hero.webp"><img src="assets/joint-hero.webp" alt="活動頁主視覺：研究成果、專業團隊與商品（人員姓名已移除）" width="1400" height="871" loading="lazy"></a>
             <a class="lb" data-g="wjoint" href="assets/joint-pets.webp"><img src="assets/joint-pets.webp" alt="問題說明：用立體圖標出常見的關節部位" width="1400" height="732" loading="lazy"></a>
             <a class="lb" data-g="wjoint" href="assets/joint-chart.webp"><img src="assets/joint-chart.webp" alt="研究圖表：四項觀察可以切換查看" width="1400" height="871" loading="lazy"></a>
             <a class="lb" data-g="wjoint" href="assets/joint-formula.webp"><img src="assets/joint-formula.webp" alt="成分比較：兩種膠原蛋白的結構差異" width="1400" height="830" loading="lazy"></a>
           </div>
-          <p>活動頁主視覺（預覽版，人員姓名已移除）<span class="count">點圖放大 · 共 4 張</span></p>
+          <p>活動頁主視覺（預覽版，人員姓名已移除）<span class="count">點大圖可放大 · 共 4 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>保健品的研究和成分太專業，顧客看不懂，最後只剩比價。</dd></div>
+            <div><dt>目前進度</dt><dd class="result">可操作的預覽版已完成，正式價格與檔期確認後上線。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">看得懂、信得過、分得出差異、好換檔</span></summary><div class="in"><ul>
+              <li><b>看得懂：</b>研究觀察做成可切換的圖表，一次只講一個重點。</li>
+              <li><b>信得過：</b>數據附上來源，也寫明比較的限制。</li>
+              <li><b>分得出差異：</b>兩種成分並排比較，看圖就知道差在哪。</li>
+              <li><b>好換檔：</b>整頁拆成 7 個獨立段落，營運人員可以分段上架。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="play/campaign/" target="_blank" rel="noopener">打開活動頁 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
       <article class="case" id="w-guide">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">官網吉祥物店員（互動提案）</p>
           <h3><span class="nb">官網吉祥物店員：</span><span class="nb">新客有人帶路，</span><span class="nb">會員回來接著逛</span></h3>
           <p class="uses"><span class="chip">會員經營</span><span class="chip">CRM</span><span class="chip">電商營運</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>新客進站不知道從哪裡看起，會員回來又得重找一次；一般彈窗還會擋到結帳。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>新客：</b>問一句需求，一鍵帶到適合的商品頁。</li>
-              <li><b>會員：</b>同意後記得上次看過的商品，回來直接接著逛。</li>
-              <li><b>行銷：</b>自己選受眾、出場時機和文案，換檔不用等工程師。</li>
-              <li><b>主管：</b>先用小流量和對照組比較，沒效果就停。</li>
-            </ul></dd></div>
-            <div><dt>目前進度</dt><dd class="result">可操作的提案已完成。規劃先用 10% 流量測試 2 到 4 週，看有多少人真的走到商品頁，再決定要不要擴大。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="play/guide/" target="_blank" rel="noopener">試用小狗店員 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="wguide" href="assets/pup-main.webp"><img src="assets/pup-main.webp" alt="互動展示：新客與會員看到不同的引導，右側同步顯示行為紀錄（虛構會員）" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs">
+          <div class="thumbs" style="--n:4">
+            <a class="lb on" data-g="wguide" href="assets/pup-main.webp"><img src="assets/pup-main.webp" alt="互動展示：新客與會員看到不同的引導，右側同步顯示行為紀錄（虛構會員）" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="wguide" href="assets/pup-editor.webp"><img src="assets/pup-editor.webp" alt="活動編輯後台：選受眾、時機、動作和文案，套用後立即預覽" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="wguide" href="assets/pup-scenes.webp"><img src="assets/pup-scenes.webp" alt="行銷情境：什麼時候出聲、什麼時候讓顧客專心買" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="wguide" href="assets/pup-mobile.webp"><img src="assets/pup-mobile.webp" alt="手機版：先徵求同意，才記住逛過的商品" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>新客與會員的引導對照（示範資料）<span class="count">點圖放大 · 共 4 張</span></p>
+          <p>新客與會員的引導對照（示範資料）<span class="count">點大圖可放大 · 共 4 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>新客進站不知道從哪裡看起，會員回來又得重找一次；一般彈窗還會擋到結帳。</dd></div>
+            <div><dt>目前進度</dt><dd class="result">可操作的提案已完成。規劃先用 10% 流量測試 2 到 4 週，看有多少人真的走到商品頁，再決定要不要擴大。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">一鍵帶到商品頁、回來接著逛、沒效果就停</span></summary><div class="in"><ul>
+              <li><b>新客：</b>問一句需求，一鍵帶到適合的商品頁。</li>
+              <li><b>會員：</b>同意後記得上次看過的商品，回來直接接著逛。</li>
+              <li><b>行銷：</b>自己選受眾、出場時機和文案，換檔不用等工程師。</li>
+              <li><b>主管：</b>先用小流量和對照組比較，沒效果就停。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="play/guide/" target="_blank" rel="noopener">試用小狗店員 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
-      <article class="case flip" id="w-game">
-        <div class="text reveal">
+      <article class="case" id="w-game">
+        <div class="lede">
           <p class="tag">手機對戰遊戲（個人專案）</p>
           <h3><span class="nb">SPINNER 機獸旋鬥：</span><span class="nb">打開網頁就能玩的</span><span class="nb">陀螺對戰</span></h3>
           <p class="uses"><span class="chip">遊戲企劃</span><span class="chip">角色設計</span><span class="chip">介面設計</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>想陪孩子玩一場，卻要先下載、註冊、看完一長串教學，還沒開始就沒耐心了。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
-              <li><b>打開就玩：</b>手機瀏覽器直接開始，不用下載和註冊。</li>
-              <li><b>好上手：</b>兩根拇指就能操作，第一次玩有船長帶路。</li>
-              <li><b>能一起玩：</b>輸入房號就能連線對戰，也能隨機配對。</li>
-              <li><b>想再玩：</b>五隻自創機獸、四座島嶼，搭配圖鑑和零件養成。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">試玩版已上線，單人冒險、對戰練習、線上對戰都能玩，角色與世界觀為自創。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="play/spinner/" target="_blank" rel="noopener">開始玩 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <a class="lb main" data-g="wgame" href="assets/game-main.webp"><img src="assets/game-main.webp" alt="SPINNER 主選單：單人冒險、對戰練習、線上對戰、機獸圖鑑與格納庫" width="1400" height="788" loading="lazy"></a>
-          <div class="thumbs c4">
+          <div class="thumbs" style="--n:5">
+            <a class="lb on" data-g="wgame" href="assets/game-main.webp"><img src="assets/game-main.webp" alt="SPINNER 主選單：單人冒險、對戰練習、線上對戰、機獸圖鑑與格納庫" width="1400" height="788" loading="lazy"></a>
             <a class="lb" data-g="wgame" href="assets/game-battle.webp"><img src="assets/game-battle.webp" alt="對戰畫面：左手移動、右手攻擊，血量與轉速即時顯示" width="1400" height="788" loading="lazy"></a>
             <a class="lb" data-g="wgame" href="assets/game-stage.webp"><img src="assets/game-stage.webp" alt="關卡選擇：四座島嶼各有島主與掉落獎勵" width="1400" height="788" loading="lazy"></a>
             <a class="lb" data-g="wgame" href="assets/game-codex.webp"><img src="assets/game-codex.webp" alt="機獸圖鑑：五隻自創機獸與各自的戰法" width="1400" height="788" loading="lazy"></a>
             <a class="lb" data-g="wgame" href="assets/game-garage.webp"><img src="assets/game-garage.webp" alt="格納庫：檢視陀螺、零件與寶石" width="1400" height="788" loading="lazy"></a>
           </div>
-          <p>遊戲主選單（試玩版實際畫面）<span class="count">點圖放大 · 共 5 張</span></p>
+          <p>遊戲主選單（試玩版實際畫面）<span class="count">點大圖可放大 · 共 5 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>想陪孩子玩一場，卻要先下載、註冊、看完一長串教學，還沒開始就沒耐心了。</dd></div>
+            <div><dt>成果</dt><dd class="result">試玩版已上線，單人冒險、對戰練習、線上對戰都能玩，角色與世界觀為自創。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">打開就玩、好上手、能一起玩、想再玩</span></summary><div class="in"><ul>
+              <li><b>打開就玩：</b>手機瀏覽器直接開始，不用下載和註冊。</li>
+              <li><b>好上手：</b>兩根拇指就能操作，第一次玩有船長帶路。</li>
+              <li><b>能一起玩：</b>輸入房號就能連線對戰，也能隨機配對。</li>
+              <li><b>想再玩：</b>五隻自創機獸、四座島嶼，搭配圖鑑和零件養成。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-primary try" href="play/spinner/" target="_blank" rel="noopener">開始玩 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
 
       <article class="case" id="w-clip">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">實體產品設計（概念設計，尚未打樣）</p>
           <h3><span class="nb">油滴夾：</span><span class="nb">一支小夾子，</span><span class="nb">把膠囊裡的油擠出來</span></h3>
           <p class="uses"><span class="chip">商品企劃</span><span class="chip">產品設計</span><span class="chip">結構評估</span></p>
-          <dl>
-            <div><dt>痛點</dt><dd>毛孩的魚油膠囊要拌進飯裡，得先用剪刀剪或拿針戳，常常弄得滿手油和腥味。</dd></div>
-            <div><dt>希望帶來的價值</dt><dd><ul>
-              <li><b>不沾手：</b>夾起、刺破、擠油，用同一支夾子完成。</li>
-              <li><b>好清洗：</b>一體成形，沒有彈簧和螺絲，打開就能沖水。</li>
-              <li><b>好收納：</b>闔上只有 4.6 公分長、約 7 公釐厚，尖刺收在裡面。</li>
-              <li><b>兩種用途：</b>同一個外形，可以當贈品，也能單獨販售。</li>
-            </ul></dd></div>
-            <div><dt>目前進度</dt><dd class="result">已從手繪草圖做到 3D 模型，並完成結構檢查。正在調整前端和尖刺，接著打樣實測。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="play/clip/" target="_blank" rel="noopener">全螢幕看 3D 模型 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="shot reveal">
           <div class="view3d"><iframe src="play/clip/?embed=1" title="油滴夾 3D 模型，可旋轉、縮放和捏合" loading="lazy"></iframe></div>
-          <div class="thumbs">
+          <div class="thumbs" style="--n:3">
             <a class="lb" data-g="wclip" href="assets/clip-sketch.webp"><img src="assets/clip-sketch.webp" alt="最早的手繪草圖：夾子從兩側夾住膠囊" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="wclip" href="assets/clip-pick.webp"><img src="assets/clip-pick.webp" alt="使用示意：夾子像鑷子一樣，從桌面夾起膠囊" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="wclip" href="assets/clip-shut.webp"><img src="assets/clip-shut.webp" alt="闔上的外形：正面看像一滴油" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>上方模型可以直接旋轉和捏合<span class="count">點圖放大 · 共 3 張</span></p>
+          <p>上方模型可以直接旋轉和捏合<span class="count">點大圖可放大 · 共 3 張</span></p>
+        </div>
+        <div class="body">
+          <dl>
+            <div><dt>痛點</dt><dd>毛孩的魚油膠囊要拌進飯裡，得先用剪刀剪或拿針戳，常常弄得滿手油和腥味。</dd></div>
+            <div><dt>目前進度</dt><dd class="result">已從手繪草圖做到 3D 模型，並完成結構檢查。正在調整前端和尖刺，接著打樣實測。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">希望帶來的價值</span><span class="st">不沾手、好清洗、好收納、兩種用途</span></summary><div class="in"><ul>
+              <li><b>不沾手：</b>夾起、刺破、擠油，用同一支夾子完成。</li>
+              <li><b>好清洗：</b>一體成形，沒有彈簧和螺絲，打開就能沖水。</li>
+              <li><b>好收納：</b>闔上只有 4.6 公分長、約 7 公釐厚，尖刺收在裡面。</li>
+              <li><b>兩種用途：</b>同一個外形，可以當贈品，也能單獨販售。</li>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="play/clip/" target="_blank" rel="noopener">全螢幕看 3D 模型 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </article>
+      </div>
     </div>
   </section>
 
@@ -1040,28 +1325,33 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
 
       <article class="case" id="k-ad">
-        <div class="text reveal">
+        <div class="lede">
           <p class="tag">廣告提案快速產出</p>
           <h3>電商平面廣告提案：從選商品到一整批可選方向</h3>
           <p class="uses"><span class="chip">廣告創意</span><span class="chip">文案</span><span class="chip">視覺設計</span><span class="chip">消費心理</span></p>
+        </div>
+        <div class="shot reveal">
+          <a class="lb main" data-g="kad" href="assets/k-retrieval.webp"><img src="assets/k-retrieval.webp" alt="靈感庫標籤檢索：每筆案例拆成對象、需求與阻力、文案手法、構圖、情緒語氣、主標字設計等標籤" width="1400" height="875" loading="lazy"></a>
+          <div class="thumbs" style="--n:2">
+            <a class="lb on" data-g="kad" href="assets/k-retrieval.webp"><img src="assets/k-retrieval.webp" alt="靈感庫標籤檢索：每筆案例拆成對象、需求與阻力、文案手法、構圖、情緒語氣、主標字設計等標籤" width="1400" height="875" loading="lazy"></a>
+            <a class="lb" data-g="kad" href="assets/k-library.webp"><img src="assets/k-library.webp" alt="廣告靈感庫總表：1,369 筆案例與分析筆記（參考案例的圖片與內容已模糊）" width="1400" height="875" loading="lazy"></a>
+          </div>
+          <p>靈感庫標籤檢索：先找對問題，再找不同的說法與畫面<span class="count">點大圖可放大 · 共 2 張</span></p>
+        </div>
+        <div class="body">
           <dl>
             <div><dt>痛點</dt><dd>一檔提案要找靈感、想切點、寫文案、配視覺，來回好幾輪，最後常只有兩三個換色、換句的相似版本。</dd></div>
-            <div><dt>帶來的價值</dt><dd><ul>
+            <div><dt>成果</dt><dd class="result">靈感庫累積 1,369 筆廣告案例、1,312 筆主標字分析，用 14 個面向、234 個標籤快速找到參考。已用於跨品牌的電商平面廣告提案。</dd></div>
+          </dl>
+          <details class="val"><summary><span class="sk">帶來的價值</span><span class="st">方向夠廣、先想清楚再寫、有靈感庫撐腰、成品不出錯</span></summary><div class="in"><ul>
               <li><b>方向夠廣：</b>一次最多 20 款實質不同的方向，購買理由、文案、構圖都不同。</li>
               <li><b>先想清楚再寫：</b>先推演受眾會不會相信、還缺什麼資訊，避開「好看但賣不動」。</li>
               <li><b>有靈感庫撐腰：</b>每個方向都對得到真實案例與手法。</li>
               <li><b>成品不出錯：</b>包裝、比例、價格逐項核對，才做成正式大圖。</li>
-            </ul></dd></div>
-            <div><dt>成果</dt><dd class="result">靈感庫累積 1,369 筆廣告案例、1,312 筆主標字分析，用 14 個面向、234 個標籤快速找到參考。已用於跨品牌的電商平面廣告提案。</dd></div>
-          </dl>
-          <a class="btn btn-primary try" href="open/ads/" target="_blank" rel="noopener">進入靈感庫<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="shot reveal">
-          <a class="lb main" data-g="kad" href="assets/k-retrieval.webp"><img src="assets/k-retrieval.webp" alt="靈感庫標籤檢索：每筆案例拆成對象、需求與阻力、文案手法、構圖、情緒語氣、主標字設計等標籤" width="1400" height="875" loading="lazy"></a>
-          <div class="thumbs c2">
-            <a class="lb" data-g="kad" href="assets/k-library.webp"><img src="assets/k-library.webp" alt="廣告靈感庫總表：1,369 筆案例與分析筆記（參考案例的圖片與內容已模糊）" width="1400" height="875" loading="lazy"></a>
+            </ul></div></details>
+          <div class="acts">
+            <a class="btn btn-ghost try" href="open/ads/" target="_blank" rel="noopener">進入靈感庫<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
           </div>
-          <p>靈感庫標籤檢索：先找對問題，再找不同的說法與畫面<span class="count">點圖放大 · 共 2 張</span></p>
         </div>
       </article>
 
@@ -1080,18 +1370,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         </div>
       </div>
 
-      <div class="more reveal">
+      <div class="more">
         <div id="k-sim">
           <h4>市場效果模擬</h4>
           <p>輸入一句話，推演不同受眾看到商品或廣告會怎麼想、卡在哪裡，再建議先做哪個小測試。推演結果一律標為假設，不當成事實。</p>
           <p class="stat">接在廣告提案流程裡，<strong>先篩方向、再寫文案</strong>，也能單獨用來評估活動方案</p>
-          <a class="btn btn-primary try" href="open/sim/" target="_blank" rel="noopener">進入工作流程<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost try" href="open/sim/" target="_blank" rel="noopener">進入工作流程<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
         </div>
         <div id="k-seo">
           <h4>SEO 與 AI 搜尋文章優化</h4>
           <p>保留作者原意，逐篇查核事實、補齊讀者常問的問題，讓 Google 和 AI 搜尋都讀得懂、願意引用，並把上架要填的欄位整理好。</p>
           <p class="stat">盤點近 <strong>200</strong> 篇既有文章 · 每篇至少 <strong>2,000</strong> 字、<strong>4 到 6</strong> 題問答 · 事實查核後才進專業審稿</p>
-          <a class="btn btn-primary try" href="open/seo/" target="_blank" rel="noopener">進入文章總表<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost try" href="open/seo/" target="_blank" rel="noopener">進入文章總表<small>需授權登入</small> <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -1104,17 +1394,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <p>廣告平台回報的成效常常偏高。我會把平台數字和網站分析、訂單系統交叉比對，找出真正有效的投入。以下只列比例，不揭露實際金額。</p>
       </div>
       <div class="findings">
-        <div class="finding reveal">
+        <div class="finding js-bars">
           <div class="big">3.2–3.5<small>倍</small></div>
-          <div><h3>廣告平台自報的投報率被高估</h3><p>投報率（ROAS）是每花 1 元廣告費帶回多少營收。平台自己算的成效，是訂單和網站分析實際對到的 3.2 到 3.5 倍。之後檢討預算，改用訂單和網站分析的數字當標準。</p></div>
+          <div><h3>廣告平台自報的投報率被高估</h3><p>投報率（ROAS）是每花 1 元廣告費帶回多少營收。平台自己算的成效，是訂單和網站分析實際對到的 3.2 到 3.5 倍。之後檢討預算，改用訂單和網站分析的數字當標準。</p><div class="bars"><div class="bar hot"><span>廣告平台自報</span><b>3.2–3.5 倍</b><i style="--v:100;--lo:91.4"></i></div><div class="bar"><span>訂單和網站分析實際對到</span><b>1 倍</b><i style="--v:28.6"></i></div></div></div>
         </div>
-        <div class="finding reveal">
+        <div class="finding js-bars">
           <div class="big">約 105<small>倍</small></div>
-          <div><h3>一個轉換欄位被重複計算</h3><p>某個轉換欄位因為設定問題重複計數，數字被放大約 105 倍。找到原因後，報表改用正確的欄位判讀，避免據此加碼預算。</p></div>
+          <div><h3>一個轉換欄位被重複計算</h3><p>某個轉換欄位因為設定問題重複計數，數字被放大約 105 倍。找到原因後，報表改用正確的欄位判讀，避免據此加碼預算。</p><div class="bars"><div class="bar hot"><span>重複計算的欄位</span><b>約 105 倍</b><i style="--v:100"></i></div><div class="bar"><span>正確數字</span><b>1 倍</b><i style="--v:0.95"></i></div></div></div>
         </div>
-        <div class="finding reveal">
+        <div class="finding js-bars">
           <div class="big">3.4<small>倍</small></div>
-          <div><h3>LINE 推播帶來的訪客，更願意下單</h3><p>LINE 推播帶來的訪客，轉換率（進站後完成購買的比例）是全站平均的 3.4 倍。他們都是已加好友的人，所以推播用來促成回購，新客仍靠廣告帶進來。</p></div>
+          <div><h3>LINE 推播帶來的訪客，更願意下單</h3><p>LINE 推播帶來的訪客，轉換率（進站後完成購買的比例）是全站平均的 3.4 倍。他們都是已加好友的人，所以推播用來促成回購，新客仍靠廣告帶進來。</p><div class="bars"><div class="bar hot"><span>LINE 推播訪客的轉換率</span><b>3.4 倍</b><i style="--v:100"></i></div><div class="bar"><span>全站平均</span><b>1 倍</b><i style="--v:29.4"></i></div></div></div>
         </div>
       </div>
     </div>
@@ -1129,13 +1419,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="method">
         <div class="shot reveal">
           <a class="lb main" data-g="meet" href="assets/meeting-room.webp"><img src="assets/meeting-room.webp" alt="AI 專案會議室：Claude 與 Codex 在同一個看板討論與分工" width="1280" height="720" loading="lazy"></a>
-          <div class="thumbs c2">
+          <div class="thumbs" style="--n:3">
+            <a class="lb on" data-g="meet" href="assets/meeting-room.webp"><img src="assets/meeting-room.webp" alt="AI 專案會議室：Claude 與 Codex 在同一個看板討論與分工" width="1280" height="720" loading="lazy"></a>
             <a class="lb" data-g="meet" href="assets/meeting-dark.webp"><img src="assets/meeting-dark.webp" alt="會議室討論串：兩個 AI 針對同一個議題提出方案、互相找漏洞" width="1280" height="800" loading="lazy"></a>
             <a class="lb" data-g="meet" href="assets/meeting-quota.webp"><img src="assets/meeting-quota.webp" alt="額度面板：兩個 AI 的剩餘額度、使用中的模型與回應延遲" width="640" height="880" loading="lazy"></a>
           </div>
-          <p>AI 專案會議室：兩個 AI 在同一個看板討論、分工、互相檢查<span class="count">點圖放大 · 共 3 張</span></p>
+          <p>AI 專案會議室：兩個 AI 在同一個看板討論、分工、互相檢查<span class="count">點大圖可放大 · 共 3 張</span></p>
         </div>
-        <ol class="reveal">
+        <ol>
           <li><h4>一個人，產出一個團隊的量</h4><p>讓 Claude 與 Codex 兩個 AI 分工、互相找漏洞，我負責判斷與拍板。對外產品和團隊系統，都是這樣做出來的。</p></li>
           <li><h4>同樣的錯只犯一次</h4><p>被糾正過的錯改成自動檢查，例如機密外洩或動到不該動的資料，交付前就擋下。</p></li>
           <li><h4>交付前一定經過審查</h4><p>大型工作拆給多個 AI 同時進行，再由另一個 AI 交叉審查，最後我驗收成品。</p></li>
@@ -1151,7 +1442,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <span class="num">08 / 聯絡</span>
       <h2>想知道 AI 能幫你的團隊做什麼？</h2>
       <p>我能把行銷需求變成可以上線的工具，也能帶團隊把 AI 變成日常的工作方式。歡迎透過 104 人力銀行與我聯繫，約 20 分鐘聊聊。</p>
-      <a class="btn btn-primary" href="#top">回到頂端 <span aria-hidden="true">↑</span></a>
+      <a class="btn btn-ghost" href="#top">回到頂端 <span aria-hidden="true">↑</span></a>
     </div>
   </section>
 </main>
@@ -1175,43 +1466,77 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 
 <script>
 document.body.classList.remove('no-js');
+var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+var EASE = 'cubic-bezier(.2,.7,.2,1)';
+function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
+/* 進入畫面時執行一次 */
+function onSee(els, fn, amount) {
+  els = Array.prototype.slice.call(els);
+  if (!('IntersectionObserver' in window)) { els.forEach(fn); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: amount });
+  els.forEach(function (el) { io.observe(el); });
+}
+onSee(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); }, .08);
+onSee(document.querySelectorAll('.js-bars'), function (el) { el.classList.add('in'); }, .5);
+
+/* 明暗切換 */
 (function () {
   var r = document.documentElement, b = document.getElementById('theme'), t = b.querySelector('span');
   function label() { var d = r.dataset.theme === 'dark'; t.textContent = d ? '明亮模式' : '深色模式'; b.setAttribute('aria-label', d ? '切換到明亮模式' : '切換到深色模式'); b.title = b.getAttribute('aria-label'); }
-  function frames() { document.querySelectorAll('.view3d iframe').forEach(function (f) { try { f.contentDocument.documentElement.dataset.theme = r.dataset.theme; } catch (e) {} }); }
+  function frames() { each('.view3d iframe', function (f) { try { f.contentDocument.documentElement.dataset.theme = r.dataset.theme; } catch (e) {} }); }
+  function set(n) { r.dataset.theme = n; label(); frames(); }
   r.addEventListener('themechange', function () { label(); frames(); });
-  document.querySelectorAll('.view3d iframe').forEach(function (f) { f.addEventListener('load', frames); });
+  each('.view3d iframe', function (f) { f.addEventListener('load', frames); });
   b.addEventListener('click', function () {
     var n = r.dataset.theme === 'dark' ? 'light' : 'dark';
-    r.dataset.theme = n;
     try { localStorage.setItem('theme', n); } catch (e) {}
-    label(); frames();
+    if (document.startViewTransition && !still) document.startViewTransition(function () { set(n); }); else set(n);
   });
   label();
 })();
-(function () {
-  var top = document.getElementById('top');
-  var onScroll = function () { top.classList.toggle('scrolled', window.scrollY > 8); };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  var els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  els.forEach(function (el) { io.observe(el); });
+
+/* 團隊系統：點名稱切換 */
+var showTab = (function () {
+  var box = document.getElementById('sys'), tabs = Array.prototype.slice.call(box.querySelectorAll('[role=tab]'));
+  function panel(t) { return document.getElementById(t.getAttribute('aria-controls')); }
+  function pick(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t, p = panel(x), was = !p.hidden;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; p.hidden = !on;
+      p.classList.toggle('enter', on && !was);
+      if (on) each('.reveal', function (e) { e.classList.add('in'); }, p);
+    });
+    if (focus) t.focus();
+  }
+  box.classList.add('on');
+  tabs.forEach(function (t, i) {
+    var p = panel(t); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id);
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault(); pick(tabs[(k + tabs.length) % tabs.length], true);
+    });
+  });
+  pick(tabs[0]); panel(tabs[0]).classList.remove('enter');
+  /* 快看到這一段時，先載入其他系統的主圖 */
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; io.disconnect(); each('a.main img', function (m) { m.loading = 'eager'; }, box); }, { rootMargin: '600px' }); io.observe(box); }
+  return function (el) { var p = el.closest && el.closest('#sys .case'); if (!p) return el; pick(document.getElementById('t-' + p.id)); return box; };
 })();
 
+/* 錨點：會先切到對應的系統，再捲過去 */
 (function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ready(el) { var d = el.closest && el.closest('details:not([open])'); if (d) d.open = true; return showTab(el); }
   function targetY(el) {
     if (!el || el.id === 'top' || el === document.body || el === document.documentElement) return 0;
     var m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
     return Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - m);
   }
-  function go(el, smooth) {
+  function go(el) {
     var y = targetY(el);
-    if (!smooth || reduce) { window.scrollTo(0, y); return; }
+    if (still) { window.scrollTo(0, y); return; }
     var start = window.pageYOffset, dist = y - start, t0 = null, dur = Math.min(900, 300 + Math.abs(dist) / 12), done = false;
     function step(ts) {
       if (done) return;
@@ -1233,73 +1558,126 @@ document.body.classList.remove('no-js');
     if (!el) return;
     e.preventDefault();
     if (id) { history.pushState(null, '', '#' + id); } else { history.pushState(null, '', location.pathname + location.search); }
-    go(el, true);
+    go(id ? ready(el) : el);
   });
   window.addEventListener('popstate', function () {
     var el = location.hash && document.getElementById(location.hash.slice(1));
-    window.scrollTo(0, el ? targetY(el) : 0);
+    window.scrollTo(0, el ? targetY(ready(el)) : 0);
   });
   if (location.hash) {
     var first = document.getElementById(location.hash.slice(1));
-    if (first) window.addEventListener('load', function () { window.scrollTo(0, targetY(first)); });
+    if (first) { first = ready(first); window.addEventListener('load', function () { window.scrollTo(0, targetY(first)); }); }
   }
 })();
 
+/* 選單：標示目前段落、手機展開 */
 (function () {
-  var box = document.getElementById('lbox');
-  var img = box.querySelector('img');
-  var cap = box.querySelector('.lb-cap');
-  var cnt = box.querySelector('.lb-count');
-  var btnClose = box.querySelector('.lb-close');
-  var btnPrev = box.querySelector('.lb-prev');
-  var btnNext = box.querySelector('.lb-next');
-  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb'));
-  var list = [], idx = 0, opener = null;
-
-  function uniqueGroup(g) {
-    var seen = {}, out = [];
-    links.forEach(function (l) {
-      if (l.dataset.g !== g) return;
-      var h = l.getAttribute('href');
-      if (seen[h]) return;
-      seen[h] = true; out.push(l);
-    });
-    return out;
+  var top = document.getElementById('top'), nav = document.getElementById('nav'), btn = document.getElementById('menu');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a')), secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var now = -2, wait = false;
+  function read() {
+    wait = false;
+    top.classList.toggle('scrolled', window.pageYOffset > 8);
+    var line = window.innerHeight * .4, at = -1;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) at = i; });
+    if (window.pageYOffset + window.innerHeight >= document.documentElement.scrollHeight - 4) at = secs.length - 1;
+    if (at === now) return;
+    now = at;
+    links.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    btn.textContent = at < 0 ? '選單' : links[at].textContent;
+    btn.setAttribute('aria-label', at < 0 ? '選單' : '選單，目前在「' + links[at].textContent + '」');
   }
+  function ask() { if (!wait) { wait = true; requestAnimationFrame(read); } }
+  function open(v) { nav.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); }
+  window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); read();
+  btn.addEventListener('click', function () { open(!nav.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!btn.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a'))) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); btn.focus(); } });
+})();
+
+/* It'sU：商品圖 → 試穿 → 情境照，看到時播一次 */
+(function () {
+  var box = document.getElementById('flow3'), pics = box.querySelectorAll('.pics a'), btns = box.querySelectorAll('button'), timers = [];
+  function step(n) {
+    Array.prototype.forEach.call(pics, function (a, i) { a.classList.toggle('show', i <= n); a.tabIndex = i === n ? 0 : -1; });
+    Array.prototype.forEach.call(btns, function (b, i) { b.setAttribute('aria-pressed', i === n); });
+  }
+  Array.prototype.forEach.call(btns, function (b, i) { b.addEventListener('click', function () { timers.forEach(clearTimeout); step(i); }); });
+  if (still) { step(2); return; }
+  step(0);
+  onSee([box], function () { each('img', function (m) { m.loading = 'eager'; }, box); timers = [setTimeout(function () { step(1); }, 1000), setTimeout(function () { step(2); }, 2900)]; }, .55);
+})();
+
+/* 圖片：點縮圖換大圖、點大圖放大 */
+(function () {
+  var box = document.getElementById('lbox'), img = box.querySelector('img'), cap = box.querySelector('.lb-cap'), cnt = box.querySelector('.lb-count');
+  var btnClose = box.querySelector('.lb-close'), btnPrev = box.querySelector('.lb-prev'), btnNext = box.querySelector('.lb-next');
+  var links = Array.prototype.slice.call(document.querySelectorAll('a.lb')), groups = {}, list = [], idx = 0, opener = null, ending = 0;
+  links.forEach(function (a) {
+    var g = groups[a.dataset.g] = groups[a.dataset.g] || [], h = a.getAttribute('href');
+    if (!g.some(function (x) { return x.src === h; })) g.push({ src: h, alt: a.querySelector('img').alt });
+  });
   function show(i) {
     idx = (i + list.length) % list.length;
-    var a = list[idx], t = a.querySelector('img');
-    img.src = a.getAttribute('href');
-    img.alt = t ? t.alt : '';
-    cap.textContent = t ? t.alt : '';
-    cnt.textContent = (idx + 1) + ' / ' + list.length;
-    var multi = list.length > 1;
-    btnPrev.hidden = !multi; btnNext.hidden = !multi;
-    var n = list[(idx + 1) % list.length];
-    if (n) { var pre = new Image(); pre.src = n.getAttribute('href'); }
+    var a = list[idx], n = list[(idx + 1) % list.length];
+    img.src = a.src; img.alt = a.alt; cap.textContent = a.alt; cnt.textContent = (idx + 1) + ' / ' + list.length;
+    btnPrev.hidden = btnNext.hidden = list.length < 2;
+    var pre = new Image(); pre.src = n.src;
   }
+  /* 從原本的位置展開 */
+  function from(a, back) {
+    var o = a && a.getBoundingClientRect(), t = img.getBoundingClientRect();
+    if (still || !img.animate || !o || !o.width || !t.width || o.bottom < 0 || o.top > innerHeight) return;
+    var k = [{ transform: 'translate(' + (o.left + o.width / 2 - t.left - t.width / 2) + 'px,' + (o.top + o.height / 2 - t.top - t.height / 2) + 'px) scale(' + o.width / t.width + ')', opacity: back ? 0 : .5 }, { transform: 'none', opacity: 1 }];
+    img.animate(back ? k.reverse() : k, { duration: back ? 220 : 340, easing: EASE, fill: back ? 'forwards' : 'none' });
+  }
+  function calm() { if (img.getAnimations) img.getAnimations().forEach(function (x) { x.cancel(); }); }
   function open(a) {
-    opener = a;
-    list = uniqueGroup(a.dataset.g);
+    clearTimeout(ending); calm(); opener = a; list = groups[a.dataset.g];
     var h = a.getAttribute('href'), start = 0;
-    list.forEach(function (l, i) { if (l.getAttribute('href') === h) start = i; });
+    list.forEach(function (x, i) { if (x.src === h) start = i; });
     show(start);
-    box.hidden = false;
-    document.documentElement.style.overflow = 'hidden';
-    requestAnimationFrame(function () { box.classList.add('on'); });
+    box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { box.classList.add('on'); if (img.complete && img.naturalWidth) from(a); });
     btnClose.focus();
   }
   function close() {
-    box.classList.remove('on');
-    box.hidden = true;
-    img.src = '';
-    document.documentElement.style.overflow = '';
-    if (opener) opener.focus();
+    if (!box.classList.contains('on')) return;
+    var same = opener && list[idx].src === opener.getAttribute('href');
+    if (same) from(opener, true);
+    box.classList.remove('on'); document.documentElement.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+    ending = setTimeout(function () { box.hidden = true; calm(); img.removeAttribute('src'); }, still ? 0 : 240);
   }
+  function fit(m) { m.classList.toggle('fit', m.getAttribute('width') / m.getAttribute('height') > 1.95); }
+  each('.shot a.main img', fit);
+  each('.shot', function (shot) {
+    var main = shot.querySelector('a.main'), thumbs = shot.querySelectorAll('.thumbs a'), p = shot.querySelector(':scope > p'), frame = shot.querySelector('.frame');
+    if (!main || !p) return;
+    var m = main.querySelector('img'), text = p.firstChild, first = text.nodeValue, ask = 0;
+    Array.prototype.forEach.call(thumbs, function (a, i) {
+      a.setAttribute('role', 'button'); a.setAttribute('aria-pressed', i === 0);
+      a.swap = function () {
+        Array.prototype.forEach.call(thumbs, function (x) { x.classList.toggle('on', x === a); x.setAttribute('aria-pressed', x === a); });
+        text.nodeValue = i === 0 ? first : a.querySelector('img').alt;
+        if (a.hasAttribute('data-flow')) { frame.classList.remove('pic'); return; }
+        var s = a.querySelector('img'), n = new Image(), my = ++ask;
+        function put() {
+          if (my !== ask) return;
+          ['src', 'alt', 'width', 'height'].forEach(function (k) { m.setAttribute(k, s.getAttribute(k)); });
+          main.setAttribute('href', a.getAttribute('href')); fit(m);
+          m.classList.remove('swap'); void m.offsetWidth; m.classList.add('swap');
+          if (frame) frame.classList.add('pic');
+        }
+        n.onload = n.onerror = put; n.src = s.getAttribute('src');
+      };
+      a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); a.swap(); } });
+    });
+  });
   links.forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-      e.preventDefault(); open(a);
+      e.preventDefault(); if (a.swap) a.swap(); else open(a);
     });
   });
   btnClose.addEventListener('click', close);
@@ -1307,7 +1685,7 @@ document.body.classList.remove('no-js');
   btnNext.addEventListener('click', function () { show(idx + 1); });
   box.addEventListener('click', function (e) { if (e.target === box || e.target.tagName === 'FIGURE') close(); });
   document.addEventListener('keydown', function (e) {
-    if (box.hidden) return;
+    if (!box.classList.contains('on')) return;
     if (e.key === 'Escape') { close(); }
     else if (e.key === 'ArrowLeft') { show(idx - 1); }
     else if (e.key === 'ArrowRight') { show(idx + 1); }
@@ -1327,6 +1705,9 @@ document.body.classList.remove('no-js');
     sx = null;
   });
 })();
+
+/* 列印時把收合的內容全部展開 */
+window.addEventListener('beforeprint', function () { each('details', function (d) { d.open = true; }); });
 </script>
 </body>
 </html>
