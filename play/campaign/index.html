@@ -25,18 +25,13 @@ iframe.on { opacity: 1; }
 <iframe id="f" src="/bluebay-jointfix-preview/" title="商品活動頁" allow="autoplay; fullscreen; clipboard-write; gamepad; screen-wake-lock"></iframe>
 <script>
 (function () {
-  var f = document.getElementById('f'), css = '.name > b, .people span > b, .preface { display: none !important; }';
-  // 嵌入頁與作品集同網域：隱藏人員姓名，外部連結另開分頁
+  var f = document.getElementById('f');
+  // 嵌入頁與作品集同網域：內容照原頁顯示，只讓外部連結另開分頁
   function dress(frame) {
     var d; try { d = frame.contentDocument; } catch (e) { return; }
     if (!d || !d.head || d.URL === 'about:blank') return;
     if (!d.documentElement.dataset.pf) {
       d.documentElement.dataset.pf = '1';
-      if (css) {
-        var s = d.createElement('style'); s.textContent = css; d.head.appendChild(s);
-        d.querySelectorAll('.signature span').forEach(function (e) { e.textContent = e.textContent.trim().split(' ')[0]; });
-        d.querySelectorAll('.people img').forEach(function (e) { e.alt = ''; });
-      }
       d.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
         if (a && a.host && a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
