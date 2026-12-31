@@ -1189,14 +1189,14 @@ section.block { padding: clamp(64px, 7vw, 96px) 0; }
           <p class="uses"><span class="chip">行銷企劃</span><span class="chip">視覺設計</span><span class="chip">資訊圖表</span></p>
         </div>
         <div class="shot reveal">
-          <a class="lb main" data-g="wjoint" href="assets/joint-hero.webp"><img src="assets/joint-hero.webp" alt="活動頁主視覺：研究成果、專業團隊與商品（人員姓名已移除）" width="1400" height="871" loading="lazy"></a>
+          <a class="lb main" data-g="wjoint" href="assets/joint-hero.webp"><img src="assets/joint-hero.webp" alt="活動頁主視覺：研究成果、專業團隊與商品" width="1400" height="875" loading="lazy"></a>
           <div class="thumbs" style="--n:4">
-            <a class="lb on" data-g="wjoint" href="assets/joint-hero.webp"><img src="assets/joint-hero.webp" alt="活動頁主視覺：研究成果、專業團隊與商品（人員姓名已移除）" width="1400" height="871" loading="lazy"></a>
+            <a class="lb on" data-g="wjoint" href="assets/joint-hero.webp"><img src="assets/joint-hero.webp" alt="活動頁主視覺：研究成果、專業團隊與商品" width="1400" height="875" loading="lazy"></a>
             <a class="lb" data-g="wjoint" href="assets/joint-pets.webp"><img src="assets/joint-pets.webp" alt="問題說明：用立體圖標出常見的關節部位" width="1400" height="732" loading="lazy"></a>
-            <a class="lb" data-g="wjoint" href="assets/joint-chart.webp"><img src="assets/joint-chart.webp" alt="研究圖表：四項觀察可以切換查看" width="1400" height="871" loading="lazy"></a>
-            <a class="lb" data-g="wjoint" href="assets/joint-formula.webp"><img src="assets/joint-formula.webp" alt="成分比較：兩種膠原蛋白的結構差異" width="1400" height="830" loading="lazy"></a>
+            <a class="lb" data-g="wjoint" href="assets/joint-chart.webp"><img src="assets/joint-chart.webp" alt="研究圖表：四項觀察可以切換查看" width="1400" height="857" loading="lazy"></a>
+            <a class="lb" data-g="wjoint" href="assets/joint-formula.webp"><img src="assets/joint-formula.webp" alt="成分比較：兩種膠原蛋白的結構差異" width="1400" height="875" loading="lazy"></a>
           </div>
-          <p>活動頁主視覺（預覽版，人員姓名已移除）<span class="count">點大圖可放大 · 共 4 張</span></p>
+          <p>活動頁主視覺（預覽版）<span class="count">點大圖可放大 · 共 4 張</span></p>
         </div>
         <div class="body">
           <dl>
@@ -1649,7 +1649,7 @@ var showTab = (function () {
     if (opener) opener.focus({ preventScroll: true });
     ending = setTimeout(function () { box.hidden = true; calm(); img.removeAttribute('src'); }, still ? 0 : 240);
   }
-  function fit(m) { m.classList.toggle('fit', m.getAttribute('width') / m.getAttribute('height') > 1.95); }
+  function fit(m) { m.classList.toggle('fit', m.getAttribute('width') / m.getAttribute('height') > 1.8); }
   each('.shot a.main img', fit);
   each('.shot', function (shot) {
     var main = shot.querySelector('a.main'), thumbs = shot.querySelectorAll('.thumbs a'), p = shot.querySelector(':scope > p'), frame = shot.querySelector('.frame');
